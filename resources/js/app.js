@@ -191,27 +191,27 @@ document.addEventListener('DOMContentLoaded', () => {
             delay: 0.2,
         });
 
-        // Scroll-Scrubbing: As user scrolls down, the 7 Tarot cards widen their arc,
-        // rise gracefully around the celestial orb, and part like stage curtains
+        // Scroll-Scrubbing: As user scrolls down, the 7 Tarot cards widen their arc early
+        // so full spread is achieved while the cards are still centered in the viewport
         const heroStage = document.getElementById('heroCoverStage');
         if (heroStage) {
             const scrubTl = gsap.timeline({
                 scrollTrigger: {
                     trigger: heroStage,
                     start: 'top top',
-                    end: 'bottom top',
-                    scrub: 1.2,
+                    end: isMobile ? '+=320' : '+=460',
+                    scrub: 1,
                 },
             });
 
             scrubTl.to(
                 heroCards,
                 {
-                    rotation: (i) => targetAngles[i] * (isMobile ? 1.25 : 1.55),
-                    x: (i) => targetX[i] * (isMobile ? 1.22 : 1.52),
-                    y: (i) => targetY[i] - (isMobile ? 38 : 75),
-                    scale: isMobile ? 1.04 : 1.08,
-                    ease: 'none',
+                    rotation: (i) => targetAngles[i] * (isMobile ? 1.35 : 1.55),
+                    x: (i) => targetX[i] * (isMobile ? 1.28 : 1.52),
+                    y: (i) => targetY[i] - (isMobile ? 40 : 75),
+                    scale: isMobile ? 1.05 : 1.1,
+                    ease: 'power1.out',
                 },
                 0
             );
@@ -221,10 +221,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrubTl.to(
                     orbEl,
                     {
-                        scale: isMobile ? 1.22 : 1.42,
-                        y: isMobile ? -32 : -62,
-                        opacity: 0.95,
-                        ease: 'none',
+                        scale: isMobile ? 1.25 : 1.45,
+                        y: isMobile ? -35 : -65,
+                        opacity: 0.98,
+                        ease: 'power1.out',
                     },
                     0
                 );
@@ -235,13 +235,95 @@ document.addEventListener('DOMContentLoaded', () => {
                 scrubTl.to(
                     heroTitleCluster,
                     {
-                        y: isMobile ? -50 : -95,
+                        y: isMobile ? -55 : -100,
                         opacity: 0.15,
-                        ease: 'none',
+                        ease: 'power1.out',
                     },
                     0
                 );
             }
+
+            // Scroll Emergence for Mystic Hands of Destiny (Portal emergence from masked horizon seam)
+            const handLeftWrap = document.getElementById('heroHandLeftWrap');
+            const handRightWrap = document.getElementById('heroHandRightWrap');
+            if (handLeftWrap && handRightWrap) {
+                const submergeY = isMobile ? 70 : 280;
+                gsap.set([handLeftWrap, handRightWrap], {
+                    y: submergeY,
+                    opacity: 0.9,
+                });
+
+                scrubTl.to(
+                    [handLeftWrap, handRightWrap],
+                    {
+                        y: 0,
+                        opacity: 1,
+                        ease: 'power1.out',
+                    },
+                    0
+                );
+            }
+        }
+
+        // Continuous Idle Levitating & Sway for Mystic Hands
+        // (Expressive 2D amplitude, wrist pivot, luxurious slow tempo)
+        const handLeftInner = document.getElementById('heroHandLeftInner');
+        const handRightInner = document.getElementById('heroHandRightInner');
+        if (handLeftInner && handRightInner) {
+            // Set pivot at the wrist base (near the bottom horizon)
+            gsap.set([handLeftInner, handRightInner], {
+                transformOrigin: '50% 95%',
+            });
+
+            // Left Hand: 2D Sway (Y float + X drift toward orb + graceful tilt)
+            gsap.to(handLeftInner, {
+                y: isMobile ? '-=15' : '-=26',
+                x: isMobile ? '+=4' : '+=8',
+                rotation: isMobile ? '-=1.6' : '-=2.8',
+                duration: isMobile ? 3.8 : 4.4,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+            });
+
+            // Right Hand: Asynchronous Polyrhythmic Float (slightly different period & offset)
+            gsap.to(handRightInner, {
+                y: isMobile ? '-=18' : '-=28',
+                x: isMobile ? '-=4' : '-=8',
+                rotation: isMobile ? '+=1.6' : '+=2.8',
+                duration: isMobile ? 4.2 : 4.9,
+                delay: 0.5,
+                repeat: -1,
+                yoyo: true,
+                ease: 'sine.inOut',
+            });
+        }
+
+        // Continuous Subtle Floating / Levitation Wave for Tarot Cards
+        // (Uses inner .hero-tarot-float element to avoid matrix conflict with ScrollTrigger)
+        const tarotFloatWrappers = document.querySelectorAll('.js-hero-tarot-float');
+        if (tarotFloatWrappers.length > 0) {
+            tarotFloatWrappers.forEach((cardInner, idx) => {
+                // Distance from center card (idx 3 is Card 4 The Star)
+                const distFromCenter = Math.abs(idx - 3);
+                const sideSign = idx < 3 ? -1 : (idx > 3 ? 1 : 0);
+
+                // Tuned amplitude: clearly visible floating levitation while maintaining elegance
+                const floatY = isMobile ? (6.5 + distFromCenter * 0.8) : (10.5 + distFromCenter * 1.2);
+                const tiltAngle = sideSign * (isMobile ? 0.8 : 1.5);
+                const animDuration = (isMobile ? 3.0 : 3.4) + (distFromCenter * 0.2);
+                const phaseDelay = 0.25 + (distFromCenter * 0.15);
+
+                gsap.to(cardInner, {
+                    y: -floatY,
+                    rotation: tiltAngle,
+                    duration: animDuration,
+                    delay: phaseDelay,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                });
+            });
         }
     }
 
@@ -610,6 +692,43 @@ document.addEventListener('DOMContentLoaded', () => {
             'max-glare': 0.14,
             scale: 1.015,
             perspective: 1100,
+        });
+    }
+
+    // =========================================================================
+    // 8. SCROLLSPY FOR BOTTOM COMPASS NAV DOCK
+    // =========================================================================
+    const navItems = document.querySelectorAll('.nav-compass-item');
+    if (navItems.length > 0) {
+        const sections = [
+            'heroCoverStage',
+            'tentang',
+            'katalog',
+            'artikel',
+            'jadwal',
+            'daftar-pass'
+        ];
+
+        sections.forEach((secId) => {
+            const sectionEl = document.getElementById(secId);
+            if (sectionEl) {
+                ScrollTrigger.create({
+                    trigger: sectionEl,
+                    start: 'top 45%',
+                    end: 'bottom 45%',
+                    onToggle: (self) => {
+                        if (self.isActive) {
+                            navItems.forEach((item) => {
+                                if (item.getAttribute('data-nav-target') === secId) {
+                                    item.classList.add('is-active');
+                                } else {
+                                    item.classList.remove('is-active');
+                                }
+                            });
+                        }
+                    },
+                });
+            }
         });
     }
 });

@@ -113,59 +113,71 @@
          MINIMAL FLOATING TOP INSCRIPTION & ASTROLABE BOTTOM COMPASS NAV
          (Replaces rigid conventional top navbar)
     ========================================================================= -->
-    <header class="fixed top-3.5 sm:top-7 left-0 right-0 z-40 px-6 sm:px-20 flex items-center justify-between pointer-events-none">
-        <a href="{{ route('home') }}" class="pointer-events-auto flex items-center gap-2 sm:gap-2.5 group bg-[#0B1222]/65 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none px-2.5 py-1 sm:p-0 rounded-full border border-[#BC8133]/25 sm:border-0">
+    <header class="fixed top-2.5 sm:top-7 left-0 right-0 z-40 px-3.5 sm:px-20 flex items-center justify-between pointer-events-none">
+        <a href="{{ route('home') }}" class="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 group bg-[#0B1222]/85 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none px-3 py-1.5 sm:p-0 rounded-full border border-[#BC8133]/30 sm:border-0 shadow-lg sm:shadow-none">
             <span class="text-[#BC8133] text-xs sm:text-sm group-hover:rotate-45 transition-transform duration-500">✦</span>
-            <span class="font-display text-xs sm:text-base font-bold tracking-[0.28em] sm:tracking-[0.35em] text-[#F5EFE2]">NISKALA</span>
+            <span class="font-display text-[11px] sm:text-base font-bold tracking-[0.22em] sm:tracking-[0.35em] text-[#F5EFE2]">NISKALA</span>
             <span class="hidden sm:inline-block text-[9px] font-mono-code text-[#DCC99D]/60 tracking-[0.2em] uppercase border-l border-[#BC8133]/40 pl-2.5">
                 KREMA ISI YK · XXVI
             </span>
         </a>
 
-        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+        <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-3">
             <a href="{{ route('admin.dashboard') }}"
-                class="hidden md:inline-flex btn-niskala-secondary px-3.5 py-1.5 text-[10px] font-mono-code uppercase tracking-[0.2em] whitespace-nowrap">
-                <span>Ruang Kurator ↗</span>
+                class="btn-niskala-secondary px-2.5 sm:px-3.5 py-1.5 text-[9px] sm:text-[10px] font-mono-code uppercase tracking-[0.15em] sm:tracking-[0.2em] whitespace-nowrap flex items-center gap-1">
+                <span class="sm:hidden text-[#BC8133]">✦</span>
+                <span class="hidden sm:inline">Ruang Kurator ↗</span>
+                <span class="sm:hidden">Kurator</span>
             </a>
             <a href="{{ route('home') }}#daftar-pass"
-                class="burgundy-seal px-3.5 sm:px-5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-display font-semibold tracking-[0.18em] sm:tracking-[0.22em] uppercase flex items-center gap-1.5 whitespace-nowrap">
+                class="burgundy-seal px-3 sm:px-5 py-1.5 sm:py-2 text-[10px] sm:text-xs font-display font-semibold tracking-[0.16em] sm:tracking-[0.22em] uppercase flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shadow-md">
                 <span class="text-[#BC8133] constellation-star-node">✦</span>
-                <span>Artefak Pass</span>
+                <span class="hidden sm:inline">Artefak Pass</span>
+                <span class="sm:hidden">Pass</span>
             </a>
         </div>
     </header>
 
-    <!-- Floating Bottom Astrolabe Compass Dock -->
-    <nav class="fixed bottom-3.5 sm:bottom-7 left-1/2 -translate-x-1/2 z-40 pointer-events-auto w-[92vw] sm:w-auto max-w-md sm:max-w-none">
-        <div
-            class="px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B1222]/90 backdrop-blur-xl border border-[#BC8133]/50 shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex items-center justify-between sm:justify-center gap-2 sm:gap-7 text-[9px] sm:text-xs font-mono-code uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#DCC99D]/85">
-            <a href="{{ route('home') }}#heroCoverStage" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">0.</span>
+    <!-- Floating Bottom Astrolabe Compass Dock (Mobile First Responsive Architecture) -->
+    <nav class="fixed bottom-2.5 sm:bottom-7 left-1/2 -translate-x-1/2 z-40 pointer-events-auto w-[95vw] sm:w-auto max-w-lg sm:max-w-none pb-[env(safe-area-inset-bottom,0)]">
+        <div id="bottomCompassDock"
+            class="px-2 sm:px-6 py-1.5 sm:py-2.5 rounded-full bg-[#0B1222]/95 backdrop-blur-2xl border border-[#BC8133]/45 shadow-[0_12px_45px_rgba(0,0,0,0.92)] flex items-center justify-between sm:justify-center gap-1 sm:gap-6 text-[8.5px] sm:text-xs font-mono-code uppercase tracking-[0.08em] sm:tracking-[0.18em] text-[#DCC99D]/80">
+            <a href="{{ route('home') }}#heroCoverStage" data-nav-target="heroCoverStage"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">0.</span>
                 <span class="hidden sm:inline">Prelude</span>
+                <span class="sm:hidden">Awal</span>
             </a>
-            <span class="text-[#BC8133]/40">•</span>
-            <a href="{{ route('home') }}#tentang" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">I.</span>
-                <span>Manifesto</span>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('home') }}#tentang" data-nav-target="tentang"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">I.</span>
+                <span class="hidden sm:inline">Manifesto</span>
+                <span class="sm:hidden">Konsep</span>
             </a>
-            <span class="text-[#BC8133]/40">•</span>
-            <a href="{{ route('home') }}#katalog" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">II.</span>
-                <span>Arkana</span>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('home') }}#katalog" data-nav-target="katalog"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">II.</span>
+                <span class="hidden sm:inline">Arkana</span>
+                <span class="sm:hidden">Film</span>
             </a>
-            <span class="text-[#BC8133]/40">•</span>
-            <a href="{{ route('home') }}#artikel" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">III.</span>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('home') }}#artikel" data-nav-target="artikel"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">III.</span>
                 <span>Buku</span>
             </a>
-            <span class="text-[#BC8133]/40">•</span>
-            <a href="{{ route('home') }}#jadwal" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">IV.</span>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('home') }}#jadwal" data-nav-target="jadwal"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">IV.</span>
                 <span>Rasi</span>
             </a>
-            <span class="text-[#BC8133]/40">•</span>
-            <a href="{{ route('home') }}#daftar-pass" class="hover:text-[#F5EFE2] transition-colors flex items-center gap-0.5 sm:gap-1">
-                <span class="text-[#BC8133]">V.</span>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('home') }}#daftar-pass" data-nav-target="daftar-pass"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1">
+                <span class="text-[#BC8133] font-bold">V.</span>
                 <span>Pass</span>
             </a>
         </div>
