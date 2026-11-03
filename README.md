@@ -1,59 +1,155 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+
+# ✦ NISKALA ✦
+### KREASI MAHASISWA ISI YOGYAKARTA · XXVI
+**Visual &amp; Cinema Breakdown — Platform Web Interaktif Pameran &amp; Sinema Mahasiswa**
+
+[![Laravel Version](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![GSAP](https://img.shields.io/badge/GSAP-3.12-88CE02?style=for-the-badge&logo=greensock&logoColor=white)](https://greensock.com/gsap/)
+[![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <em>"Dari yang abstrak dan tak bernama, menuju wujud karya yang bermakna melalui perjumpaannya dengan audiens."</em>
+  <br>
+  <strong>25 – 28 November 2026 · Institut Seni Indonesia (ISI) Yogyakarta</strong>
 </p>
 
-## About Laravel
+</div>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✦ Tentang Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**NISKALA** adalah perhelatan KREMA (Kreasi Mahasiswa) ISI Yogyakarta ke-XXVI yang mempertemukan eksperimen visual, arsip proses kreatif, serta sinema mahasiswa lintas jurusan. 
 
-## Learning Laravel
+Platform web ini dirancang sebagai sebuah **pengalaman interaktif sinematik (*immersive web experience*)**, menggabungkan bahasa simbolik **Tarot**, struktur relasional **Rasi Bintang (*Constellations*)**, dan atmosfer malam berkabut khas galeri seni lilin dengan performa rendering modern 60fps.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## ✦ Arsitektur Pengalaman Pengguna (Babak I – V)
 
-## Laravel Sponsors
+Platform ini mengadopsi struktur naratif 5 babak yang membimbing pengunjung menelusuri filosofi hingga pencetakan paspor resmi:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```mermaid
+flowchart LR
+    B0["Babak 0<br/>Cover Awakening"] --> B1["Babak I<br/>Tiga Pilar Filosofi"]
+    B1 --> B2["Babak II<br/>Piringan Sinema"]
+    B2 --> B3["Babak III<br/>Arsip Manuskrip"]
+    B3 --> B4["Babak IV<br/>Peta Konstelasi"]
+    B4 --> B5["Babak V<br/>Tempa Paspor"]
+```
 
-### Premium Partners
+### 1. Babak 0 — The Niskala Cover Awakening
+- **Visual Utama**: Kanvas malam beludru (*Deep Burgundy-Night*), 7 kartu Tarot yang mekar (*fanning deck*), astrolabe langit berputar, dan bola awan kristal (*celestial cloud orb*).
+- **Fitur Interaktif**: *Astronomical countdown* menuju 25 November 2026 serta animasi *scroll-scrubbing* yang mengangkat dan melebarkan kartu layaknya tirai panggung emas.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 2. Babak I — Tiga Pilar Filosofi Arkana (`#tentang`)
+- Tiga pilar kuratorial: **Arkana XVII (The Star · Bahasa Simbolik)**, **Arkana IX (The Hermit · Galeri Cahaya Lilin)**, dan **Arkana 0 (The Fool · Peta Rasi Interpretasi)**.
+- **Desktop**: *60fps GPU Sticky Camera Track* dengan mekanisme *zero-snap scrub* (kartu bertumpuk di tengah dan mekar halus saat halaman digulir).
+- **Mobile**: *Interactive Stacked Tarot Deck Shuffle* (1 tumpukan deck di tengah layar yang dapat dikocok bergantian via gestur *swipe* jempol, ketukan langsung, dan tombol navigasi Romawi `XVII • IX • 0`).
 
-## Contributing
+### 3. Babak II — Meja Rekaman & Piringan Sinema (`#katalog`)
+- Meja kurator semi-3D dengan sampul lipat persegi (*Square Gatefold Sleeves*).
+- Piringan seluloid astrolabe emas yang berputar dan dapat difilter berdasarkan kategori karya.
+- **Animasi 60fps Disc Flight**: Piringan vinyl meluncur terbang dari sampul meja kurator menuju *turntable dock* di dalam modal kurasi (*dossier*).
+- Modal kuratorial lengkap dengan proyeksi trailer, sinopsis filosofis, dan direktori kru produksi.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 4. Babak III — Arsip Manuskrip & Catatan Kuratorial (`#artikel`)
+- **3D Interactive Grimoire / Book Reader**: Menghadirkan buku arsip tebal dengan sampul beludru berukir emas (*gold foil*), tekstur perkamen kuno, dan fisika pembalikan halaman (*page flip*) yang responsif.
+- Mengarsipkan catatan proses, riset visual, dan esai kuratorial mahasiswa.
 
-## Code of Conduct
+### 5. Babak IV — Peta Konstelasi Waktu & Rasi Penayangan (`#jadwal`)
+- **100% Cardless & Borderless Living Constellation Space**: Langit malam interaktif yang dapat digeser (*drag/pan*) dengan kedalaman *multi-layer parallax*.
+- 3 titik bintang literal bercahaya difraksi yang terhubung oleh lintasan rasi emas.
+- **2.0-Second Deep-Space Warp Zoom**: Saat bintang diklik, kamera melesat masuk ke dalam rasi bintang dengan kanvas *radial motion blur* 60fps.
+- Tampilan rasi dalam (*split cosmic view*) menampilkan gugusan bintang SVG hidup (*Rasi Lyra, Orion, Cygnus*) dan rangkaian *rundown* harian yang melayang di angkasa.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 6. Babak V — Altar Pengesahan & Paspor Pengunjung (`#daftar-pass`)
+- **Prasasti Monolit Kuno**: Menggunakan stylus pahat emas kuno (*Pangot / Stylus Emas*) yang melayang dan memancarkan percikan bara api (*ember & spark particles*) mengikuti setiap huruf yang diketikkan pengunjung secara *real-time*.
+- **Paspor Niskala 2-Halaman**: Lembar paspor lipat ganda dengan stempel lilin segel (*wax stamp*), stempel cap kuratorial, tanda tangan pengunjung, dan QR-code unik yang dapat diunduh/dicetak di `/pass/{uuid}`.
 
-## Security Vulnerabilities
+### 7. Gerbang Kurator (Admin CMS)
+- Panel administratif terlindungi untuk mengelola kurasi karya film, jadwal sesi penayangan, arsip artikel manuskrip, serta direktori dan verifikasi kehadiran paspor pengunjung.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+---
 
-## License
+## ✦ Teknologi & Dependensi
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Komponen | Teknologi |
+| :--- | :--- |
+| **Backend Framework** | Laravel 12.x (PHP 8.2+) |
+| **Database** | SQLite (Development) / MySQL compatible |
+| **Styling & Design System** | Tailwind CSS 3.4 & Custom Niskala Tokens |
+| **Animasi & Motion** | GSAP 3.12 (ScrollTrigger), HTML5 Canvas 2D Motion Blur |
+| **Smooth Scrolling** | Lenis Scroll v1 |
+| **Fisika Taktil & 3D** | Vanilla-Tilt 3D, CSS 3D Transforms |
+| **Build Tooling** | Vite 7.x |
+
+---
+
+## ✦ Panduan Instalasi Lokal
+
+### 1. Prasyarat Sistem
+- PHP >= 8.2 (dengan ekstensi `pdo_sqlite`, `mbstring`, `openssl`, `curl`)
+- Composer >= 2.x
+- Node.js >= 18.x & NPM
+
+### 2. Kloning Repositori
+```bash
+git clone https://github.com/RadenSatyaPangestu/Kremaisiyk.git
+cd Kremaisiyk
+```
+
+### 3. Instalasi Dependensi PHP & JavaScript
+```bash
+composer install
+npm install
+```
+
+### 4. Konfigurasi Lingkungan
+Salin file konfigurasi `.env`:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+### 5. Migrasi Database & Seeding Data Kurasi
+```bash
+touch database/database.sqlite
+php artisan migrate --seed
+```
+> Akun default Gerbang Kurator:
+> - **Email**: `kurator@krema.isi.ac.id`
+> - **Password**: `niskala2026`
+
+### 6. Kompilasi Aset & Menjalankan Server
+Jalankan kompilasi aset:
+```bash
+npm run build
+```
+
+Nyalakan server pengembangan:
+```bash
+php artisan serve
+```
+Buka peramban di [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+---
+
+## ✦ Kredit & Tim Rekayasa
+
+**KREASI MAHASISWA (KREMA) ISI YOGYAKARTA 2026**  
+*Fakultas Seni Rupa dan Desain · Institut Seni Indonesia Yogyakarta*
+
+**Tim Rekayasa Digital &amp; Pengembangan Sistem:**
+- **Raden Satya**
+- **Christian Banyubiru**
+- **Daniel Anlindra Kenanga**
+
+---
+
+<div align="center">
+  <sub>✦ Ditempa dengan dedikasi untuk estetika visual dan sinema mahasiswa Indonesia ✦</sub>
+</div>
