@@ -57,81 +57,59 @@
             <span class="absolute bottom-56 sm:bottom-80 right-[28%] sm:right-[33%] text-[#DCC99D] text-[10px] sm:text-xs pointer-events-none z-10">✦</span>
 
             <!-- CARD 1 (Far Left — Sunburst Ring) -->
-            <div class="hero-tarot-card js-hero-tarot z-10 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
-                <svg class="w-11 h-11 sm:w-20 sm:h-20 text-[#BC8133]" viewBox="0 0 100 100" fill="none">
-                    <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4" />
-                    <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2" />
-                    <path d="M50 12 V24 M50 76 V88 M12 50 H24 M76 50 H88 M23 23 L32 32 M68 68 L77 77 M77 23 L68 32 M32 68 L23 77" stroke="currentColor" stroke-width="1.2" />
-                </svg>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <div class="hero-tarot-card js-hero-tarot z-10 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_01.png') }}"
+                     alt="Arkana Cincin Rasi"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
-            <!-- CARD 2 (Mid-Left — Crescent Moon & Star) -->
-            <div class="hero-tarot-card js-hero-tarot z-15 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>XVIII</span><span>✦</span></div>
-                <svg class="w-12 h-12 sm:w-24 sm:h-24 text-[#BC8133]" viewBox="0 0 100 100" fill="currentColor">
-                    <path d="M62 22 C42 25 30 44 35 64 C39 79 53 86 68 83 C52 92 31 85 23 68 C14 49 23 27 42 19 C49 16 56 17 62 22 Z" />
-                    <path d="M66 36 L68 42 L74 44 L68 46 L66 52 L64 46 L58 44 L64 42 Z" />
-                </svg>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <!-- CARD 2 (Mid-Left — Crescent Moon & Whale) -->
+            <div class="hero-tarot-card js-hero-tarot z-15 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_02.png') }}"
+                     alt="Arkana Paus Rembulan"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
-            <!-- CARD 3 (Inner-Left — Eclipse Sphere) -->
-            <div class="hero-tarot-card js-hero-tarot z-20 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>XIX</span><span>✦</span></div>
-                <div class="relative w-12 h-12 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-[#BC8133] to-[#5E3A14] border border-[#DCC99D]/60 flex items-center justify-center shadow-[0_0_25px_rgba(188,129,51,0.4)]">
-                    <span class="text-[#FFF3D1] text-sm sm:text-xl">✦</span>
-                </div>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <!-- CARD 3 (Inner-Left — Radiant Sun Sphere) -->
+            <div class="hero-tarot-card js-hero-tarot z-20 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_03.png') }}"
+                     alt="Arkana Surya Kemilau"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
-            <!-- CARD 4 (Center Crown — The Seer / Mystic Arcana) -->
-            <div class="hero-tarot-card js-hero-tarot z-25 flex flex-col items-center justify-between p-2.5 sm:p-4 border-[#DCC99D]">
-                <div class="w-full flex justify-between text-[8px] sm:text-[10px] font-mono-code text-[#DCC99D]">
-                    <span>✦</span><span>XVII</span><span>✦</span>
-                </div>
-                <svg class="w-14 h-16 sm:w-28 sm:h-32 text-[#DCC99D]" viewBox="0 0 100 120" fill="none">
-                    <!-- Crescent Crown -->
-                    <path d="M55 18 C47 20 43 28 46 35 C48 40 54 43 60 41 C53 45 43 42 39 34 C35 26 40 17 48 15 C51 14 53 15 55 18 Z" fill="currentColor" />
-                    <!-- Mystic Silhouette Lines -->
-                    <path d="M30 95 C32 68 40 55 50 55 C60 55 68 68 70 95" stroke="currentColor" stroke-width="1.2" />
-                    <circle cx="43" cy="68" r="5" stroke="currentColor" stroke-width="1" />
-                    <circle cx="57" cy="68" r="5" stroke="currentColor" stroke-width="1" />
-                    <path d="M22 45 L24 50 L29 52 L24 54 L22 59 L20 54 L15 52 L20 50 Z" fill="currentColor" />
-                    <path d="M78 45 L80 50 L85 52 L80 54 L78 59 L76 54 L71 52 L76 50 Z" fill="currentColor" />
-                </svg>
-                <span class="text-[7px] sm:text-[9px] font-display tracking-[0.22em] sm:tracking-[0.28em] text-[#DCC99D] uppercase">THE STAR</span>
+            <!-- CARD 4 (Center Crown — The Star / Mystic Arcana) -->
+            <div class="hero-tarot-card js-hero-tarot z-25 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_04.png') }}"
+                     alt="Arkana XVII The Star"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-xl"
+                     loading="eager" draggable="false" />
             </div>
 
-            <!-- CARD 5 (Inner-Right — Eclipse Sphere) -->
-            <div class="hero-tarot-card js-hero-tarot z-20 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>XXI</span><span>✦</span></div>
-                <div class="relative w-12 h-12 sm:w-24 sm:h-24 rounded-full bg-gradient-to-bl from-[#BC8133] to-[#5E3A14] border border-[#DCC99D]/60 flex items-center justify-center shadow-[0_0_25px_rgba(188,129,51,0.4)]">
-                    <span class="text-[#FFF3D1] text-sm sm:text-xl">✦</span>
-                </div>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <!-- CARD 5 (Inner-Right — Radiant Sun Sphere) -->
+            <div class="hero-tarot-card js-hero-tarot z-20 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_03.png') }}"
+                     alt="Arkana Surya Kemilau"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
-            <!-- CARD 6 (Mid-Right — Crescent Moon & Star) -->
-            <div class="hero-tarot-card js-hero-tarot z-15 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>IX</span><span>✦</span></div>
-                <svg class="w-12 h-12 sm:w-24 sm:h-24 text-[#BC8133] scale-x-[-1]" viewBox="0 0 100 100" fill="currentColor">
-                    <path d="M62 22 C42 25 30 44 35 64 C39 79 53 86 68 83 C52 92 31 85 23 68 C14 49 23 27 42 19 C49 16 56 17 62 22 Z" />
-                    <path d="M66 36 L68 42 L74 44 L68 46 L66 52 L64 46 L58 44 L64 42 Z" />
-                </svg>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <!-- CARD 6 (Mid-Right — Crescent Moon & Whale) -->
+            <div class="hero-tarot-card js-hero-tarot z-15 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_02.png') }}"
+                     alt="Arkana Paus Rembulan"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
             <!-- CARD 7 (Far Right — Sunburst Ring) -->
-            <div class="hero-tarot-card js-hero-tarot z-10 flex flex-col items-center justify-between p-2.5 sm:p-4">
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
-                <svg class="w-11 h-11 sm:w-20 sm:h-20 text-[#BC8133]" viewBox="0 0 100 100" fill="none">
-                    <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 4" />
-                    <circle cx="50" cy="50" r="14" stroke="currentColor" stroke-width="1.2" />
-                    <path d="M50 12 V24 M50 76 V88 M12 50 H24 M76 50 H88 M23 23 L32 32 M68 68 L77 77 M77 23 L68 32 M32 68 L23 77" stroke="currentColor" stroke-width="1.2" />
-                </svg>
-                <div class="w-full flex justify-between text-[7px] sm:text-[9px] text-[#BC8133]"><span>✦</span><span>✦</span></div>
+            <div class="hero-tarot-card js-hero-tarot z-10 flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/tarot/tarot_card_01.png') }}"
+                     alt="Arkana Cincin Rasi"
+                     class="w-full h-full object-contain pointer-events-none select-none drop-shadow-md"
+                     loading="eager" draggable="false" />
             </div>
 
             <!-- =================================================================
