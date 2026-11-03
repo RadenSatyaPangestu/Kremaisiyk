@@ -1,0 +1,2519 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@layer base {
+    :root {
+        /* Official NISKALA Visual Breakdown Palette */
+        --niskala-void: #0B1222;
+        --niskala-blue: #18294A;
+        --niskala-blue-deep: #111D36;
+        --niskala-paper: #DCC99D;
+        --niskala-parchment: #F5EFE2;
+        --niskala-burgundy: #6E2531;
+        --niskala-burgundy-deep: #4A1922;
+        --niskala-gold: #BC8133;
+    }
+
+    html.lenis,
+    html.lenis body {
+        height: auto;
+    }
+
+    .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-stopped {
+        overflow: hidden;
+    }
+
+    body {
+        background-color: var(--niskala-void);
+        color: var(--niskala-paper);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        overflow-x: clip;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: 'Cinzel', 'Fraunces', Georgia, serif;
+    }
+
+    .font-serif-editorial {
+        font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .font-mono-code {
+        font-family: 'Space Mono', monospace;
+    }
+}
+
+/* =========================================================================
+   1. ATMOSPHERIC TEXTURE & CANDLELIGHT
+========================================================================= */
+
+.niskala-grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.038;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+#candleSpotlight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+        circle,
+        rgba(220, 201, 157, 0.08) 0%,
+        rgba(188, 129, 51, 0.035) 36%,
+        transparent 70%
+    );
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+/* =========================================================================
+   2. HERO COVER STAGE (EXACT PDF PAGE 1 BURGUNDY & CELESTIAL ORB)
+========================================================================= */
+
+.niskala-cover-stage {
+    background:
+        radial-gradient(circle at 50% 60%, rgba(245, 176, 65, 0.16) 0%, rgba(110, 37, 49, 0.45) 40%, rgba(11, 18, 34, 0.95) 82%, #0B1222 100%),
+        linear-gradient(180deg, #3A151E 0%, #200F1B 45%, #0B1222 92%, #0B1222 100%);
+}
+
+/* Celestial Glowing Orb at the base of the Tarot Fan */
+.celestial-orb {
+    position: relative;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle at 50% 42%,
+        #FFF3D1 0%,
+        #F5B041 32%,
+        #D35400 65%,
+        rgba(110, 37, 49, 0) 100%
+    );
+    box-shadow:
+        0 0 90px 25px rgba(245, 176, 65, 0.35),
+        0 0 180px 60px rgba(188, 129, 51, 0.2),
+        inset 0 0 45px rgba(255, 255, 255, 0.65);
+}
+
+/* Individual Tarot Card in the Hero Cover Fanning Deck */
+.hero-tarot-card {
+    position: absolute;
+    width: 98px;
+    height: 162px;
+    left: 50%;
+    bottom: 42px;
+    margin-left: -49px;
+    transform-origin: 50% 112%;
+    background: linear-gradient(180deg, #16151C 0%, #0D0E14 100%);
+    border: 1.5px solid #BC8133;
+    border-radius: 8px;
+    box-shadow:
+        0 16px 35px rgba(0, 0, 0, 0.85),
+        0 0 16px rgba(188, 129, 51, 0.15);
+    will-change: transform;
+}
+
+@media (min-width: 640px) {
+    .hero-tarot-card {
+        width: 150px;
+        height: 248px;
+        margin-left: -75px;
+        bottom: 60px;
+        border-radius: 10px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-tarot-card {
+        width: 185px;
+        height: 305px;
+        margin-left: -92.5px;
+        bottom: 70px;
+    }
+}
+
+.hero-tarot-card::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(220, 201, 157, 0.38);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+@media (min-width: 640px) {
+    .hero-tarot-card::before {
+        inset: 6px;
+        border-radius: 6px;
+    }
+}
+
+/* =========================================================================
+   3. PARCHMENT / CANDLE PAPER MANUSCRIPT SECTION (PDF PAGES 2, 3, 4)
+========================================================================= */
+
+.niskala-parchment-canvas {
+    background-color: #EFECE6;
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(220, 201, 157, 0.35) 0%, transparent 60%),
+        radial-gradient(circle at 80% 75%, rgba(188, 129, 51, 0.18) 0%, transparent 55%),
+        linear-gradient(180deg, #F4EFE6 0%, #E8DEC8 100%);
+    color: #2A181D;
+    position: relative;
+}
+
+/* =========================================================================
+   3B. BABAK I — NATIVE GPU STICKY CAMERA STAGE (ZERO-SNAP)
+========================================================================= */
+
+.sticky-camera-track {
+    position: relative;
+}
+
+.sticky-camera-stage {
+    position: relative;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .sticky-camera-track {
+        height: calc(100vh + 500px);
+        position: relative;
+    }
+
+    .sticky-camera-stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
+    }
+}
+
+/* =========================================================================
+   4. AUTHENTIC ARCHED TAROT FILM CARDS & DEAL SLOTS (BABAK II)
+========================================================================= */
+
+/* =========================================================================
+   4C. BABAK I — MOBILE INTERACTIVE STACKED TAROT DECK SHUFFLE (< 1024px)
+========================================================================= */
+@media (max-width: 1023px) {
+    .niskala-mobile-deck-stage {
+        position: relative !important;
+        width: 100% !important;
+        max-width: 340px !important;
+        min-height: 560px !important;
+        margin: 0 auto !important;
+        perspective: 1000px !important;
+        touch-action: pan-y !important;
+        overflow: visible !important;
+    }
+
+    .niskala-mobile-deck-stage .philosophy-card {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        margin: 0 !important;
+        transform-origin: 50% 100% !important;
+        will-change: transform, opacity !important;
+        user-select: none !important;
+        cursor: grab !important;
+        transition: box-shadow 0.4s ease, border-color 0.4s ease !important;
+    }
+
+    .niskala-mobile-deck-stage .philosophy-card:active {
+        cursor: grabbing !important;
+    }
+}
+
+.mobile-tarot-pill {
+    padding: 3.5px 11px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-family: var(--font-mono, monospace);
+    letter-spacing: 0.15em;
+    border: 1px solid rgba(188, 129, 51, 0.35);
+    background: rgba(11, 18, 34, 0.75);
+    color: rgba(220, 201, 157, 0.7);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    cursor: pointer;
+}
+
+.mobile-tarot-pill.active {
+    border-color: #F5B041;
+    background: rgba(245, 176, 65, 0.18);
+    color: #FFF8E7;
+    box-shadow: 0 0 16px rgba(245, 176, 65, 0.4);
+}
+
+.tarot-vessel {
+    position: relative;
+    background: linear-gradient(180deg, #162544 0%, #0C1528 100%);
+    border: 1.5px solid rgba(188, 129, 51, 0.65);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow:
+        0 28px 65px -12px rgba(2, 6, 15, 0.92),
+        0 0 30px rgba(188, 129, 51, 0.08);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.tarot-vessel::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(220, 201, 157, 0.22);
+    border-radius: 11px;
+    pointer-events: none;
+    z-index: 20;
+    transition: border-color 0.4s ease;
+}
+
+.tarot-vessel:hover {
+    border-color: #DCC99D;
+    box-shadow:
+        0 38px 85px -10px rgba(0, 0, 0, 0.98),
+        0 0 45px rgba(188, 129, 51, 0.38);
+    transform: translateY(-10px) scale(1.025) rotate(0deg) !important;
+    z-index: 30;
+}
+
+.tarot-vessel:hover::before {
+    border-color: rgba(255, 243, 209, 0.55);
+}
+
+/* Cathedral / Tarot Arch Mask for Movie Poster */
+.tarot-arch-mask {
+    border-top-left-radius: 140px;
+    border-top-right-radius: 140px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border: 1px solid rgba(188, 129, 51, 0.5);
+}
+
+/* =========================================================================
+   5. ORNATE DOUBLE FRAMES & BURGUNDY SEALS
+========================================================================= */
+
+.niskala-double-frame {
+    position: relative;
+    border: 1px solid rgba(188, 129, 51, 0.5);
+    background: linear-gradient(180deg, rgba(24, 41, 74, 0.85) 0%, rgba(11, 18, 34, 0.94) 100%);
+    box-shadow:
+        0 25px 60px rgba(3, 7, 16, 0.85),
+        inset 0 0 45px rgba(188, 129, 51, 0.05);
+}
+
+.niskala-double-frame::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(220, 201, 157, 0.2);
+    pointer-events: none;
+}
+
+.candle-paper-surface {
+    background: linear-gradient(165deg, #E8DAC0 0%, #D5C095 100%);
+    color: #18294A;
+    border: 1px solid #BC8133;
+    box-shadow: 0 22px 50px rgba(4, 9, 20, 0.75);
+}
+
+/* =========================================================================
+   GLOBAL NISKALA BUTTON DESIGN SYSTEM (Modern Celestial Editorial Luxury)
+========================================================================= */
+
+/* Constellation Star Node (✦) Dynamic Glow & Rotation */
+.constellation-star-node {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease, filter 0.3s ease;
+    will-change: transform, filter;
+    line-height: 1;
+}
+
+button:hover .constellation-star-node,
+a:hover .constellation-star-node,
+.niskala-filter-btn:hover .constellation-star-node,
+.niskala-filter-btn.active .constellation-star-node {
+    transform: scale(1.35) rotate(45deg);
+    color: #FFF3D1 !important;
+    filter: drop-shadow(0 0 6px rgba(255, 243, 209, 0.95)) drop-shadow(0 0 14px rgba(245, 176, 65, 0.65));
+}
+
+button:active .constellation-star-node,
+a:active .constellation-star-node {
+    transform: scale(0.95) rotate(90deg);
+}
+
+/* Shimmer Light-Ray Sweep Shared Animation for Global Buttons */
+.burgundy-seal,
+.btn-niskala-secondary,
+.niskala-filter-btn,
+.btn-3d-wax-seal,
+.btn-3d-enamel-plaque {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.burgundy-seal::after,
+.btn-niskala-secondary::after,
+.niskala-filter-btn::after,
+.btn-3d-wax-seal::after,
+.btn-3d-enamel-plaque::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transform: skewX(-22deg);
+    pointer-events: none;
+    transition: none;
+}
+
+.burgundy-seal:hover::after,
+.btn-niskala-secondary:hover::after,
+.niskala-filter-btn:hover::after,
+.btn-3d-wax-seal:hover::after,
+.btn-3d-enamel-plaque:hover::after {
+    left: 140%;
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Global Primary Action Button: Royal Garnet Glass Capsule */
+.burgundy-seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(255, 140, 160, 0.35) 0%, transparent 65%),
+        linear-gradient(180deg, #A8243A 0%, #721626 50%, #3D0812 100%);
+    border: 1.2px solid rgba(235, 185, 120, 0.75);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(200, 145, 80, 0.65);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.45) inset,
+        0 8px 22px -3px rgba(0, 0, 0, 0.75),
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(168, 36, 58, 0.25);
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.burgundy-seal:hover {
+    transform: translateY(-2.5px) scale(1.02);
+    border-color: #FFF3D1;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(255, 160, 180, 0.45) 0%, transparent 65%),
+        linear-gradient(180deg, #BD2B44 0%, #851C2D 50%, #4A0B16 100%);
+    box-shadow:
+        0 0 0 1px rgba(255, 243, 209, 0.65),
+        0 2px 0 rgba(255, 255, 255, 0.7) inset,
+        0 14px 30px -3px rgba(0, 0, 0, 0.8),
+        0 0 32px rgba(220, 50, 75, 0.6);
+    color: #FFFFFF;
+}
+
+.burgundy-seal:active {
+    transform: translateY(1.5px) scale(0.98);
+    box-shadow:
+        0 0 0 4px rgba(245, 176, 65, 0.4),
+        0 2px 4px rgba(0, 0, 0, 0.9) inset,
+        0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* 2. Global Secondary / Utility Action Button: Obsidian Sapphire Glass */
+.btn-niskala-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(140, 190, 255, 0.28) 0%, transparent 65%),
+        linear-gradient(180deg, #1C3258 0%, #101B30 50%, #070B14 100%);
+    border: 1.2px solid rgba(220, 185, 130, 0.65);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(188, 129, 51, 0.55);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 8px 20px -3px rgba(0, 0, 0, 0.7),
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        0 0 16px rgba(188, 129, 51, 0.2);
+    color: #F0E6D2;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.btn-niskala-secondary:hover {
+    transform: translateY(-2px) scale(1.02);
+    border-color: #FFF3D1;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(160, 210, 255, 0.38) 0%, transparent 65%),
+        linear-gradient(180deg, #254274 0%, #152440 50%, #0A101C 100%);
+    box-shadow:
+        0 0 0 1px rgba(255, 243, 209, 0.55),
+        0 2px 0 rgba(255, 255, 255, 0.55) inset,
+        0 12px 26px -3px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(188, 129, 51, 0.5);
+}
+
+.btn-niskala-secondary:active {
+    transform: translateY(1.5px) scale(0.98);
+    box-shadow:
+        0 0 0 4px rgba(188, 129, 51, 0.4),
+        0 2px 4px rgba(0, 0, 0, 0.9) inset,
+        0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* 3. Global Filter Pills: Dynamic Sapphire & Royal Garnet */
+.niskala-filter-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: rgba(14, 22, 38, 0.75);
+    border: 1.2px solid rgba(188, 129, 51, 0.45);
+    border-top-color: rgba(220, 201, 157, 0.65);
+    border-bottom-color: rgba(160, 110, 45, 0.5);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 4px 12px -2px rgba(0, 0, 0, 0.6);
+    color: rgba(220, 201, 157, 0.85);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.niskala-filter-btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    border-color: #FFF3D1;
+    color: #FFFFFF;
+    background: rgba(22, 34, 58, 0.9);
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.4) inset,
+        0 8px 18px -2px rgba(0, 0, 0, 0.7),
+        0 0 16px rgba(188, 129, 51, 0.35);
+}
+
+.niskala-filter-btn.active {
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(255, 140, 160, 0.35) 0%, transparent 65%),
+        linear-gradient(180deg, #A8243A 0%, #721626 50%, #3D0812 100%);
+    border: 1.2px solid rgba(255, 225, 175, 0.85);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(200, 145, 80, 0.7);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.5) inset,
+        0 8px 22px -3px rgba(0, 0, 0, 0.75),
+        0 0 24px rgba(220, 50, 75, 0.55);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+/* 4. Global Circular Jewel Close Button */
+.btn-niskala-close {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 240, 200, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #201018 0%, #10060C 65%, #050204 100%);
+    border: 1.5px solid rgba(210, 165, 95, 0.65);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(188, 129, 51, 0.55);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 8px 20px -2px rgba(0, 0, 0, 0.8),
+        0 0 16px rgba(188, 129, 51, 0.2);
+    color: #F5EFE2;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.btn-niskala-close:hover {
+    transform: scale(1.12);
+    border-color: #FFF3D1;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+        linear-gradient(180deg, #A8243A 0%, #63121F 60%, #29050C 100%);
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.6) inset,
+        0 12px 26px -2px rgba(0, 0, 0, 0.85),
+        0 0 25px rgba(245, 176, 65, 0.55);
+}
+
+.btn-niskala-close:hover span {
+    transform: rotate(90deg);
+}
+
+.btn-niskala-close span {
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Slow Celestial Rotation */
+@keyframes slowOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slowOrbitReverse {
+    from {
+        transform: rotate(360deg);
+    }
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+.orbit-cw {
+    animation: slowOrbit 48s linear infinite;
+}
+
+.orbit-ccw {
+    animation: slowOrbitReverse 64s linear infinite;
+}
+
+/* =========================================================================
+   6. THE NISKALA GRIMOIRE 3D BOOK SHELF & VINTAGE PAGE-FLIP READER (BABAK V)
+========================================================================= */
+
+/* 3D Book Container on the Shelf */
+.niskala-book-scene {
+    perspective: 1400px;
+}
+
+.niskala-3d-book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 2.85;
+    transform-style: preserve-3d;
+    transform: rotateY(-14deg) rotateX(4deg);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.65s ease;
+    cursor: pointer;
+}
+
+.niskala-3d-book:hover {
+    transform: rotateY(-28deg) rotateX(6deg) translateY(-10px) translateZ(14px);
+}
+
+/* Front Hardcover swings open slightly on hover to reveal vintage pages */
+.niskala-book-cover {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 2px 5px 5px 2px;
+    border: 1.5px solid #8F5E20;
+    border-top-color: #DCC99D;
+    border-left-color: #BC8133;
+    border-bottom-color: #381A08;
+    border-right-color: #4A240A;
+    box-shadow:
+        -8px 16px 36px rgba(0, 0, 0, 0.88),
+        inset 6px 0 14px rgba(0, 0, 0, 0.6),
+        inset 0 0 25px rgba(188, 129, 51, 0.16);
+    z-index: 20;
+    backface-visibility: hidden;
+}
+
+.niskala-3d-book:hover .niskala-book-cover {
+    transform: rotateY(-26deg);
+}
+
+/* Raised Book Spine Crease on Left of Cover */
+.niskala-book-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 12px;
+    width: 3px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(220, 201, 157, 0.25), rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+}
+
+/* Ornate Inner Gold Foil Frame on Book Cover */
+.niskala-book-cover::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 22px;
+    right: 10px;
+    border: 1px solid rgba(220, 201, 157, 0.38);
+    border-radius: 2px 6px 6px 2px;
+    pointer-events: none;
+}
+
+/* 3D Left Book Spine */
+.niskala-book-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    transform-origin: left center;
+    transform: rotateY(90deg) translateX(-14px);
+    background: linear-gradient(90deg, #2A0E14 0%, #521A24 50%, #1F0A0E 100%);
+    border-y: 1px solid #BC8133;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+/* Inner Stacked Vintage Pages Block (Visible when cover swings ajar on hover) */
+.niskala-book-pages-block {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 6px;
+    right: 4px;
+    border-radius: 2px 8px 8px 2px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #E8D8B5 0px,
+            #E8D8B5 2px,
+            #C9B386 2px,
+            #C9B386 3px
+        );
+    border-right: 4px solid #B89F6D;
+    border-top: 2px solid #D5C197;
+    border-bottom: 3px solid #9E8656;
+    box-shadow:
+        16px 22px 40px rgba(0, 0, 0, 0.88),
+        inset -8px 0 18px rgba(70, 45, 20, 0.35);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+}
+
+/* Cover Color Variants */
+.book-theme-burgundy {
+    background:
+        radial-gradient(circle at 55% 35%, rgba(188, 129, 51, 0.16) 0%, transparent 65%),
+        linear-gradient(155deg, #6E2531 0%, #46151E 60%, #2B0C12 100%);
+}
+
+.book-theme-constellation {
+    background:
+        radial-gradient(circle at 55% 35%, rgba(188, 129, 51, 0.16) 0%, transparent 65%),
+        linear-gradient(155deg, #1D325A 0%, #13213D 60%, #0A1324 100%);
+}
+
+.book-theme-amber {
+    background:
+        radial-gradient(circle at 55% 35%, rgba(255, 243, 209, 0.14) 0%, transparent 65%),
+        linear-gradient(155deg, #63421B 0%, #3E280E 65%, #241607 100%);
+}
+
+/* =========================================================================
+   VINTAGE OLD-BOOK OPEN SPREAD & StPageFlip PAGES (HIGH-PERFORMANCE 60 FPS)
+========================================================================= */
+
+/* Outer Leather Hardcover Binding Under the Open Pages */
+.vintage-open-book-binding {
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(188, 129, 51, 0.08) 0%, transparent 70%),
+        linear-gradient(180deg, #260A10 0%, #150508 50%, #0B0204 100%);
+    padding: 18px 22px 22px 22px;
+    border: 1.5px solid rgba(188, 129, 51, 0.7);
+    border-top-color: rgba(255, 243, 209, 0.8);
+    border-radius: 16px;
+    box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.95),
+        0 15px 35px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(188, 129, 51, 0.15),
+        inset 0 0 0 1px rgba(188, 129, 51, 0.25),
+        inset 0 0 35px rgba(0, 0, 0, 0.9);
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 640px) {
+    .vintage-open-book-binding {
+        padding: 8px 10px 12px 10px;
+        border-radius: 12px;
+    }
+}
+
+/* 4 Ornate Brass Filigree Corners on the Open Hardcover */
+.vintage-book-corner {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    pointer-events: none;
+    z-index: 25;
+    color: #BC8133;
+    opacity: 0.85;
+}
+.vintage-book-corner.top-left { top: 3px; left: 3px; }
+.vintage-book-corner.top-right { top: 3px; right: 3px; transform: scaleX(-1); }
+.vintage-book-corner.bottom-left { bottom: 3px; left: 3px; transform: scaleY(-1); }
+.vintage-book-corner.bottom-right { bottom: 3px; right: 3px; transform: scale(-1); }
+
+@media (max-width: 640px) {
+    .vintage-book-corner { width: 22px; height: 22px; }
+}
+
+/* Stacked Paper Block Thickness (Left & Right Flanks) */
+.book-paper-stack-left,
+.book-paper-stack-right {
+    position: absolute;
+    top: 16px;
+    bottom: 20px;
+    width: 14px;
+    pointer-events: none;
+    z-index: 5;
+    border-radius: 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+}
+
+.book-paper-stack-left {
+    left: 6px;
+    background: repeating-linear-gradient(
+        0deg,
+        #D2BD95 0px,
+        #D2BD95 1.5px,
+        #BEA779 1.5px,
+        #BEA779 3px
+    );
+    border-left: 1px solid rgba(80, 50, 20, 0.5);
+    border-right: 1px solid rgba(50, 30, 10, 0.4);
+    box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+.book-paper-stack-right {
+    right: 6px;
+    background: repeating-linear-gradient(
+        0deg,
+        #D2BD95 0px,
+        #D2BD95 1.5px,
+        #BEA779 1.5px,
+        #BEA779 3px
+    );
+    border-right: 1px solid rgba(80, 50, 20, 0.5);
+    border-left: 1px solid rgba(50, 30, 10, 0.4);
+    box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+    .book-paper-stack-left,
+    .book-paper-stack-right {
+        display: none;
+    }
+}
+
+/* Sanctum Nocturnal Backdrop (Spotlight + Atmospheric Depth) */
+.curator-sanctum-backdrop {
+    background:
+        radial-gradient(ellipse at 50% 50%, rgba(245, 176, 65, 0.15) 0%, rgba(110, 37, 49, 0.28) 36%, rgba(6, 10, 20, 0.96) 75%, #04070E 100%),
+        #060A14;
+}
+
+/* =========================================================================
+   CELESTIAL OBSERVATORY & CONSTELLATION BACKGROUND MECHANICS
+   Subtle, organic, non-distracting kinetic sky for #vintageBookModal
+========================================================================= */
+
+/* A. Celestial Dome Grid Subtle Breathing */
+.celestial-dome-grid {
+    animation: dome-grid-breath 28s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+@keyframes dome-grid-breath {
+    0% { opacity: 0.12; }
+    100% { opacity: 0.22; }
+}
+
+/* B. Four Corner Constellation Drift Animations (Ultra-slow, organic) */
+.constellation-cluster {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+}
+.constellation-drift-1 {
+    animation: constellation-drift-1 54s ease-in-out infinite;
+}
+.constellation-drift-2 {
+    animation: constellation-drift-2 62s ease-in-out infinite;
+}
+.constellation-drift-3 {
+    animation: constellation-drift-3 48s ease-in-out infinite;
+}
+.constellation-drift-4 {
+    animation: constellation-drift-4 58s ease-in-out infinite;
+}
+
+@keyframes constellation-drift-1 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(10px, 8px) rotate(1.8deg); }
+}
+@keyframes constellation-drift-2 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-8px, 10px) rotate(-1.6deg); }
+}
+@keyframes constellation-drift-3 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(8px, -9px) rotate(-1.4deg); }
+}
+@keyframes constellation-drift-4 {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-10px, -8px) rotate(1.5deg); }
+}
+
+/* C. Soft Breathing / Twinkling on Star Nodes */
+@keyframes star-soft-breath {
+    0%, 100% { opacity: 0.35; transform: scale(0.92); }
+    50% { opacity: 0.98; transform: scale(1.18); }
+}
+.star-pulse-1 { animation: star-soft-breath 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.star-pulse-2 { animation: star-soft-breath 5.8s ease-in-out 1.2s infinite; transform-box: fill-box; transform-origin: center; }
+.star-pulse-3 { animation: star-soft-breath 7.0s ease-in-out 2.5s infinite; transform-box: fill-box; transform-origin: center; }
+.star-pulse-4 { animation: star-soft-breath 5.2s ease-in-out 3.7s infinite; transform-box: fill-box; transform-origin: center; }
+
+/* D. Cosmic Amber Stardust Specks (Candlelight Embers / Celestial Dust) */
+.celestial-stardust-field {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.stardust-speck {
+    position: absolute;
+    width: 2.5px;
+    height: 2.5px;
+    border-radius: 50%;
+    background: #F5B041;
+    box-shadow: 0 0 6px rgba(245, 176, 65, 0.85), 0 0 12px rgba(220, 201, 157, 0.45);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: stardust-float linear infinite;
+}
+@keyframes stardust-float {
+    0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) scale(0.6);
+    }
+    20% {
+        opacity: 0.55;
+    }
+    80% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-220px) translateX(25px) scale(1.2);
+    }
+}
+.speck-1  { top: 18%; left: 14%; animation-duration: 22s; animation-delay: 0s; }
+.speck-2  { top: 26%; left: 84%; animation-duration: 28s; animation-delay: 4s; }
+.speck-3  { top: 72%; left: 10%; animation-duration: 20s; animation-delay: 2s; }
+.speck-4  { top: 76%; left: 86%; animation-duration: 26s; animation-delay: 7s; }
+.speck-5  { top: 42%; left: 7%;  animation-duration: 24s; animation-delay: 5s; }
+.speck-6  { top: 58%; left: 91%; animation-duration: 30s; animation-delay: 1s; }
+.speck-7  { top: 14%; left: 28%; animation-duration: 21s; animation-delay: 9s; }
+.speck-8  { top: 12%; left: 72%; animation-duration: 27s; animation-delay: 3s; }
+.speck-9  { top: 84%; left: 22%; animation-duration: 23s; animation-delay: 8s; }
+.speck-10 { top: 86%; left: 78%; animation-duration: 25s; animation-delay: 11s; }
+.speck-11 { top: 34%; left: 17%; animation-duration: 22s; animation-delay: 6s; }
+.speck-12 { top: 64%; left: 82%; animation-duration: 29s; animation-delay: 10s; }
+.speck-13 { top: 20%; left: 54%; animation-duration: 32s; animation-delay: 13s; }
+.speck-14 { top: 80%; left: 46%; animation-duration: 31s; animation-delay: 15s; }
+
+/* Archival Desk Mat Under the Grimoire */
+.archival-desk-mat {
+    position: absolute;
+    inset: -14px -18px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(20, 34, 62, 0.45) 0%, rgba(9, 15, 28, 0.85) 100%);
+    border: 1px solid rgba(188, 129, 51, 0.3);
+    border-top-color: rgba(220, 201, 157, 0.5);
+    box-shadow:
+        0 40px 95px rgba(0, 0, 0, 0.95),
+        inset 0 0 35px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================================================
+   10. MODERN CELESTIAL EDITORIAL LUXURY (Ultra-Polished Rounded Glass Controls)
+   Understated luxury: Dual-layer specular rims, sweeping diamond shimmer, tactile spring
+========================================================================= */
+
+/* Shimmer Light-Ray Sweep Animation */
+.btn-3d-wax-seal,
+.btn-3d-enamel-plaque {
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.btn-3d-wax-seal::after,
+.btn-3d-enamel-plaque::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-22deg);
+    pointer-events: none;
+    transition: none;
+}
+
+.btn-3d-wax-seal:hover::after,
+.btn-3d-enamel-plaque:hover::after {
+    left: 140%;
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A. Royal Garnet Glass Capsule ("Tutup Buku" & "Folio Maju") */
+.btn-3d-wax-seal {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1.45rem;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(255, 140, 160, 0.35) 0%, transparent 65%),
+        linear-gradient(180deg, #A8243A 0%, #721626 50%, #3D0812 100%);
+    border: 1.2px solid rgba(235, 185, 120, 0.75);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(200, 145, 80, 0.65);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.45) inset,
+        0 8px 22px -3px rgba(0, 0, 0, 0.75),
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(168, 36, 58, 0.25);
+    color: #FFFFFF;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.16em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.btn-3d-wax-seal:hover {
+    transform: translateY(-2.5px) scale(1.03);
+    border-color: #FFF3D1;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(255, 160, 180, 0.45) 0%, transparent 65%),
+        linear-gradient(180deg, #BD2B44 0%, #851C2D 50%, #4A0B16 100%);
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.7) inset,
+        0 12px 28px -3px rgba(0, 0, 0, 0.8),
+        0 0 30px rgba(220, 50, 75, 0.55);
+    color: #FFFFFF;
+}
+
+.btn-3d-wax-seal:active {
+    transform: translateY(1.5px) scale(0.97);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.9) inset,
+        0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* B. Obsidian Sapphire Glass Capsule ("Halaman Penuh" & "Folio Lalu") */
+.btn-3d-enamel-plaque {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.35rem;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(140, 190, 255, 0.28) 0%, transparent 65%),
+        linear-gradient(180deg, #1C3258 0%, #101B30 50%, #070B14 100%);
+    border: 1.2px solid rgba(220, 185, 130, 0.65);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(188, 129, 51, 0.55);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 8px 20px -3px rgba(0, 0, 0, 0.7),
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        0 0 16px rgba(188, 129, 51, 0.2);
+    color: #F0E6D2;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.16em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.btn-3d-enamel-plaque:hover {
+    transform: translateY(-2.5px) scale(1.03);
+    border-color: #FFF3D1;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(160, 210, 255, 0.38) 0%, transparent 65%),
+        linear-gradient(180deg, #254274 0%, #152440 50%, #0A101C 100%);
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.55) inset,
+        0 12px 26px -3px rgba(0, 0, 0, 0.75),
+        0 0 25px rgba(188, 129, 51, 0.45);
+}
+
+.btn-3d-enamel-plaque:active {
+    transform: translateY(1.5px) scale(0.97);
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.9) inset,
+        0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* C. Recessed Typewriter Slug Badges */
+.recessed-key-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 7px;
+    font-size: 8.5px;
+    font-family: 'Space Mono', monospace;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(220, 201, 157, 0.45);
+    border-radius: 9999px;
+    box-shadow:
+        inset 0 1.5px 2px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.15);
+    color: #DCC99D;
+}
+
+/* D. Sleek Circular Astrolabe Side Wings */
+.book-side-wing-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 240, 200, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #2A1722 0%, #140A10 65%, #080306 100%);
+    border: 1.5px solid rgba(210, 165, 95, 0.7);
+    border-top-color: #FFF3D1;
+    border-bottom-color: rgba(188, 129, 51, 0.6);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 10px 24px -2px rgba(0, 0, 0, 0.85),
+        0 0 18px rgba(188, 129, 51, 0.22);
+    color: #F5EFE2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.book-side-wing-btn:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.16);
+    border-color: #FFF3D1;
+    color: #FFFFFF;
+    background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4) 0%, transparent 45%),
+        linear-gradient(180deg, #A8243A 0%, #63121F 60%, #29050C 100%);
+    box-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.65) inset,
+        0 14px 32px -2px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(245, 176, 65, 0.65);
+}
+
+.book-side-wing-btn:active:not(:disabled) {
+    transform: translateY(-50%) scale(0.96);
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+.book-side-wing-btn:disabled {
+    opacity: 0.18;
+    cursor: not-allowed;
+    border-color: rgba(188, 129, 51, 0.2);
+    box-shadow: none;
+}
+
+.book-side-wing-left {
+    left: -25px;
+}
+
+.book-side-wing-right {
+    right: -25px;
+}
+
+@media (max-width: 768px) {
+    .book-side-wing-btn {
+        width: 38px;
+        height: 38px;
+    }
+    .book-side-wing-left { left: -12px; }
+    .book-side-wing-right { right: -12px; }
+}
+
+/* Tooltip on Wing Hover */
+.book-wing-tooltip {
+    position: absolute;
+    white-space: nowrap;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    background: #080D1A;
+    border: 1px solid rgba(188, 129, 51, 0.6);
+    color: #F5EFE2;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.book-side-wing-left .book-wing-tooltip {
+    left: 56px;
+    transform: translateX(-4px);
+}
+.book-side-wing-left:hover:not(:disabled) .book-wing-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.book-side-wing-right .book-wing-tooltip {
+    right: 56px;
+    transform: translateX(4px);
+}
+.book-side-wing-right:hover:not(:disabled) .book-wing-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* E. Folio Scrubber Modern Pearl & Ruby Beads */
+.folio-scrubber-dot {
+    position: relative;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: rgba(12, 18, 30, 0.85);
+    border: 1px solid rgba(188, 129, 51, 0.35);
+    border-top-color: rgba(220, 201, 157, 0.6);
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    color: rgba(220, 201, 157, 0.7);
+}
+
+.folio-scrubber-dot:hover {
+    color: #FFFFFF;
+    border-color: #FFF3D1;
+    transform: scale(1.18);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.8),
+        0 0 12px rgba(188, 129, 51, 0.5);
+}
+
+@keyframes folio-dot-pulse {
+    0%, 100% {
+        box-shadow:
+            0 0 16px rgba(245, 176, 65, 0.85),
+            0 0 0 2px rgba(245, 176, 65, 0.4),
+            0 4px 12px rgba(0, 0, 0, 0.8);
+    }
+    50% {
+        box-shadow:
+            0 0 24px rgba(245, 176, 65, 1),
+            0 0 0 4px rgba(245, 176, 65, 0.65),
+            0 4px 14px rgba(0, 0, 0, 0.9);
+    }
+}
+
+.folio-scrubber-dot.active {
+    color: #FFFFFF;
+    font-weight: bold;
+    transform: scale(1.28);
+    background: linear-gradient(180deg, #E0364C 0%, #8A1B28 60%, #4A0B14 100%);
+    border: 1.2px solid #FFF3D1;
+    animation: folio-dot-pulse 2.2s infinite ease-in-out;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+/* Individual Vintage Paper Leaf inside StPageFlip */
+.vintage-book-page {
+    background-color: #EFE4CF;
+    background-image:
+        radial-gradient(ellipse at 50% 45%, #FBF6EB 0%, #E9DABF 55%, #D4BE93 88%, #BEA575 100%);
+    color: #26151A;
+    border: 1px solid rgba(142, 107, 56, 0.4);
+    box-sizing: border-box;
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Organic Soft Gutter Shadow for Left vs Right Pages (Zero Artificial Hard Lines) */
+.vintage-book-page.--left {
+    border-right: none;
+    box-shadow:
+        inset -16px 0 24px -8px rgba(60, 40, 20, 0.18),
+        inset 6px 0 12px rgba(130, 95, 45, 0.06);
+}
+
+.vintage-book-page.--right {
+    border-left: none;
+    box-shadow:
+        inset 16px 0 24px -8px rgba(60, 40, 20, 0.18),
+        inset -6px 0 12px rgba(130, 95, 45, 0.06);
+}
+
+/* Hardcover Leaf Inside StPageFlip (Both Front and Back) */
+.vintage-book-hardcover {
+    background-color: #38131B;
+    background-image:
+        radial-gradient(circle at 50% 35%, rgba(188, 129, 51, 0.25) 0%, transparent 70%),
+        linear-gradient(155deg, #5B1B25 0%, #381118 60%, #1F070C 100%);
+    color: #F5EFE2;
+    border: 2.5px solid #BC8133;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    position: relative;
+}
+
+/* Hardcover inner gilded double border */
+.vintage-book-hardcover::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(220, 201, 157, 0.45);
+    pointer-events: none;
+}
+
+.vintage-book-hardcover::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border: 0.5px dashed rgba(188, 129, 51, 0.4);
+    pointer-events: none;
+}
+
+/* Medieval / Tarot Illuminated Drop-Cap for First Letter */
+.illuminated-excerpt::first-letter {
+    float: left;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 3.1rem;
+    line-height: 0.82;
+    padding: 7px 11px 5px 9px;
+    margin-right: 10px;
+    margin-top: 2px;
+    color: #F5EFE2;
+    background-color: #6E2531;
+    border: 1px solid #BC8133;
+    box-shadow: 2px 2px 0px rgba(24, 41, 74, 0.25);
+}
+
+/* Wax Seal Emblem */
+.burgundy-wax-seal {
+    background: radial-gradient(circle at 35% 35%, #8F3040 0%, #6E2531 60%, #46141D 100%);
+    border: 1.5px dashed rgba(220, 201, 157, 0.55);
+    box-shadow:
+        0 6px 16px rgba(70, 20, 29, 0.6),
+        inset 0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================================
+   7. MOBILE-FIRST TACTILE SWIPE DECKS (NO SCROLLBAR CLUTTER)
+========================================================================= */
+.niskala-mobile-deck {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.niskala-mobile-deck::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================================================
+   8. IMMERSIVE READING MODE (HIDE OUTSIDE CHROME WHEN BOOK IS OPEN)
+========================================================================= */
+header,
+nav,
+.niskala-viewport-frame {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+body.niskala-reading-active header,
+body.niskala-reading-active nav,
+body.niskala-reading-active .niskala-viewport-frame {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(8px);
+}
+
+body.niskala-reading-active header {
+    transform: translateY(-8px);
+}
+
+/* =========================================================================
+   9. 3D FLYING BOOK PROXY & CINEMATIC COVER HINGE
+========================================================================= */
+#flyingBookProxy {
+    position: fixed;
+    z-index: 105;
+    pointer-events: none;
+    transform-style: preserve-3d;
+    perspective: 1800px;
+    display: none;
+}
+
+.flying-book-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+/* Interior base paper sheet visible under the opening cover */
+.flying-book-base {
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: #F4E8D0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+}
+
+/* The 3D swinging hardcover on the left axis */
+.flying-book-hinge-cover {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    will-change: transform;
+    border-radius: 4px;
+}
+
+/* Front face of hardcover (what you see on the shelf) */
+.flying-cover-face-front {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Back face of hardcover (inside front cover, visible after swinging 180 deg) */
+.flying-cover-face-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: rotateY(180deg);
+    border-radius: 4px;
+    background: #101626;
+    border: 1px solid rgba(188, 129, 51, 0.4);
+    overflow: hidden;
+}
+
+/* =========================================================================
+   10. BABAK II — THE NISKALA CELESTIAL DISC & REEL SLEEVE (TRUE 3D TABLE)
+========================================================================= */
+
+/* Individual Disc, Sleeve & 3D Perspective Table Unit */
+.niskala-disc-scene {
+    perspective: 1400px;
+    position: relative;
+    padding-top: 8px;
+    padding-left: 10px;
+    padding-right: 52px; /* Room for the Celestial Disc peeking & sliding out on the right */
+    padding-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+@media (min-width: 640px) {
+    .niskala-disc-scene {
+        padding-right: 64px;
+    }
+}
+
+/* 3D Wrapper Holding Both the Sleeve and the Sliding Disc Above the Table */
+.niskala-disc-artifact {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(3deg) rotateY(-5deg);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    z-index: 15;
+}
+
+.niskala-disc-scene:hover .niskala-disc-artifact {
+    transform: translateY(-12px) rotateX(5deg) rotateY(-9deg) scale(1.02);
+    z-index: 30;
+}
+
+/* =========================================================================
+   TRUE 3D PERSPECTIVE TABLETOP PEDESTAL (SURFACE + THICK FRONT BEVEL)
+========================================================================= */
+.niskala-3d-table-deck {
+    position: relative;
+    width: calc(100% + 42px);
+    margin-left: -8px;
+    margin-top: -22px; /* Tucks under the bottom of the Sleeve & Disc so they sit ON the table */
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* 1. Angled 3D Top Surface Plane of the Table (Perspective RotateX) */
+.niskala-3d-table-surface {
+    position: relative;
+    height: 56px;
+    width: 100%;
+    transform: perspective(420px) rotateX(58deg);
+    transform-origin: bottom center;
+    border-radius: 8px 8px 0 0;
+    background:
+        /* Specular candlelight reflection on the polished table top */
+        radial-gradient(ellipse at 50% 35%, rgba(245, 176, 65, 0.22) 0%, transparent 65%),
+        /* Rich Ebony & Mahogany Polished Wood Surface */
+        linear-gradient(180deg, #0D070A 0%, #241218 42%, #3D1E26 82%, #52291F 100%);
+    border-top: 1.5px solid rgba(188, 129, 51, 0.55);
+    border-left: 1.5px solid rgba(188, 129, 51, 0.45);
+    border-right: 1.5px solid rgba(188, 129, 51, 0.45);
+    box-shadow: inset 0 10px 25px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+}
+
+/* Engraved Golden Astrolabe Inlay Line on the 3D Table Surface */
+.niskala-3d-table-surface::before {
+    content: "";
+    position: absolute;
+    inset: 6px 14px;
+    border: 1px dashed rgba(220, 201, 157, 0.32);
+    border-radius: 4px;
+}
+
+/* Realistic Contact Shadow Cast by the Sleeve & Disc onto the 3D Table Surface */
+.niskala-disc-table-shadow {
+    position: absolute;
+    bottom: 10px;
+    left: 8%;
+    right: 14%;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 55%, transparent 85%);
+    filter: blur(5px);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.niskala-disc-scene:hover .niskala-disc-table-shadow {
+    transform: scaleX(1.12) scaleY(0.75);
+    opacity: 0.65;
+}
+
+/* 2. Thick 3D Front Wooden & Brass Bevel Edge of the Table */
+.niskala-3d-table-edge {
+    position: relative;
+    height: 24px;
+    width: 100%;
+    border-radius: 0 0 8px 8px;
+    background:
+        linear-gradient(
+            180deg,
+            #E5B869 0%,
+            #B8802E 12%,
+            #4A251B 18%,
+            #2B140E 65%,
+            #120805 100%
+        );
+    border-left: 1.5px solid #BC8133;
+    border-right: 1.5px solid #BC8133;
+    border-bottom: 1.5px solid rgba(188, 129, 51, 0.65);
+    box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.95),
+        0 4px 14px rgba(188, 129, 51, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Brass Nameplate Riveted onto the Front Edge of the 3D Table */
+.niskala-table-brass-plate {
+    padding: 1px 12px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #8A5A1E 0%, #DCC99D 50%, #8A5A1E 100%);
+    color: #1A0B0E;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.8),
+        inset 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================================================
+   THE SLIDING CELESTIAL CINEMA DISC (RIGHT POCKET)
+========================================================================= */
+.niskala-celestial-disc {
+    position: absolute;
+    top: 48%;
+    right: -42px;
+    width: 76%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9999px;
+    transform: translateY(-50%) translateZ(-6px) rotate(0deg);
+    background:
+        conic-gradient(
+            from 35deg,
+            rgba(255, 243, 209, 0.2) 0deg,
+            transparent 40deg,
+            rgba(188, 129, 51, 0.28) 110deg,
+            transparent 165deg,
+            rgba(255, 243, 209, 0.22) 215deg,
+            transparent 265deg,
+            rgba(188, 129, 51, 0.24) 325deg,
+            rgba(255, 243, 209, 0.2) 360deg
+        ),
+        repeating-radial-gradient(
+            circle at center,
+            #101522 0px,
+            #101522 2px,
+            #1B2336 3px,
+            #0B0E17 4px
+        );
+    border: 2px solid #BC8133;
+    box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.9),
+        inset 0 0 18px rgba(188, 129, 51, 0.35);
+    transition:
+        right 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@media (min-width: 640px) {
+    .niskala-celestial-disc {
+        right: -48px;
+    }
+}
+
+.niskala-disc-scene:hover .niskala-celestial-disc {
+    right: -76px;
+    transform: translateY(-50%) translateZ(-2px) rotate(155deg);
+    box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.95),
+        0 0 32px rgba(245, 176, 65, 0.4),
+        inset 0 0 24px rgba(245, 176, 65, 0.45);
+}
+
+@media (min-width: 640px) {
+    .niskala-disc-scene:hover .niskala-celestial-disc {
+        right: -92px;
+    }
+}
+
+.niskala-celestial-disc::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(220, 201, 157, 0.45);
+    pointer-events: none;
+}
+
+.niskala-celestial-disc::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border-radius: 9999px;
+    border: 1px solid rgba(188, 129, 51, 0.3);
+    pointer-events: none;
+}
+
+.niskala-disc-center-label {
+    position: relative;
+    width: 40%;
+    height: 40%;
+    border-radius: 9999px;
+    border: 2px solid #DCC99D;
+    background: #4A1922;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.niskala-disc-spindle-hole {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #080D1A;
+    border: 1.5px solid #BC8133;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+    z-index: 10;
+}
+
+/* =========================================================================
+   THE 3D GATEFOLD SLEEVE & 3-ZONE DISTINCT TYPOGRAPHY
+========================================================================= */
+.niskala-disc-sleeve {
+    position: relative;
+    border-radius: 12px;
+    padding: 13px 14px 14px 20px;
+    border: 1.5px solid rgba(188, 129, 51, 0.78);
+    box-shadow:
+        -8px 14px 30px rgba(0, 0, 0, 0.88),
+        inset 0 1px 1px rgba(255, 243, 209, 0.35),
+        inset 0 0 35px rgba(0, 0, 0, 0.6);
+    z-index: 10;
+    transform-style: preserve-3d;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.niskala-disc-scene:hover .niskala-disc-sleeve {
+    border-color: #FFF3D1;
+    box-shadow:
+        -12px 22px 45px rgba(0, 0, 0, 0.95),
+        0 0 28px rgba(188, 129, 51, 0.28),
+        inset 0 1px 2px rgba(255, 243, 209, 0.5);
+}
+
+/* 3 Sleeve Color Themes */
+.sleeve-theme-burgundy {
+    background:
+        radial-gradient(circle at 80% 15%, rgba(245, 176, 65, 0.16) 0%, transparent 55%),
+        linear-gradient(145deg, #5A1B27 0%, #360F17 55%, #18060A 100%);
+}
+
+.sleeve-theme-constellation {
+    background:
+        radial-gradient(circle at 80% 15%, rgba(188, 129, 51, 0.18) 0%, transparent 55%),
+        linear-gradient(145deg, #1F3460 0%, #111D38 55%, #080E1C 100%);
+}
+
+.sleeve-theme-amber {
+    background:
+        radial-gradient(circle at 80% 15%, rgba(255, 225, 150, 0.16) 0%, transparent 55%),
+        linear-gradient(145deg, #4B3219 0%, #2A1B0D 55%, #130C05 100%);
+}
+
+/* Left 3D Box Spine Edge on Sleeve */
+.niskala-sleeve-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 11px;
+    border-radius: 10px 0 0 10px;
+    background: linear-gradient(90deg, rgba(255, 243, 209, 0.25) 0%, rgba(188, 129, 51, 0.42) 45%, rgba(0, 0, 0, 0.7) 100%);
+    border-right: 1px solid rgba(220, 201, 157, 0.3);
+    pointer-events: none;
+}
+
+/* Right Thumb Notch on Sleeve Pocket Edge */
+.niskala-sleeve-thumb-notch {
+    position: absolute;
+    top: 48%;
+    right: -1px;
+    width: 10px;
+    height: 44px;
+    transform: translateY(-50%);
+    border-radius: 999px 0 0 999px;
+    background: #080D1A;
+    border-left: 1.5px solid #BC8133;
+    border-top: 1px solid rgba(188, 129, 51, 0.6);
+    border-bottom: 1px solid rgba(188, 129, 51, 0.6);
+    box-shadow: inset 3px 0 6px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* ZONA 1: Compact Portrait Cover Photo Window (Golden Ratio 3:4) */
+.niskala-sleeve-cover-window {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    background: #070C18;
+    border: 1.5px solid rgba(220, 201, 157, 0.65);
+    border-bottom: none;
+}
+
+.niskala-sleeve-cover-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, transparent 38%, transparent 100%);
+    pointer-events: none;
+}
+
+/* ZONA 2: Dedicated Royal Title Banner (Clean Bottom Cap of Sleeve) */
+.niskala-title-plaque {
+    position: relative;
+    padding: 13px 15px;
+    border-radius: 0 0 8px 8px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(188, 129, 51, 0.22) 0%, transparent 75%),
+        linear-gradient(180deg, #090E1B 0%, #111A2E 100%);
+    border: 1.5px solid #BC8133;
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 243, 209, 0.35);
+    z-index: 12;
+}
+
+/* Gold Corner Ornaments on Title Plaque */
+.niskala-title-plaque::before {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: rgba(188, 129, 51, 0.45);
+    pointer-events: none;
+}
+
+/* ZONA 3: Catchy Editorial Hook Quote Box */
+.niskala-hook-quote {
+    position: relative;
+    margin-top: 10px;
+    padding: 11px 13px;
+    border-radius: 0 0 8px 8px;
+    background: rgba(8, 12, 24, 0.72);
+    border: 1px solid rgba(220, 201, 157, 0.28);
+    border-left: 3px solid #BC8133;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Spinning Disc Animation inside the Modal Turntable */
+@keyframes niskalaSpinDisc {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.niskala-turntable-spinning {
+    animation: niskalaSpinDisc 9s linear infinite;
+}
+
+/* =========================================================================
+   11. THE NISKALA SCREENING ROOM & CURATORIAL DOSSIER MODAL
+========================================================================= */
+
+/* Cinema Screen Viewfinder Frame */
+.niskala-screening-canvas {
+    position: relative;
+    border-bottom: 2px solid #BC8133;
+    background: #040812;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.95),
+        inset 0 0 45px rgba(0, 0, 0, 0.85);
+}
+
+.niskala-screening-canvas::before {
+    content: "✦";
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 10px;
+    color: rgba(220, 201, 157, 0.55);
+    z-index: 25;
+    pointer-events: none;
+}
+
+.niskala-screening-canvas::after {
+    content: "✦";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 10px;
+    color: rgba(220, 201, 157, 0.55);
+    z-index: 25;
+    pointer-events: none;
+}
+
+/* Passport Tech Specs Card */
+.niskala-spec-passport {
+    background: linear-gradient(180deg, rgba(14, 22, 38, 0.95) 0%, rgba(8, 13, 24, 0.98) 100%);
+    border: 1px solid rgba(188, 129, 51, 0.45);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+/* Screening Ticket Coupon */
+.niskala-screening-ticket {
+    position: relative;
+    background:
+        linear-gradient(135deg, #4A1A24 0%, #2A0D15 100%);
+    border: 1.5px dashed rgba(220, 201, 157, 0.5);
+    border-radius: 8px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Dossier Tab Buttons */
+.niskala-dossier-tab-btn {
+    position: relative;
+    padding: 8px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(220, 201, 157, 0.7);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+}
+
+.niskala-dossier-tab-btn:hover {
+    color: #FFF3D1;
+}
+
+.niskala-dossier-tab-btn.active {
+    color: #FFF3D1;
+    border-bottom-color: #BC8133;
+    background: linear-gradient(180deg, transparent 0%, rgba(188, 129, 51, 0.15) 100%);
+    text-shadow: 0 0 10px rgba(245, 176, 65, 0.45);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0B1222;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6E2531;
+    border: 1px solid rgba(188, 129, 51, 0.4);
+}
+
+/* Modal Scroll Containment (Prevents Page Scroll Behind Modal) */
+#filmModal {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================================
+   MODAL PEEKING VINYL & SLEEVE STAGE + 3D FLIGHT DISC PROXY (OPSI 2)
+========================================================================= */
+.niskala-modal-vinyl-stage {
+    position: relative;
+    width: 176px;
+    margin-left: auto;
+    margin-right: auto;
+    /* Reserve space on the right for the peeking spinning disc */
+    padding-right: 0;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 767px) {
+    .niskala-modal-vinyl-stage {
+        /* Shift slightly left on mobile so poster + peeking right disc is centered */
+        transform: translateX(-24px);
+    }
+}
+
+@media (min-width: 768px) {
+    .niskala-modal-vinyl-stage {
+        width: 184px;
+        margin-left: 0;
+        margin-right: 58px;
+    }
+}
+
+.niskala-modal-docked-disc {
+    position: absolute;
+    top: 50%;
+    right: -62px;
+    width: 158px;
+    height: 158px;
+    transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .niskala-modal-docked-disc {
+        right: -68px;
+        width: 168px;
+        height: 168px;
+    }
+}
+
+.niskala-modal-disc-rotor,
+.niskala-flying-disc-surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background:
+        conic-gradient(
+            from 35deg,
+            rgba(255, 243, 209, 0.25) 0deg,
+            transparent 40deg,
+            rgba(188, 129, 51, 0.34) 110deg,
+            transparent 165deg,
+            rgba(255, 243, 209, 0.26) 215deg,
+            transparent 265deg,
+            rgba(188, 129, 51, 0.3) 325deg,
+            rgba(255, 243, 209, 0.25) 360deg
+        ),
+        repeating-radial-gradient(
+            circle at center,
+            #101522 0px,
+            #101522 2px,
+            #1B2336 3px,
+            #0B0E17 4px
+        );
+    border: 2px solid #BC8133;
+    box-shadow:
+        10px 14px 30px rgba(0, 0, 0, 0.92),
+        0 0 24px rgba(188, 129, 51, 0.32),
+        inset 0 0 18px rgba(188, 129, 51, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.niskala-modal-disc-rotor::before,
+.niskala-flying-disc-surface::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(220, 201, 157, 0.48);
+    pointer-events: none;
+}
+
+.niskala-modal-disc-rotor::after,
+.niskala-flying-disc-surface::after {
+    content: "";
+    position: absolute;
+    inset: 20px;
+    border-radius: 9999px;
+    border: 1px solid rgba(188, 129, 51, 0.32);
+    pointer-events: none;
+}
+
+@keyframes niskalaModalDiscSpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.niskala-disc-spinning-continuous {
+    animation: niskalaModalDiscSpin 8.5s linear infinite;
+}
+
+.niskala-flying-disc-proxy {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 250px;
+    z-index: 140;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform-origin: center center;
+}
+
+.niskala-flying-disc-surface {
+    box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.94),
+        0 0 38px rgba(245, 176, 65, 0.42),
+        inset 0 0 22px rgba(188, 129, 51, 0.45);
+}
+
+/* =========================================================================
+   BABAK V — LOH BATU PRASASTI EPOCH KUNO NISKALA & PASPOR SINEMA
+========================================================================= */
+.niskala-stone-monolith {
+    position: relative;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(188, 129, 51, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(110, 37, 49, 0.18) 0%, transparent 50%),
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 248, 231, 0.012) 0px,
+            rgba(255, 248, 231, 0.012) 2px,
+            transparent 2px,
+            transparent 6px
+        ),
+        linear-gradient(170deg, #161B26 0%, #0E121B 48%, #080B11 100%);
+    border: 2px solid rgba(188, 129, 51, 0.52);
+    border-radius: 14px;
+    box-shadow:
+        0 32px 75px rgba(0, 0, 0, 0.94),
+        inset 0 2px 2px rgba(255, 243, 209, 0.22),
+        inset 0 -6px 16px rgba(0, 0, 0, 0.88),
+        inset 4px 0 12px rgba(0, 0, 0, 0.55),
+        inset -4px 0 12px rgba(0, 0, 0, 0.55);
+    overflow: visible;
+}
+
+/* =========================================================================
+   PANGOT / STYLUS PAHATAN EMAS KUNO (PER-CHARACTER CARET TRACKING)
+========================================================================= */
+.niskala-engraving-stylus {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 82px;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.niskala-stylus-pivot {
+    width: 100%;
+    height: 100%;
+    /* Pivot point locked to the exact nib tip at (6px, 76px) */
+    transform-origin: 6px 76px;
+    will-change: transform;
+    filter: drop-shadow(-4px 8px 10px rgba(0, 0, 0, 0.85));
+}
+
+.niskala-stylus-ember {
+    position: absolute;
+    left: 6px;
+    top: 76px;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, #FFFDF7 0%, #FFD166 42%, rgba(245, 176, 65, 0) 75%);
+    box-shadow: 0 0 12px 2px rgba(245, 176, 65, 0.85);
+    pointer-events: none;
+    opacity: 0.75;
+    will-change: transform, opacity;
+}
+
+.niskala-stylus-sparks-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 48;
+    overflow: visible;
+}
+
+.niskala-stylus-spark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    margin-top: -2px;
+    border-radius: 9999px;
+    background: #FFF8E7;
+    box-shadow: 0 0 8px 1px #F5B041;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.niskala-stylus-spark.spark-diamond {
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: #FFD166;
+    transform: rotate(45deg);
+}
+
+/* Chiseled Inner Stone Frame Line */
+.niskala-stone-monolith::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(220, 201, 157, 0.16);
+    border-radius: 9px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Carved Stone Role Tablets (Clean 1-Line Pills) */
+.niskala-stone-tablet {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #0B0E16 0%, #07090F 100%);
+    border: 1px solid rgba(188, 129, 51, 0.28);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 243, 209, 0.1);
+    color: rgba(220, 201, 157, 0.78);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+}
+
+.niskala-stone-tablet:hover {
+    border-color: rgba(220, 201, 157, 0.65);
+    color: #FFF8E7;
+    transform: translateY(-1px);
+}
+
+.niskala-stone-tablet.active {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(245, 176, 65, 0.18) 0%, transparent 65%),
+        linear-gradient(145deg, #2A161F 0%, #160C12 100%);
+    border-color: #D49B4B;
+    color: #FFF8E7;
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.75),
+        0 0 15px rgba(188, 129, 51, 0.24),
+        inset 0 1px 1px rgba(255, 243, 209, 0.32);
+}
+
+.niskala-stone-tablet .tablet-star {
+    font-size: 11px;
+    color: rgba(188, 129, 51, 0.35);
+    transition: all 0.25s ease;
+}
+
+.niskala-stone-tablet.active .tablet-star {
+    color: #F5B041;
+    text-shadow: 0 0 8px rgba(245, 176, 65, 0.8);
+    transform: scale(1.15);
+}
+
+/* Recessed Carved Stone Input Trough */
+.niskala-carved-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #06080E;
+    border: 1px solid rgba(188, 129, 51, 0.32);
+    border-radius: 8px;
+    box-shadow:
+        inset 0 3px 9px rgba(0, 0, 0, 0.95),
+        0 1px 0 rgba(255, 243, 209, 0.12);
+    transition: border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    overflow: hidden;
+}
+
+.niskala-carved-slot:focus-within {
+    border-color: #E5A94E;
+    background: #090D17;
+    box-shadow:
+        inset 0 2px 10px rgba(188, 129, 51, 0.16),
+        0 0 16px rgba(188, 129, 51, 0.22);
+}
+
+.niskala-carved-input {
+    width: 100%;
+    padding: 13px 16px;
+    background: transparent;
+    color: #FFF8E7;
+    font-size: 14px;
+    outline: none;
+}
+
+.niskala-carved-input::placeholder {
+    color: rgba(220, 201, 157, 0.32);
+}
+
+/* Carved Stone Portrait Dropzone */
+.niskala-stone-dropzone {
+    position: relative;
+    border: 1.5px dashed rgba(188, 129, 51, 0.45);
+    border-radius: 10px;
+    background: #070A11;
+    box-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.9);
+    padding: 14px 18px;
+    transition: all 0.28s ease;
+    cursor: pointer;
+}
+
+.niskala-stone-dropzone:hover {
+    border-color: #E5A94E;
+    background: #0B101C;
+}
+
+/* Opsi 3: The Niskala Open Screening Passport Book */
+.niskala-passport-book {
+    position: relative;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(188, 129, 51, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(110, 37, 49, 0.28) 0%, transparent 55%),
+        linear-gradient(135deg, #162544 0%, #0E182E 50%, #141E38 100%);
+    border: 2px solid #BC8133;
+    border-radius: 12px;
+    box-shadow:
+        0 30px 70px rgba(3, 7, 18, 0.96),
+        0 0 35px rgba(188, 129, 51, 0.18),
+        inset 0 0 35px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Center Book Spine Seam & Golden Thread Stitching */
+.niskala-passport-spine {
+    position: relative;
+}
+
+@media (min-width: 640px) {
+    .niskala-passport-spine::after {
+        content: "";
+        position: absolute;
+        top: -12px;
+        bottom: -12px;
+        right: 0;
+        width: 16px;
+        transform: translateX(50%);
+        background: linear-gradient(
+            90deg,
+            transparent 0%,
+            rgba(0, 0, 0, 0.65) 38%,
+            rgba(220, 201, 157, 0.45) 50%,
+            rgba(0, 0, 0, 0.65) 62%,
+            transparent 100%
+        );
+        pointer-events: none;
+        z-index: 15;
+    }
+}
+
+/* Golden Shimmer Sweep When Forged */
+.niskala-passport-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 243, 209, 0.38) 48%,
+        rgba(245, 176, 65, 0.45) 52%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+    z-index: 30;
+}
+
+/* =========================================================================
+   BABAK IV — 100% CARDLESS & BORDERLESS LIVING CONSTELLATION SKY & DEEP ZOOM
+========================================================================= */
+.niskala-space-viewport {
+    position: relative;
+    width: 100%;
+    min-height: 600px;
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    transform-origin: 50% 50%;
+}
+
+.niskala-space-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.niskala-space-pan-layer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+}
+
+/* Literal Glowing Star Node in the Sky (Zero Card, Zero Box) */
+.niskala-star-node-group {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.niskala-literal-star-point {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Outer Pulsing Celestial Orbit Ring */
+.niskala-literal-star-point::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 1px dashed rgba(245, 176, 65, 0.45);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    animation: niskalaStarOrbitSpin 18s linear infinite;
+}
+
+/* Inner Glowing Halo Ring */
+.niskala-literal-star-point::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(255, 248, 231, 0.95) 0%, rgba(245, 176, 65, 0.55) 35%, rgba(188, 129, 51, 0) 72%);
+    box-shadow: 0 0 28px 6px rgba(245, 176, 65, 0.55);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+@keyframes niskalaStarOrbitSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.niskala-star-node-group:hover .niskala-literal-star-point::before {
+    transform: scale(1.32) rotate(45deg);
+    border-color: rgba(255, 248, 231, 0.9);
+}
+
+.niskala-star-node-group:hover .niskala-literal-star-point::after {
+    transform: scale(1.38);
+    box-shadow:
+        0 0 42px 12px rgba(245, 176, 65, 0.9),
+        0 0 80px 20px rgba(188, 129, 51, 0.45);
+}
+
+/* Pure Floating Text Beside the Star (100% Cardless & Borderless) */
+.niskala-floating-star-label {
+    position: relative;
+    text-shadow:
+        0 2px 14px rgba(3, 6, 14, 0.98),
+        0 0 26px rgba(3, 6, 14, 0.95),
+        0 0 42px rgba(3, 6, 14, 0.9);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.niskala-star-node-group:hover .niskala-floating-star-label {
+    transform: translateX(6px);
+}
+
+/* Deep Space 2-Second Canvas Warp Overlay */
+.niskala-warp-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 108;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    will-change: opacity;
+}
+
+/* 100% Cardless & Borderless Inner Constellation Space View */
+.niskala-inner-constellation-space {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background:
+        radial-gradient(circle at 28% 48%, rgba(245, 176, 65, 0.11) 0%, transparent 45%),
+        radial-gradient(ellipse at 30% 50%, #111F3E 0%, #070D1C 52%, #02050B 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    will-change: opacity;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    contain: layout style;
+}
+
+.niskala-floating-space-text {
+    text-shadow:
+        0 2px 18px rgba(2, 5, 12, 0.98),
+        0 0 34px rgba(2, 5, 12, 0.92);
+}
