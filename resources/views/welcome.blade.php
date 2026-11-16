@@ -21,15 +21,15 @@
     @include('modals.film-dossier')
     @include('modals.flying-disc')
     @include('modals.constellation-detail')
+    @include('modals.cinema-seating')
 @endpush
 
 @push('scripts')
-        <script>
+    <script>
         @include('scripts.countdown')
         @include('scripts.katalog-filter')
         @include('scripts.constellation-space')
         @include('scripts.film-modal')
-        @include('scripts.passport-engraver')
         @include('scripts.grimoire-reader')
     </script>
 @endpush

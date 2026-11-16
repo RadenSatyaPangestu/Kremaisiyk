@@ -455,12 +455,19 @@
                         document.getElementById('btnPermalinkPass').href = passUrl;
 
                         if (banner && bannerText) {
-                            bannerText.innerText = data.message || 'Paspor Niskala resmi disahkan! Silakan unduh di sebelah kanan.';
+                            bannerText.innerText = data.message || 'Paspor Niskala resmi disahkan! Kartu Anda telah ditempa di bawah.';
                             banner.classList.remove('hidden');
                         }
 
                         playPassportForgeAnimation();
-                        document.getElementById('idCardPass').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                        // Smoothly scroll down to the forged passport card beneath the form
+                        const targetScroll = document.getElementById('passportResultSection') || document.getElementById('idCardPass');
+                        if (targetScroll) {
+                            setTimeout(() => {
+                                targetScroll.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            }, 200);
+                        }
                     } else {
                         if (banner && bannerText) {
                             bannerText.innerText = 'Mohon periksa kembali isian formulir Anda.';

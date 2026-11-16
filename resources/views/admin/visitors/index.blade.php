@@ -1,46 +1,48 @@
 @extends('layouts.admin')
 
-@section('title', 'Data Pengunjung & Tiket — Admin KREMA')
+@section('title', 'Daftar Pengunjung — NISKALA Backstage')
 
 @section('content')
-<div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-5 max-w-6xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#BC8133]/25 pb-4">
         <div>
-            <h2 class="font-display font-black text-3xl text-white">Data Pengunjung & Gate Check-in</h2>
-            <p class="text-sm text-[#8e89aa] mt-1">Kelola tiket registrasi dan validasi kedatangan pengunjung festival.</p>
+            <span class="text-[10px] font-mono-code text-[#BC8133] uppercase tracking-[0.25em] block">MANAJEMEN TIKET</span>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-wider uppercase mt-0.5">
+                Daftar Pengunjung Pameran
+            </h1>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="px-3 py-1.5 rounded-xl bg-[#141224] border border-[#27233f] text-xs font-bold text-[#e5ff45]">
-                Total: {{ $visitors->total() }} Pendaftar
-            </span>
-        </div>
+        <span class="px-3.5 py-1.5 rounded-lg bg-[#0A1224] border border-[#BC8133]/35 text-xs font-mono-code font-bold text-[#F5B041] self-start">
+            Total: {{ $visitors->total() }} Pendaftar
+        </span>
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="bg-[#141224] rounded-2xl border border-[#27233f] p-4">
-        <form action="{{ route('admin.visitors') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <div class="sm:col-span-2">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, email, kode tiket (KREMA-26-XXXX)..."
-                       class="w-full px-4 py-2.5 rounded-xl bg-[#1a172c] border border-[#2e2a4a] text-white focus:border-[#e5ff45] focus:outline-none text-xs">
+    <div class="bg-[#0A1224] rounded-xl border border-[#BC8133]/35 p-4">
+        <form action="{{ route('admin.visitors') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-5">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, email, atau kode tiket (KREMA-26-XXXX)..."
+                       class="w-full px-3.5 py-2 rounded-lg bg-[#050914] border border-[#BC8133]/35 text-[#FFF8E7] focus:border-[#F5B041] focus:outline-none text-xs font-mono-code">
             </div>
 
-            <div>
-                <select name="type" class="w-full px-3 py-2.5 rounded-xl bg-[#1a172c] border border-[#2e2a4a] text-white focus:border-[#e5ff45] focus:outline-none text-xs">
+            <div class="sm:col-span-3">
+                <select name="type" class="w-full px-3 py-2 rounded-lg bg-[#050914] border border-[#BC8133]/35 text-[#FFF8E7] focus:border-[#F5B041] focus:outline-none text-xs font-mono-code">
                     <option value="all">Semua Kategori</option>
                     <option value="Mahasiswa ISI" {{ request('type') == 'Mahasiswa ISI' ? 'selected' : '' }}>Mahasiswa ISI</option>
                     <option value="Pengunjung Umum" {{ request('type') == 'Pengunjung Umum' ? 'selected' : '' }}>Pengunjung Umum</option>
-                    <option value="Media & Pers" {{ request('type') == 'Media & Pers' ? 'selected' : '' }}>Media & Pers</option>
+                    <option value="Media & Pers" {{ request('type') == 'Media & Pers' ? 'selected' : '' }}>Media &amp; Pers</option>
                     <option value="Delegasi Seni" {{ request('type') == 'Delegasi Seni' ? 'selected' : '' }}>Delegasi Seni</option>
                 </select>
             </div>
 
-            <div class="flex gap-2">
-                <select name="status" class="w-2/3 px-3 py-2.5 rounded-xl bg-[#1a172c] border border-[#2e2a4a] text-white focus:border-[#e5ff45] focus:outline-none text-xs">
+            <div class="sm:col-span-4 flex gap-2">
+                <select name="status" class="flex-1 px-3 py-2 rounded-lg bg-[#050914] border border-[#BC8133]/35 text-[#FFF8E7] focus:border-[#F5B041] focus:outline-none text-xs font-mono-code">
                     <option value="">Semua Status</option>
-                    <option value="checked_in" {{ request('status') == 'checked_in' ? 'selected' : '' }}>Sudah Hadir (Checked-in)</option>
+                    <option value="checked_in" {{ request('status') == 'checked_in' ? 'selected' : '' }}>Sudah Hadir</option>
                     <option value="not_yet" {{ request('status') == 'not_yet' ? 'selected' : '' }}>Belum Hadir</option>
                 </select>
-                <button type="submit" class="w-1/3 px-3 py-2.5 rounded-xl bg-[#e5ff45] text-[#090810] font-bold text-xs hover:bg-[#d6f030]">
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[#6E2531] hover:bg-[#822B39] border border-[#F5B041]/60 text-[#FFF8E7] font-mono-code font-bold text-xs uppercase cursor-pointer">
                     Filter
                 </button>
             </div>
@@ -48,81 +50,68 @@
     </div>
 
     <!-- Visitors Table -->
-    <div class="bg-[#141224] rounded-2xl border border-[#27233f] overflow-hidden">
+    <div class="bg-[#0A1224] rounded-xl border border-[#BC8133]/35 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-                <thead class="text-[#8e89aa] bg-[#1a172c] border-b border-[#24213a] uppercase">
+                <thead class="text-[10px] font-mono-code text-[#BC8133] bg-[#050914] border-b border-[#BC8133]/25 uppercase">
                     <tr>
-                        <th class="p-4">Foto / Pass</th>
                         <th class="p-4">Kode Tiket</th>
-                        <th class="p-4">Nama Lengkap & Email</th>
-                        <th class="p-4">Asal Instansi</th>
+                        <th class="p-4">Nama &amp; Kontak</th>
+                        <th class="p-4">Instansi</th>
                         <th class="p-4">Kategori</th>
-                        <th class="p-4">Status Kehadiran</th>
-                        <th class="p-4 text-right">Aksi Gate</th>
+                        <th class="p-4">Venue &amp; Kursi</th>
+                        <th class="p-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#1e1c31]">
+                <tbody class="divide-y divide-[#BC8133]/15">
                     @forelse($visitors as $visitor)
-                        <tr class="hover:bg-[#181628]">
-                            <td class="p-4 w-12">
-                                <img src="{{ $visitor->photo_url ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200&auto=format&fit=crop' }}"
-                                     alt="{{ $visitor->full_name }}" class="w-9 h-9 object-cover rounded-full border border-[#ff2e75]">
-                            </td>
-                            <td class="p-4 font-mono font-bold text-[#e5ff45]">
-                                <a href="{{ route('visitor.pass', $visitor->ticket_code) }}" target="_blank" class="hover:underline flex items-center gap-1">
-                                    <span>{{ $visitor->ticket_code }}</span>
-                                    <span class="text-[10px]">↗</span>
+                        <tr class="hover:bg-[#0F1A30]/50">
+                            <td class="p-4 font-mono-code font-bold text-[#F5B041]">
+                                <a href="{{ route('visitor.pass', $visitor->ticket_code) }}" target="_blank" class="hover:underline">
+                                    {{ $visitor->ticket_code }} ↗
                                 </a>
                             </td>
                             <td class="p-4">
-                                <div class="font-bold text-white text-sm">{{ $visitor->full_name }}</div>
-                                <div class="text-[#8e89aa] mt-0.5">{{ $visitor->email }}</div>
-                                @if($visitor->phone)
-                                    <div class="text-[10px] text-[#6e688b]">WA: {{ $visitor->phone }}</div>
-                                @endif
+                                <div class="font-bold text-[#FFF8E7] text-sm">{{ $visitor->full_name }}</div>
+                                <div class="text-[#DCC99D]/65 text-[11px] mt-0.5">{{ $visitor->email }}</div>
                             </td>
-                            <td class="p-4 text-[#c7c2dd]">{{ $visitor->institution }}</td>
+                            <td class="p-4 text-[#DCC99D]/80">{{ $visitor->institution }}</td>
                             <td class="p-4">
-                                <span class="px-2 py-0.5 rounded bg-[#1e1c31] border border-[#2e2a4a] text-[10px] font-semibold text-[#00f5d4]">
+                                <span class="px-2 py-0.5 rounded bg-[#0F1A30] border border-[#BC8133]/30 text-[10px] font-mono-code text-[#DCC99D]">
                                     {{ $visitor->visitor_type }}
                                 </span>
                             </td>
-                            <td class="p-4">
+                            <td class="p-4 font-mono-code text-xs">
                                 @if($visitor->is_checked_in)
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#00f5d4]/20 text-[#00f5d4] border border-[#00f5d4]/30 text-[10px] font-bold">
-                                        <span>✅ Sudah Hadir</span>
-                                    </span>
-                                    <div class="text-[10px] text-[#8e89aa] mt-0.5">
-                                        {{ $visitor->checked_in_at ? $visitor->checked_in_at->format('d M, H:i') : '' }}
-                                    </div>
+                                    <span class="text-[#2ECC71] font-bold block">{{ $visitor->seat_number ?? 'Hadir' }}</span>
+                                    <span class="text-[10px] text-[#DCC99D]/60">{{ $visitor->checked_in_at?->format('d M, H:i') }}</span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#27233f] text-[#8e89aa] text-[10px] font-medium">
-                                        <span>Belum Hadir</span>
-                                    </span>
+                                    <span class="text-[#DCC99D]/40">Belum Hadir</span>
                                 @endif
                             </td>
                             <td class="p-4 text-right">
-                                <form action="{{ route('admin.visitors.toggle-checkin', $visitor->id) }}" method="POST">
+                                <form action="{{ route('admin.visitors.toggle-checkin', $visitor->id) }}" method="POST" class="inline">
                                     @csrf
-                                    <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all {{ $visitor->is_checked_in ? 'bg-[#2a131b] text-[#ff8ba7] hover:bg-[#ff2e75] hover:text-white' : 'bg-[#e5ff45] text-[#090810] hover:bg-[#d6f030]' }}">
-                                        {{ $visitor->is_checked_in ? 'Batalkan Check-in' : 'Check-In Sekarang' }}
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg text-[11px] font-mono-code font-semibold transition-all cursor-pointer {{ $visitor->is_checked_in ? 'bg-[#261017] text-[#F5B7B1] border border-[#E74C3C]/40 hover:bg-[#3B1722]' : 'bg-[#0D211B] text-[#2ECC71] border border-[#2ECC71]/40 hover:bg-[#14332A]' }}">
+                                        {{ $visitor->is_checked_in ? 'Batalkan' : 'Check-In' }}
                                     </button>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="p-6 text-center text-[#8e89aa]">Tidak ada data pengunjung yang cocok dengan filter.</td>
+                            <td colspan="6" class="p-8 text-center text-[#DCC99D]/50 font-mono-code">Tidak ada data pengunjung yang cocok.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <div class="p-4 border-t border-[#24213a]">
-            {{ $visitors->links() }}
-        </div>
+        @if($visitors->hasPages())
+            <div class="p-4 border-t border-[#BC8133]/20">
+                {{ $visitors->links() }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection

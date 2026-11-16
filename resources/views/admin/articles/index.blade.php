@@ -1,73 +1,75 @@
 @extends('layouts.admin')
 
-@section('title', 'Artikel & Warta — Admin KREMA')
+@section('title', 'Artikel & Warta — NISKALA Backstage')
 
 @section('content')
-<div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="space-y-5 max-w-6xl mx-auto">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#BC8133]/25 pb-4">
         <div>
-            <h2 class="font-display font-black text-3xl text-white">Kelola Artikel Festival</h2>
-            <p class="text-sm text-[#8e89aa] mt-1">Publikasikan wawancara sutradara, ulasan kurasi, dan berita resmi.</p>
+            <span class="text-[10px] font-mono-code text-[#BC8133] uppercase tracking-[0.25em] block">PUBLIKASI MEDIA</span>
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-wider uppercase mt-0.5">
+                Artikel &amp; Warta Pameran
+            </h1>
         </div>
-        <a href="{{ route('admin.articles.create') }}" class="px-5 py-2.5 rounded-xl bg-[#e5ff45] text-[#090810] font-bold text-sm hover:bg-[#d6f030] shadow-lg flex items-center gap-2">
-            <span>+ Tulis Artikel Baru</span>
+        <a href="{{ route('admin.articles.create') }}" class="px-4 py-2 rounded-lg bg-[#6E2531] hover:bg-[#822B39] border border-[#F5B041]/60 text-[#FFF8E7] font-mono-code font-bold text-xs uppercase tracking-wider transition-all self-start">
+            + Tulis Artikel Baru
         </a>
     </div>
 
-    <div class="bg-[#141224] rounded-2xl border border-[#27233f] overflow-hidden">
+    <div class="bg-[#0A1224] rounded-xl border border-[#BC8133]/35 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-                <thead class="text-[#8e89aa] bg-[#1a172c] border-b border-[#24213a] uppercase">
+                <thead class="text-[10px] font-mono-code text-[#BC8133] bg-[#050914] border-b border-[#BC8133]/25 uppercase">
                     <tr>
                         <th class="p-4">Cover</th>
-                        <th class="p-4">Judul & Kategori</th>
+                        <th class="p-4">Judul &amp; Kategori</th>
                         <th class="p-4">Penulis</th>
                         <th class="p-4">Status</th>
                         <th class="p-4">Tanggal Rilis</th>
                         <th class="p-4 text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#1e1c31]">
+                <tbody class="divide-y divide-[#BC8133]/15">
                     @forelse($articles as $article)
-                        <tr class="hover:bg-[#181628]">
+                        <tr class="hover:bg-[#0F1A30]/50">
                             <td class="p-4 w-20">
                                 @if($article->thumbnail_url)
-                                    <img src="{{ $article->thumbnail_url }}" alt="{{ $article->title }}" class="w-16 h-10 object-cover rounded-lg border border-[#2e2a4a]">
+                                    <img src="{{ $article->thumbnail_url }}" alt="{{ $article->title }}" class="w-16 h-10 object-cover rounded border border-[#BC8133]/35">
                                 @else
-                                    <div class="w-16 h-10 bg-[#1c1930] rounded-lg flex items-center justify-center text-xs">🖼️</div>
+                                    <div class="w-16 h-10 bg-[#050914] border border-[#BC8133]/25 rounded flex items-center justify-center text-[10px] font-mono-code text-[#BC8133]">✦</div>
                                 @endif
                             </td>
                             <td class="p-4">
-                                <span class="text-[10px] font-bold text-[#00f5d4] uppercase">{{ $article->category }}</span>
-                                <h4 class="font-display font-bold text-sm text-white mt-0.5">
+                                <span class="text-[10px] font-mono-code text-[#F5B041] uppercase">{{ $article->category }}</span>
+                                <h4 class="font-display font-bold text-sm text-[#FFF8E7] mt-0.5">
                                     <a href="{{ route('article.show', $article->slug) }}" target="_blank" class="hover:underline">
                                         {{ $article->title }} ↗
                                     </a>
                                 </h4>
                             </td>
-                            <td class="p-4 text-[#c7c2dd]">{{ $article->author_name }}</td>
-                            <td class="p-4">
+                            <td class="p-4 text-[#DCC99D]/80">{{ $article->author_name }}</td>
+                            <td class="p-4 font-mono-code">
                                 @if($article->status === 'published')
-                                    <span class="px-2 py-0.5 rounded bg-[#00f5d4]/20 text-[#00f5d4] border border-[#00f5d4]/30 text-[10px] font-bold">
+                                    <span class="px-2 py-0.5 rounded bg-[#0D211B] text-[#2ECC71] border border-[#2ECC71]/35 text-[10px] font-bold">
                                         Terbit
                                     </span>
                                 @else
-                                    <span class="px-2 py-0.5 rounded bg-[#8e89aa]/20 text-[#8e89aa] text-[10px] font-bold">
+                                    <span class="px-2 py-0.5 rounded bg-[#0F1A30] text-[#DCC99D]/60 text-[10px]">
                                         Draft
                                     </span>
                                 @endif
                             </td>
-                            <td class="p-4 text-[#8e89aa]">
+                            <td class="p-4 font-mono-code text-[#DCC99D]/70">
                                 {{ $article->published_at ? $article->published_at->format('d M Y') : '-' }}
                             </td>
-                            <td class="p-4 text-right space-x-2">
-                                <a href="{{ route('admin.articles.edit', $article->id) }}" class="px-3 py-1.5 rounded-lg bg-[#1e1c31] text-[#e5ff45] hover:text-white border border-[#2e2a4a] text-xs font-semibold">
+                            <td class="p-4 text-right space-x-1.5 font-mono-code">
+                                <a href="{{ route('admin.articles.edit', $article->id) }}" class="px-3 py-1.5 rounded-lg bg-[#0F1A30] text-[#F5B041] hover:text-[#FFF8E7] border border-[#BC8133]/35 text-xs">
                                     Edit
                                 </a>
                                 <form action="{{ route('admin.articles.destroy', $article->id) }}" method="POST" class="inline" onsubmit="return confirm('Hapus artikel ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#2a131b] text-[#ff5c8a] hover:bg-[#ff2e75] hover:text-white text-xs font-semibold">
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#261017] text-[#F5B7B1] hover:bg-[#3B1722] border border-[#E74C3C]/40 text-xs cursor-pointer">
                                         Hapus
                                     </button>
                                 </form>
@@ -75,16 +77,18 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="p-6 text-center text-[#8e89aa]">Belum ada artikel.</td>
+                            <td colspan="6" class="p-8 text-center text-[#DCC99D]/50 font-mono-code">Belum ada artikel.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <div class="p-4 border-t border-[#24213a]">
-            {{ $articles->links() }}
-        </div>
+        @if($articles->hasPages())
+            <div class="p-4 border-t border-[#BC8133]/20">
+                {{ $articles->links() }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection

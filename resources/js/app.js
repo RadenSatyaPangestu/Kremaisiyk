@@ -731,4 +731,71 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // =========================================================================
+    // 9. THE ASTROLABE KEYHOLE & ANTIQUE BRASS CARTOUCHE (BABAK V)
+    // =========================================================================
+    const astrolabeSanctum = document.getElementById('astrolabeKeyholeSanctum');
+    const cartoucheBtn = document.getElementById('btnAstrolabeCartouche');
+    const statusText = document.getElementById('astrolabeStatusText');
+    const statusDot = document.getElementById('astrolabeStatusDot');
+    const statusBadge = document.getElementById('astrolabeStatusBadge');
+
+    if (astrolabeSanctum && cartoucheBtn) {
+        let isUnlocking = false;
+
+        const alignMechanism = () => {
+            if (isUnlocking) return;
+            astrolabeSanctum.classList.add('is-aligned');
+            if (statusText) {
+                statusText.textContent = 'POROS SEJAJAR · GERBANG PRASASTI TERBUKA';
+                statusText.classList.add('text-[#FFF8E7]');
+            }
+            if (statusDot) {
+                statusDot.classList.remove('bg-[#BC8133]');
+                statusDot.classList.add('bg-[#FFE082]', 'shadow-[0_0_10px_#FFE082]');
+            }
+            if (statusBadge) {
+                statusBadge.classList.add('border-[#F5B041]');
+            }
+        };
+
+        const unalignMechanism = () => {
+            if (isUnlocking) return;
+            astrolabeSanctum.classList.remove('is-aligned');
+            if (statusText) {
+                statusText.textContent = 'GEMBOK LANGIT · MENUNGGU KESEJAJARAN POROS';
+                statusText.classList.remove('text-[#FFF8E7]');
+            }
+            if (statusDot) {
+                statusDot.classList.add('bg-[#BC8133]');
+                statusDot.classList.remove('bg-[#FFE082]', 'shadow-[0_0_10px_#FFE082]');
+            }
+            if (statusBadge) {
+                statusBadge.classList.remove('border-[#F5B041]');
+            }
+        };
+
+        cartoucheBtn.addEventListener('mouseenter', alignMechanism);
+        cartoucheBtn.addEventListener('focus', alignMechanism);
+        cartoucheBtn.addEventListener('mouseleave', unalignMechanism);
+        cartoucheBtn.addEventListener('blur', unalignMechanism);
+
+        cartoucheBtn.addEventListener('click', (e) => {
+            const targetHref = cartoucheBtn.getAttribute('href');
+            if (!targetHref || isUnlocking) return;
+
+            e.preventDefault();
+            isUnlocking = true;
+            astrolabeSanctum.classList.add('is-aligned', 'is-unlocking');
+
+            if (statusText) {
+                statusText.textContent = 'MEMUTAR KUNCI HOROLOGIUM · MEMBUKA BILIK...';
+            }
+
+            setTimeout(() => {
+                window.location.href = targetHref;
+            }, 480);
+        });
+    }
 });

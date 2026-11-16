@@ -1,413 +1,209 @@
-    <section id="daftar-pass" class="py-28 sm:py-36 relative overflow-hidden">
-        <!-- Rotating Celestial Ring Behind Pass Section -->
-        <div class="absolute right-[-150px] top-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-15">
-            <svg class="w-full h-full text-[#BC8133] orbit-ccw" viewBox="0 0 500 500" fill="none">
-                <circle cx="250" cy="250" r="230" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" />
-                <circle cx="250" cy="250" r="180" stroke="currentColor" stroke-width="0.8" />
-            </svg>
-        </div>
+    <section id="daftar-pass" class="py-28 sm:py-36 relative overflow-hidden border-t border-[#BC8133]/25 bg-[radial-gradient(ellipse_at_50%_50%,#171F3A_0%,#0B1222_60%,#060A14_100%)]">
 
-        <div class="max-w-7xl mx-auto px-6 sm:px-12 relative z-10 js-niskala-reveal">
+        <!-- Ambient Deep Garnet & Gold Glow Behind Keyhole -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[760px] h-[520px] sm:h-[760px] rounded-full bg-[#6E2531]/20 blur-[140px] pointer-events-none"></div>
 
-            <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="max-w-6xl mx-auto px-6 sm:px-12 relative z-10 js-niskala-reveal">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                 <div class="inline-flex items-center gap-3 text-[#BC8133] text-xs font-mono-code uppercase tracking-[0.3em] mb-3">
                     <span>•───</span>
-                    <span>BABAK V · ARTEFAK KEHADIRAN</span>
+                    <span>BABAK V · REGISTRASI PENGUNJUNG</span>
                     <span>───•</span>
                 </div>
-                <h2 class="font-display font-normal text-4xl sm:text-6xl text-[#F5EFE2] tracking-[0.18em] uppercase">
-                    TEMPA PASS NISKALA
+                <h2 class="font-display font-normal text-3xl sm:text-6xl text-[#F5EFE2] tracking-[0.18em] uppercase drop-shadow-[0_6px_25px_rgba(0,0,0,0.7)]">
+                    REGISTRASI TIKET PAMERAN
                 </h2>
-                <p class="font-serif-editorial italic text-base sm:text-xl text-[#DCC99D]/80 mt-3">
-                    Cetak kartu identitas kolektibel rasio 4:3 berbingkai rasi bintang Niskala sebagai tanda masuk resmi ruang pemutaran.
+                <p class="font-serif-editorial italic text-base sm:text-xl text-[#DCC99D]/85 mt-3 leading-relaxed">
+                    Daftarkan diri Anda untuk mendapatkan Tiket &amp; Paspor Pameran resmi secara gratis.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            <!-- =================================================================
+                 THE ASTROLABE KEYHOLE SANCTUM (KUNCI GERBANG PENJAGA)
+            ================================================================= -->
+            <div id="astrolabeKeyholeSanctum" class="astrolabe-keyhole-stage relative flex flex-col items-center justify-center py-4 sm:py-8">
 
-                <!-- =============================================================
-                     LEFT COLUMN: LOH BATU / PRASASTI EPOCH KUNO NISKALA (SPACIOUS)
-                ============================================================= -->
-                <div id="stoneMonolithContainer" class="lg:col-span-6 niskala-stone-monolith p-8 sm:p-11 relative">
+                <!-- Main Concentric Astrolabe Vault Mechanism -->
+                <div class="relative w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] flex items-center justify-center">
 
-                    <!-- Golden Spark Particles Layer (Emitted at Active Character Tip) -->
-                    <div id="niskalaStylusSparks" class="niskala-stylus-sparks-layer" aria-hidden="true"></div>
+                    <!-- Vertical Laser-Gold Alignment Axis Line (Blazes on Hover/Alignment) -->
+                    <div class="astrolabe-alignment-axis pointer-events-none" aria-hidden="true"></div>
 
-                    <!-- OPSI 1: PANGOT / STYLUS PAHATAN EMAS KUNO (Per-Character Caret Tracker) -->
-                    <div id="niskalaEngravingStylus" class="niskala-engraving-stylus" aria-hidden="true">
-                        <!-- Molten Gold Contact Ember at Exact Nib Tip (6, 76) -->
-                        <div id="niskalaStylusEmber" class="niskala-stylus-ember"></div>
+                    <!-- Core Molten Glow Behind Keyhole -->
+                    <div class="astrolabe-core-glow pointer-events-none" aria-hidden="true"></div>
 
-                        <!-- Pivoting Stylus Body (Rotates around Nib Tip 6px, 76px on Keystroke) -->
-                        <div id="niskalaStylusPivot" class="niskala-stylus-pivot">
-                            <svg class="w-full h-full overflow-visible" viewBox="0 0 64 82" fill="none">
-                                <defs>
-                                    <linearGradient id="niskalaNibGold" x1="0" y1="0" x2="0" y2="-16" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#FFFDF9" />
-                                        <stop offset="35%" stop-color="#FFE082" />
-                                        <stop offset="100%" stop-color="#C88A2E" />
-                                    </linearGradient>
-                                    <linearGradient id="niskalaBrassShaft" x1="-5" y1="-40" x2="5" y2="-40" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#7A4E16" />
-                                        <stop offset="35%" stop-color="#F5C76B" />
-                                        <stop offset="60%" stop-color="#FFF3D1" />
-                                        <stop offset="100%" stop-color="#8C5819" />
-                                    </linearGradient>
-                                    <linearGradient id="niskalaVelvetGrip" x1="-4" y1="-30" x2="4" y2="-30" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stop-color="#380E16" />
-                                        <stop offset="45%" stop-color="#7D2938" />
-                                        <stop offset="100%" stop-color="#2B0A10" />
-                                    </linearGradient>
-                                </defs>
+                    <!-- =========================================================
+                         RING 1: OUTER ZODIAC & DEGREE DIAL (500x500)
+                    ========================================================= -->
+                    <svg class="astrolabe-ring astrolabe-ring-outer absolute inset-0 w-full h-full pointer-events-none"
+                        viewBox="0 0 500 500" fill="none">
+                        <!-- Outer Double Brass Rim -->
+                        <circle cx="250" cy="250" r="244" stroke="#BC8133" stroke-width="1.2" opacity="0.55" />
+                        <circle cx="250" cy="250" r="236" stroke="#DCC99D" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.45" />
+                        <circle cx="250" cy="250" r="218" stroke="#BC8133" stroke-width="1.5" opacity="0.65" />
 
-                                <!-- Tilted at 36deg Calligraphy Angle from Nib Contact Point (6, 76) -->
-                                <g transform="translate(6, 76) rotate(36)">
-                                    <!-- 1. Chiseled White-Gold Nib Point (0,0 -> -15) -->
-                                    <path d="M 0 0 L -3.4 -11.5 L -1.8 -15.5 L 1.8 -15.5 L 3.4 -11.5 Z"
-                                        fill="url(#niskalaNibGold)" stroke="#FFF8E7" stroke-width="0.55" />
-                                    <!-- Center Chisel Slit & Breather Hole -->
-                                    <line x1="0" y1="-0.5" x2="0" y2="-9.2" stroke="#5A380C" stroke-width="0.65" />
-                                    <circle cx="0" cy="-9.5" r="1.1" fill="#3A1D08" stroke="#FFF3D1" stroke-width="0.4" />
+                        <!-- Cardinal Degree Crosshairs -->
+                        <path d="M250 6 V28 M250 472 V494 M6 250 H28 M472 250 H494" stroke="#F5B041" stroke-width="1.6" />
+                        <path d="M77 77 L93 93 M423 77 L407 93 M77 423 L93 407 M423 423 L407 407" stroke="#BC8133" stroke-width="1.1" opacity="0.7" />
 
-                                    <!-- 2. Ornate Brass Ferrule Guard (-15.5 -> -21) -->
-                                    <path d="M -4.4 -15.5 L 4.4 -15.5 L 3.6 -21 L -3.6 -21 Z"
-                                        fill="url(#niskalaBrassShaft)" stroke="#FFF3D1" stroke-width="0.5" />
-                                    <line x1="-4.2" y1="-17.5" x2="4.2" y2="-17.5" stroke="#5A380C" stroke-width="0.6" />
+                        <!-- 12 O'Clock Apex Alignment Notch (The Golden Lock Pin) -->
+                        <polygon points="250,2 258,20 242,20" fill="#F5B041" />
+                        <circle cx="250" cy="27" r="3.5" fill="#FFF8E7" />
 
-                                    <!-- 3. Royal Burgundy Velvet Grip with Gold Wire Filigree (-21 -> -44) -->
-                                    <path d="M -3.5 -21 L 3.5 -21 L 3.8 -44 L -3.8 -44 Z"
-                                        fill="url(#niskalaVelvetGrip)" stroke="#D49B4B" stroke-width="0.6" />
-                                    <!-- Criss-cross Gold Filigree Wrapping -->
-                                    <path d="M -3.5 -25 L 3.6 -29 M -3.6 -31 L 3.7 -35 M -3.7 -37 L 3.8 -41"
-                                        stroke="#F5B041" stroke-width="0.55" opacity="0.8" />
-                                    <path d="M 3.5 -25 L -3.6 -29 M 3.6 -31 L -3.7 -35 M 3.7 -37 L -3.8 -41"
-                                        stroke="#DCC99D" stroke-width="0.45" opacity="0.65" />
-                                    <!-- Center Gold Band Ring -->
-                                    <rect x="-4" y="-33.5" width="8" height="2.2" rx="0.8" fill="url(#niskalaBrassShaft)" stroke="#FFF3D1" stroke-width="0.35" />
+                        <!-- Roman Numerals Around Rim -->
+                        <text x="250" y="45" text-anchor="middle" fill="#DCC99D" font-size="10" font-family="Cinzel, serif" letter-spacing="2" opacity="0.8">XII</text>
+                        <text x="462" y="254" text-anchor="middle" fill="#DCC99D" font-size="10" font-family="Cinzel, serif" letter-spacing="2" opacity="0.7">III</text>
+                        <text x="250" y="466" text-anchor="middle" fill="#DCC99D" font-size="10" font-family="Cinzel, serif" letter-spacing="2" opacity="0.7">VI</text>
+                        <text x="38" y="254" text-anchor="middle" fill="#DCC99D" font-size="10" font-family="Cinzel, serif" letter-spacing="2" opacity="0.7">IX</text>
 
-                                    <!-- 4. Fluted Ancient Brass Upper Shaft (-44 -> -61) -->
-                                    <path d="M -3.8 -44 L 3.8 -44 L 2.5 -61 L -2.5 -61 Z"
-                                        fill="url(#niskalaBrassShaft)" stroke="#DCC99D" stroke-width="0.5" />
-                                    <line x1="-1.2" y1="-44.5" x2="-0.8" y2="-60.5" stroke="#5A380C" stroke-width="0.45" opacity="0.7" />
-                                    <line x1="1.2" y1="-44.5" x2="0.8" y2="-60.5" stroke="#FFF8E7" stroke-width="0.45" opacity="0.75" />
-
-                                    <!-- 5. Astrolabe Star Finial Crown (-61 -> -74) -->
-                                    <circle cx="0" cy="-66.5" r="5.2" fill="#0B1222" stroke="#F5B041" stroke-width="1" />
-                                    <circle cx="0" cy="-66.5" r="3.6" stroke="#FFF3D1" stroke-width="0.45" stroke-dasharray="1.2 1.2" />
-                                    <!-- 4-Point Niskala Star inside Crown -->
-                                    <path d="M 0 -70.2 L 0.9 -67.4 L 3.7 -66.5 L 0.9 -65.6 L 0 -62.8 L -0.9 -65.6 L -3.7 -66.5 L -0.9 -67.4 Z"
-                                        fill="#FFF8E7" />
-                                    <!-- Crown Spire Tip -->
-                                    <path d="M -1.1 -71.5 L 0 -75.5 L 1.1 -71.5 Z" fill="#F5B041" />
-                                </g>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <!-- Subtle Kintsugi Golden Veins & Ancient Stele Relief SVG -->
-                    <svg class="absolute top-0 inset-x-0 w-full h-36 text-[#BC8133]/20 pointer-events-none z-0" viewBox="0 0 600 140" fill="none" preserveAspectRatio="none">
-                        <!-- Top Stele Arch Relief -->
-                        <path d="M 60 0 Q 300 42 540 0" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" />
-                        <!-- Left & Right Golden Kintsugi Crack Veins -->
-                        <path d="M 0 28 L 42 44 L 68 36 L 105 58" stroke="#D49B4B" stroke-width="0.9" opacity="0.45" />
-                        <path d="M 600 24 L 552 42 L 528 34 L 490 56" stroke="#D49B4B" stroke-width="0.9" opacity="0.45" />
+                        <!-- Star Nodes on Outer Ring -->
+                        <circle cx="135" cy="52" r="2.5" fill="#BC8133" />
+                        <circle cx="365" cy="52" r="2.5" fill="#BC8133" />
+                        <circle cx="135" cy="448" r="2.5" fill="#BC8133" />
+                        <circle cx="365" cy="448" r="2.5" fill="#BC8133" />
                     </svg>
 
-                    <!-- Monolith Crown Header -->
-                    <div class="text-center border-b border-[#BC8133]/25 pb-6 mb-8 relative z-10">
-                        <div class="inline-flex items-center gap-2.5 text-[#BC8133] text-[10px] font-mono-code uppercase tracking-[0.28em] mb-1.5">
-                            <span>───</span>
-                            <span>✦</span>
-                            <span>───</span>
-                        </div>
-                        <h3 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-[0.16em] uppercase">
-                            PRASASTI KEHADIRAN
-                        </h3>
-                        <p class="font-serif-editorial italic text-xs sm:text-sm text-[#DCC99D]/70 mt-1">
-                            Pahat nama &amp; afiliasi Anda ke dalam loh batu untuk mencetak Paspor Niskala.
-                        </p>
-                    </div>
+                    <!-- =========================================================
+                         RING 2: MIDDLE CLOCKWORK ESCAPEMENT RING (390x390)
+                    ========================================================= -->
+                    <svg class="astrolabe-ring astrolabe-ring-mid absolute w-[78%] h-[78%] pointer-events-none"
+                        viewBox="0 0 400 400" fill="none">
+                        <circle cx="200" cy="200" r="192" stroke="#BC8133" stroke-width="1.2" stroke-dasharray="12 6" opacity="0.7" />
+                        <circle cx="200" cy="200" r="176" stroke="#DCC99D" stroke-width="0.9" opacity="0.5" />
+                        <circle cx="200" cy="200" r="160" stroke="#BC8133" stroke-width="1.4" stroke-dasharray="2 8" opacity="0.65" />
 
-                    <form id="visitorForm" enctype="multipart/form-data" class="space-y-6 relative z-10">
-                        @csrf
-                        <input type="hidden" name="visitor_type" id="visitorTypeInput" value="Pengunjung Umum">
+                        <!-- 12 O'Clock Middle Alignment Keyway Notch -->
+                        <path d="M193 8 H207 L204 26 H196 Z" fill="#F5B041" />
+                        <circle cx="200" cy="34" r="3" fill="#FFF8E7" />
 
-                        <!-- 1. KEPING TABLET BATU PERAN (Clean 2x2 Single-Line Tablets) -->
-                        <div>
-                            <label class="block text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em] mb-3">
-                                Peran Kehadiran
-                            </label>
+                        <!-- Geometric Astrolabe Chord Lines -->
+                        <polygon points="200,24 352,288 48,288" stroke="#BC8133" stroke-width="0.7" opacity="0.35" fill="none" />
+                        <polygon points="200,376 352,112 48,112" stroke="#DCC99D" stroke-width="0.7" opacity="0.25" fill="none" />
+                    </svg>
 
-                            <div class="grid grid-cols-2 gap-3" id="rolePlaqueGrid">
-                                <button type="button" onclick="selectVisitorRole('Pengunjung Umum', 'Akses Penuh Ruang Layar', this)"
-                                    class="niskala-stone-tablet active">
-                                    <span class="font-display font-semibold text-xs tracking-wider truncate">Apresiator Umum</span>
-                                    <span class="tablet-star">✦</span>
-                                </button>
+                    <!-- =========================================================
+                         RING 3: INNER SANCTUM TUMBLER & KEYHOLE SILHOUETTE (280x280)
+                    ========================================================= -->
+                    <svg class="astrolabe-ring astrolabe-ring-inner absolute w-[58%] h-[58%] pointer-events-none"
+                        viewBox="0 0 300 300" fill="none">
+                        <circle cx="150" cy="150" r="142" stroke="#F5B041" stroke-width="1.4" opacity="0.75" />
+                        <circle cx="150" cy="150" r="130" stroke="#BC8133" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6" />
+                        <circle cx="150" cy="150" r="108" fill="#091020" fill-opacity="0.85" stroke="#BC8133" stroke-width="1.2" />
 
-                                <button type="button" onclick="selectVisitorRole('Mahasiswa ISI', 'Sivitas Akademika & Kreator', this)"
-                                    class="niskala-stone-tablet">
-                                    <span class="font-display font-semibold text-xs tracking-wider truncate">Mahasiswa ISI</span>
-                                    <span class="tablet-star">✦</span>
-                                </button>
+                        <!-- 12 O'Clock Inner Tumbler Pin -->
+                        <polygon points="150,8 156,22 144,22" fill="#FFF8E7" />
 
-                                <button type="button" onclick="selectVisitorRole('Media & Pers', 'Akses Liputan & Dokumentasi', this)"
-                                    class="niskala-stone-tablet">
-                                    <span class="font-display font-semibold text-xs tracking-wider truncate">Jurnalis &amp; Media</span>
-                                    <span class="tablet-star">✦</span>
-                                </button>
+                        <!-- Sacred Keyhole Silhouette in Center -->
+                        <circle cx="150" cy="128" r="26" fill="#050811" stroke="#F5B041" stroke-width="1.5" opacity="0.9" />
+                        <path d="M136 146 L128 205 H172 L164 146 Z" fill="#050811" stroke="#F5B041" stroke-width="1.5" opacity="0.9" />
+                        <circle cx="150" cy="128" r="12" fill="#F5B041" opacity="0.2" />
+                    </svg>
 
-                                <button type="button" onclick="selectVisitorRole('Delegasi Seni', 'Tamu Kehormatan & Komunitas', this)"
-                                    class="niskala-stone-tablet">
-                                    <span class="font-display font-semibold text-xs tracking-wider truncate">Delegasi Seni</span>
-                                    <span class="tablet-star">✦</span>
-                                </button>
-                            </div>
-                        </div>
+                    <!-- =========================================================
+                         CENTERPIECE BUTTON: ANTIQUE BRASS CARTOUCHE & CLOCKWORK GEARS
+                    ========================================================= -->
+                    <a href="{{ route('visitor.create') }}"
+                        id="btnAstrolabeCartouche"
+                        class="brass-cartouche-btn group relative z-30 select-none cursor-pointer">
 
-                        <!-- 2. CEKUNGAN PAHATAN BATU INPUT (Spacious Carved Stone Slots) -->
-                        <div class="space-y-5">
-                            <div>
-                                <label for="inputFullName" class="block text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em] mb-2">
-                                    Nama Lengkap *
-                                </label>
-                                <div class="niskala-carved-slot">
-                                    <input type="text" id="inputFullName" name="full_name" required maxlength="42"
-                                        placeholder="Contoh: Arya Bimasena"
-                                        class="niskala-carved-input font-display tracking-wide">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="inputInstitution" class="block text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em] mb-2">
-                                    Asal Instansi / Kampus *
-                                </label>
-                                <div class="niskala-carved-slot">
-                                    <input type="text" id="inputInstitution" name="institution" required maxlength="55"
-                                        placeholder="Contoh: ISI Yogyakarta / Umum"
-                                        class="niskala-carved-input">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="inputEmail" class="block text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em] mb-2">
-                                        Alamat Email *
-                                    </label>
-                                    <div class="niskala-carved-slot">
-                                        <input type="email" id="inputEmail" name="email" required
-                                            placeholder="nama@email.com"
-                                            class="niskala-carved-input">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label for="inputPhone" class="block text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em] mb-2">
-                                        Nomor WhatsApp
-                                    </label>
-                                    <div class="niskala-carved-slot">
-                                        <input type="text" id="inputPhone" name="phone"
-                                            placeholder="08xxxxxxxxxx"
-                                            class="niskala-carved-input font-mono-code">
-                                    </div>
-                                </div>
-                            </div>
+                        <!-- Top & Bottom Ornate Brass Filigree Crowns -->
+                        <div class="cartouche-crown-top" aria-hidden="true">
+                            <svg class="w-28 sm:w-36 h-4 text-[#F5B041]" viewBox="0 0 140 16" fill="none">
+                                <path d="M10 15 Q70 2 130 15" stroke="currentColor" stroke-width="1.4" />
+                                <circle cx="70" cy="6" r="3.5" fill="#FFF8E7" stroke="currentColor" stroke-width="1" />
+                                <circle cx="42" cy="10" r="2" fill="currentColor" />
+                                <circle cx="98" cy="10" r="2" fill="currentColor" />
+                            </svg>
                         </div>
 
-                        <!-- 3. BILIK POTRET SEDERHANA -->
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label class="text-[10.5px] font-mono-code text-[#DCC99D]/85 uppercase tracking-[0.2em]">
-                                    Potret Diri (Opsional)
-                                </label>
-                                <button type="button" id="btnResetPhoto" onclick="resetPassportPhoto()"
-                                    class="hidden text-[9.5px] font-mono-code text-[#E74C3C] hover:underline uppercase tracking-wider cursor-pointer">
-                                    ✕ Reset
-                                </button>
+                        <!-- Main Engraved Brass Plaque Body -->
+                        <div class="brass-cartouche-body px-5 sm:px-8 py-4 sm:py-5 flex items-center gap-3.5 sm:gap-5">
+
+                            <!-- 4 Corner Antique Brass Rivets -->
+                            <span class="cartouche-rivet top-2 left-2"></span>
+                            <span class="cartouche-rivet top-2 right-2"></span>
+                            <span class="cartouche-rivet bottom-2 left-2"></span>
+                            <span class="cartouche-rivet bottom-2 right-2"></span>
+
+                            <!-- Inner Hairline Engraved Bevel -->
+                            <div class="absolute inset-1.5 border border-[#FFF3D1]/25 pointer-events-none"></div>
+
+                            <!-- LEFT CLOCKWORK GEAR MECHANISM -->
+                            <div class="relative w-9 h-9 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
+                                <svg class="cartouche-gear cartouche-gear-left w-full h-full text-[#F5C76B]" viewBox="0 0 64 64" fill="none">
+                                    <!-- 8 Gear Teeth -->
+                                    <g stroke="currentColor" stroke-width="2" fill="#231416">
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(45 32 32)" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(90 32 32)" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(135 32 32)" />
+                                    </g>
+                                    <!-- Gear Rim & Spokes -->
+                                    <circle cx="32" cy="32" r="21" fill="#1B1014" stroke="currentColor" stroke-width="2.2" />
+                                    <circle cx="32" cy="32" r="15" stroke="#DCC99D" stroke-width="1" stroke-dasharray="3 3" />
+                                    <path d="M32 11 V53 M11 32 H53" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
+                                    <circle cx="32" cy="32" r="5.5" fill="#F5B041" stroke="#FFF8E7" stroke-width="1.2" />
+                                </svg>
                             </div>
 
-                            <input type="file" name="photo" id="photoInput" accept="image/*" class="hidden">
-
-                            <div onclick="document.getElementById('photoInput').click()" class="niskala-stone-dropzone flex items-center gap-4">
-                                <div class="w-11 h-13 rounded-t-full overflow-hidden border border-[#BC8133]/70 bg-[#0B1222] shrink-0 p-0.5">
-                                    <img id="formPhotoThumb"
-                                        src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop"
-                                        alt="Thumb" class="w-full h-full object-cover rounded-t-full">
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <p id="formPhotoLabel" class="font-display text-xs text-[#FFF8E7] truncate">
-                                        Unggah Potret Wajah
-                                    </p>
-                                    <p class="text-[10px] font-mono-code text-[#DCC99D]/55 mt-0.5">
-                                        Format JPG / PNG (Maks. 2MB)
-                                    </p>
-                                </div>
-                                <span class="text-[10px] font-mono-code text-[#BC8133] uppercase tracking-wider shrink-0">
-                                    Pilih →
+                            <!-- CENTRAL INSCRIPTION TEXT -->
+                            <div class="text-center relative z-10">
+                                <span class="block text-[8px] sm:text-[9px] font-mono-code text-[#F5C76B] uppercase tracking-[0.26em] mb-1">
+                                    GERBANG PENDAFTARAN RESMI · 2026
+                                </span>
+                                <span class="font-display font-bold text-xs sm:text-base md:text-lg text-[#FFF8E7] tracking-[0.16em] sm:tracking-[0.22em] uppercase block whitespace-nowrap drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+                                    ✦ DAFTAR &amp; AMBIL TIKET SEKARANG ✦
+                                </span>
+                                <span class="block text-[8.5px] sm:text-[10px] font-serif-editorial italic text-[#DCC99D]/85 mt-1 tracking-wider">
+                                    Klik untuk membuka formulir registrasi pengunjung ↗
                                 </span>
                             </div>
+
+                            <!-- RIGHT CLOCKWORK GEAR MECHANISM -->
+                            <div class="relative w-9 h-9 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center">
+                                <svg class="cartouche-gear cartouche-gear-right w-full h-full text-[#F5C76B]" viewBox="0 0 64 64" fill="none">
+                                    <!-- 8 Gear Teeth -->
+                                    <g stroke="currentColor" stroke-width="2" fill="#231416">
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(45 32 32)" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(90 32 32)" />
+                                        <rect x="28" y="2" width="8" height="60" rx="1.5" transform="rotate(135 32 32)" />
+                                    </g>
+                                    <!-- Gear Rim & Spokes -->
+                                    <circle cx="32" cy="32" r="21" fill="#1B1014" stroke="currentColor" stroke-width="2.2" />
+                                    <circle cx="32" cy="32" r="15" stroke="#DCC99D" stroke-width="1" stroke-dasharray="3 3" />
+                                    <path d="M32 11 V53 M11 32 H53" stroke="currentColor" stroke-width="1.5" opacity="0.75" />
+                                    <circle cx="32" cy="32" r="5.5" fill="#F5B041" stroke="#FFF8E7" stroke-width="1.2" />
+                                </svg>
+                            </div>
+
                         </div>
 
-                        <!-- 4. TOMBOL PAHAT & SEGEL PASPOR -->
-                        <div class="pt-2">
-                            <button type="submit" id="btnSubmitVisitor"
-                                class="w-full py-4 burgundy-seal font-display font-semibold text-xs sm:text-sm tracking-[0.22em] uppercase transition-all flex items-center justify-center gap-3 cursor-pointer shadow-lg">
-                                <span class="text-[#BC8133] constellation-star-node">✦</span>
-                                <span>Pahat &amp; Segel Paspor</span>
-                            </button>
+                        <!-- Bottom Filigree Under-Arch -->
+                        <div class="cartouche-crown-bottom" aria-hidden="true">
+                            <svg class="w-28 sm:w-36 h-4 text-[#F5B041]" viewBox="0 0 140 16" fill="none">
+                                <path d="M10 1 Q70 14 130 1" stroke="currentColor" stroke-width="1.4" />
+                                <circle cx="70" cy="10" r="3" fill="#FFF8E7" stroke="currentColor" stroke-width="1" />
+                            </svg>
                         </div>
+                    </a>
 
-                        <!-- Inline Curatorial Confirmation Banner -->
-                        <div id="passForgeSuccessBanner" class="hidden p-4 rounded-lg bg-[#142820] border border-[#2ECC71]/50 text-[#FFF8E7] text-xs font-mono-code flex items-center gap-3">
-                            <span class="text-base text-[#2ECC71]">✓</span>
-                            <span id="passForgeSuccessText">Paspor Niskala resmi disahkan! Silakan unduh di sebelah kanan.</span>
-                        </div>
-                    </form>
                 </div>
 
-                <!-- =============================================================
-                     RIGHT COLUMN: THE NISKALA SCREENING PASSPORT (SPACIOUS & CLEAN)
-                ============================================================= -->
-                <div class="lg:col-span-6 flex flex-col items-center lg:sticky lg:top-24">
-                    <div class="text-[10.5px] font-mono-code text-[#BC8133] uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-                        <span>✦</span>
-                        <span>ARTEFAK PASPOR KEHADIRAN</span>
-                        <span>✦</span>
-                    </div>
-
-                    <!-- THE OPEN 2-PAGE COLLECTIBLE NISKALA SCREENING PASSPORT -->
-                    <div id="idCardPass"
-                        class="js-tilt-card niskala-passport-book w-full max-w-[560px] text-[#DCC99D] relative">
-
-                        <!-- Golden Shimmer Sweep Effect on Forge -->
-                        <div id="passportShimmerOverlay" class="niskala-passport-shimmer"></div>
-
-                        <!-- Subtle Background Astrolabe Watermark -->
-                        <svg class="absolute right-[-45px] bottom-[-45px] w-56 h-56 text-[#BC8133]/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
-                            <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
-                            <circle cx="100" cy="100" r="65" stroke="currentColor" stroke-width="0.8" />
-                            <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="0.8" />
-                        </svg>
-
-                        <!-- Inner Hairline Gold Border -->
-                        <div class="absolute inset-2 border border-[#DCC99D]/20 rounded-lg pointer-events-none z-20"></div>
-
-                        <!-- 2-Page Spread Grid (Spacious Padding) -->
-                        <div class="grid grid-cols-12 relative z-10">
-
-                            <!-- =================================================
-                                 LEFT PAGE (FOLIO I: POTRET, TANDA TANGAN & CAP SEGEL)
-                            ================================================= -->
-                            <div class="col-span-5 sm:col-span-4 niskala-passport-spine p-5 sm:p-7 border-r border-[#BC8133]/30 bg-[#0A1120]/50 flex flex-col items-center justify-between text-center relative">
-                                <span class="text-[7.5px] font-mono-code text-[#BC8133]/80 uppercase tracking-[0.22em]">
-                                    FOLIO I
-                                </span>
-
-                                <!-- Arched Tarot Portrait Frame -->
-                                <div class="relative my-4">
-                                    <div class="w-20 h-24 sm:w-28 sm:h-34 overflow-hidden border-2 border-[#BC8133] rounded-t-full p-1 bg-[#0B1222] shadow-[0_10px_24px_rgba(0,0,0,0.85)]">
-                                        <img id="previewPhoto"
-                                            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=300&auto=format&fit=crop"
-                                            alt="Potret" class="w-full h-full object-cover rounded-t-full">
-                                    </div>
-                                    <!-- Official Wax Stamp -->
-                                    <div id="passportWaxStamp"
-                                        class="absolute -bottom-2 -right-2 w-8 h-8 sm:w-9 sm:h-9 rounded-full burgundy-wax-seal flex flex-col items-center justify-center text-[#FFF3D1] shadow-lg border border-[#F5B041]/70 rotate-[-12deg]">
-                                        <span class="text-[8px] leading-none">✦</span>
-                                        <span class="text-[5px] font-mono-code uppercase tracking-tighter leading-none mt-0.5">SAH</span>
-                                    </div>
-                                </div>
-
-                                <!-- Auto-Generated Calligraphy Signature -->
-                                <div class="w-full pt-2.5 border-t border-[#BC8133]/25">
-                                    <p id="previewSignature" class="font-serif-editorial italic text-xs sm:text-sm text-[#F5B041] truncate">
-                                        Satya Adi
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- =================================================
-                                 RIGHT PAGE (FOLIO II: IDENTITAS & QR GERBANG)
-                            ================================================= -->
-                            <div class="col-span-7 sm:col-span-8 p-5 sm:p-7 flex flex-col justify-between">
-                                <!-- Top Passport Header -->
-                                <div>
-                                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#BC8133]/35 pb-3 mb-4">
-                                        <div>
-                                            <span class="font-display font-bold text-sm sm:text-lg tracking-[0.22em] text-[#FFF8E7] block leading-none">
-                                                NISKALA
-                                            </span>
-                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] mt-1">
-                                                KREMA ISI YOGYAKARTA · 2026
-                                            </span>
-                                        </div>
-
-                                        <span id="previewBadgeType"
-                                            class="text-[8px] sm:text-[9px] font-mono-code font-bold px-2.5 py-1 rounded-sm bg-[#6E2531] text-[#FFF8E7] border border-[#BC8133]/65 uppercase tracking-wider">
-                                            Pengunjung Umum
-                                        </span>
-                                    </div>
-
-                                    <!-- Holder Identity Fields (Spacious) -->
-                                    <div class="space-y-3 text-left">
-                                        <div>
-                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.18em]">
-                                                PEMEGANG PASPOR
-                                            </span>
-                                            <h4 id="previewName"
-                                                class="font-display font-bold text-sm sm:text-xl text-[#FFF8E7] tracking-wider leading-snug mt-0.5 truncate">
-                                                SATYA ADI
-                                            </h4>
-                                            <p id="previewInstitution" class="text-[9.5px] sm:text-xs text-[#DCC99D]/85 truncate mt-0.5">
-                                                Institut Seni Indonesia Yogyakarta
-                                            </p>
-                                        </div>
-
-                                        <p id="previewAccessPrivilege" class="text-[8.5px] sm:text-[10px] text-[#F5B041] font-mono-code truncate">
-                                            ✦ Akses Penuh Ruang Layar
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <!-- Bottom Row: Constellation Serial Number & Gate QR Code -->
-                                <div class="mt-5 pt-3.5 border-t border-[#BC8133]/30 flex items-center justify-between gap-3">
-                                    <div class="space-y-1.5 min-w-0">
-                                        <span class="text-[6.5px] font-mono-code text-[#DCC99D]/60 block uppercase tracking-[0.2em]">
-                                            NOMOR SERI RASI
-                                        </span>
-                                        <span id="previewTicketCode"
-                                            class="font-mono-code font-bold text-xs sm:text-base text-[#FFF8E7] tracking-[0.16em] block">
-                                            KREMA-26-8812
-                                        </span>
-                                        <span class="text-[7px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.14em] block pt-0.5">
-                                            25–28 NOV 2026
-                                        </span>
-                                    </div>
-
-                                    <!-- Gate QR Verification Box -->
-                                    <div class="bg-[#F5EFE2] p-1.5 rounded-sm border border-[#BC8133] flex items-center justify-center shadow-md shrink-0"
-                                        id="qrcodeContainer"></div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
-                    <!-- Pass Action Buttons -->
-                    <div class="mt-7 flex flex-wrap gap-3.5 justify-center w-full max-w-[560px]">
-                        <button id="btnDownloadCard" onclick="downloadPassAsPNG()"
-                            class="flex-1 sm:flex-initial px-7 py-3.5 burgundy-seal font-display font-semibold text-xs tracking-[0.18em] uppercase transition-all flex items-center justify-center gap-2 cursor-pointer">
-                            <span class="text-[#BC8133] constellation-star-node">✦</span>
-                            <span>Unduh Paspor (PNG)</span>
-                        </button>
-                        <a id="btnPermalinkPass" href="#" target="_blank"
-                            class="btn-niskala-secondary px-6 py-3.5 font-mono-code text-xs uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap">
-                            <span class="text-[#BC8133] constellation-star-node">✦</span>
-                            <span>Buka Pranala Pass</span>
-                            <span class="text-[#BC8133]">↗</span>
-                        </a>
+                <!-- Bottom Metadata Caption -->
+                <div class="mt-6 sm:mt-8 text-center">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[9.5px] sm:text-[11px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.2em]">
+                        <span>✦ RASIO KOLEKTIBEL 4:3</span>
+                        <span class="text-[#BC8133]/40">•</span>
+                        <span>✦ PAHATAN NAMA LANGSUNG</span>
+                        <span class="text-[#BC8133]/40">•</span>
+                        <span>✦ QR VERIFIKASI GERBANG</span>
                     </div>
                 </div>
 
             </div>
+
         </div>
     </section>

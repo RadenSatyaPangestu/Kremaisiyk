@@ -2523,3 +2523,232 @@ body.niskala-reading-active header {
         0 2px 18px rgba(2, 5, 12, 0.98),
         0 0 34px rgba(2, 5, 12, 0.92);
 }
+
+/* =========================================================================
+   BABAK V — THE ASTROLABE KEYHOLE & ANTIQUE BRASS CARTOUCHE BUTTON
+========================================================================= */
+
+.astrolabe-keyhole-stage {
+    position: relative;
+}
+
+/* Concentric Rings: Misaligned in Idle State, Snap to 0deg on Alignment */
+.astrolabe-ring {
+    transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s ease;
+    will-change: transform, filter;
+}
+
+.astrolabe-ring-outer {
+    transform: rotate(-42deg);
+}
+
+.astrolabe-ring-mid {
+    transform: rotate(64deg);
+}
+
+.astrolabe-ring-inner {
+    transform: rotate(-28deg);
+}
+
+/* Vertical Alignment Laser Beam (12 O'Clock to 6 O'Clock) */
+.astrolabe-alignment-axis {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%) scaleY(0.25);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 248, 231, 0.95) 0%,
+        rgba(245, 176, 65, 0.85) 25%,
+        rgba(245, 176, 65, 0.2) 50%,
+        rgba(245, 176, 65, 0.85) 75%,
+        rgba(255, 248, 231, 0.95) 100%
+    );
+    box-shadow:
+        0 0 16px rgba(245, 176, 65, 0.9),
+        0 0 32px rgba(188, 129, 51, 0.6);
+    opacity: 0;
+    transition:
+        opacity 0.55s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 15;
+}
+
+/* Core Molten Keyhole Glow */
+.astrolabe-core-glow {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(245, 176, 65, 0.32) 0%,
+        rgba(188, 129, 51, 0.14) 48%,
+        transparent 75%
+    );
+    filter: blur(18px);
+    opacity: 0.45;
+    transform: scale(0.88);
+    transition:
+        opacity 0.65s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ALIGNED STATE (Triggered when hovering / focusing the Cartouche Button) */
+.astrolabe-keyhole-stage.is-aligned .astrolabe-ring-outer {
+    transform: rotate(0deg) scale(1.02);
+    filter: drop-shadow(0 0 14px rgba(245, 176, 65, 0.45));
+}
+
+.astrolabe-keyhole-stage.is-aligned .astrolabe-ring-mid {
+    transform: rotate(0deg) scale(1.03);
+    filter: drop-shadow(0 0 16px rgba(245, 176, 65, 0.55));
+}
+
+.astrolabe-keyhole-stage.is-aligned .astrolabe-ring-inner {
+    transform: rotate(0deg) scale(1.04);
+    filter: drop-shadow(0 0 20px rgba(245, 176, 65, 0.75));
+}
+
+.astrolabe-keyhole-stage.is-aligned .astrolabe-alignment-axis {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+}
+
+.astrolabe-keyhole-stage.is-aligned .astrolabe-core-glow {
+    opacity: 1;
+    transform: scale(1.28);
+}
+
+/* UNLOCKING STATE (Triggered on Click before navigation) */
+.astrolabe-keyhole-stage.is-unlocking .astrolabe-ring-outer {
+    transform: rotate(180deg) scale(1.12);
+    transition-duration: 0.6s;
+}
+
+.astrolabe-keyhole-stage.is-unlocking .astrolabe-ring-mid {
+    transform: rotate(-180deg) scale(1.18);
+    transition-duration: 0.6s;
+}
+
+.astrolabe-keyhole-stage.is-unlocking .astrolabe-ring-inner {
+    transform: rotate(90deg) scale(1.25);
+    transition-duration: 0.6s;
+}
+
+/* Antique Brass Cartouche Button */
+.brass-cartouche-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brass-cartouche-body {
+    position: relative;
+    border-radius: 14px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(245, 199, 107, 0.22) 0%, transparent 65%),
+        linear-gradient(180deg, #2D161D 0%, #1B0D13 52%, #12080D 100%);
+    border: 2px solid #C88A2E;
+    border-top-color: #FFE082;
+    border-bottom-color: #7A4E16;
+    box-shadow:
+        0 0 0 1px rgba(11, 18, 34, 0.95),
+        0 0 0 3px rgba(188, 129, 51, 0.38),
+        0 2px 0 rgba(255, 248, 231, 0.35) inset,
+        0 -3px 8px rgba(0, 0, 0, 0.85) inset,
+        0 20px 50px rgba(0, 0, 0, 0.92),
+        0 0 30px rgba(188, 129, 51, 0.22);
+    transition:
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s ease,
+        background 0.45s ease;
+    overflow: hidden;
+}
+
+/* Metallic sheen sweep across the brass plaque */
+.brass-cartouche-body::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -140%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 243, 209, 0.28),
+        transparent
+    );
+    transform: skewX(-24deg);
+    pointer-events: none;
+    transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brass-cartouche-btn:hover {
+    transform: translateY(-3px) scale(1.025);
+}
+
+.brass-cartouche-btn:hover .brass-cartouche-body {
+    border-color: #FFE082;
+    box-shadow:
+        0 0 0 1px rgba(255, 248, 231, 0.6),
+        0 0 0 4px rgba(245, 176, 65, 0.55),
+        0 2px 0 rgba(255, 255, 255, 0.55) inset,
+        0 -3px 10px rgba(188, 129, 51, 0.35) inset,
+        0 26px 60px rgba(0, 0, 0, 0.95),
+        0 0 55px rgba(245, 176, 65, 0.55);
+}
+
+.brass-cartouche-btn:hover .brass-cartouche-body::after {
+    left: 150%;
+}
+
+.brass-cartouche-btn:active {
+    transform: translateY(1.5px) scale(0.985);
+}
+
+/* Corner Rivets */
+.cartouche-rivet {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #FFF8E7 0%, #D49B4B 55%, #5A380C 100%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+/* Interlocking Clockwork Gears */
+.cartouche-gear {
+    transition:
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.45s ease;
+    will-change: transform;
+}
+
+.brass-cartouche-btn:hover .cartouche-gear-left {
+    transform: rotate(180deg);
+    filter: drop-shadow(0 0 8px rgba(245, 199, 107, 0.8));
+}
+
+.brass-cartouche-btn:hover .cartouche-gear-right {
+    transform: rotate(-180deg);
+    filter: drop-shadow(0 0 8px rgba(245, 199, 107, 0.8));
+}
+
+.astrolabe-keyhole-stage.is-unlocking .cartouche-gear-left {
+    transform: rotate(540deg);
+    transition-duration: 0.6s;
+}
+
+.astrolabe-keyhole-stage.is-unlocking .cartouche-gear-right {
+    transform: rotate(-540deg);
+    transition-duration: 0.6s;
+}
