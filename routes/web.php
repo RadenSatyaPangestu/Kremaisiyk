@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 
 // Public Frontend
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::view('/denah', 'denah.index')->name('denah');
 
 // Artefak Pass Registration (First-Come, First-Served)
 Route::get('/artefak-pass', [VisitorController::class, 'create'])->name('visitor.create');

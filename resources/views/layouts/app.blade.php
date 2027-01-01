@@ -181,6 +181,12 @@
                 <span class="text-[#BC8133] font-bold">V.</span>
                 <span>Pass</span>
             </a>
+            <span class="hidden sm:inline text-[#BC8133]/35">•</span>
+            <a href="{{ route('denah') }}" data-nav-target="denah"
+               class="nav-compass-item px-2 py-1.5 sm:py-1 rounded-full transition-all duration-300 flex items-center gap-1 {{ request()->routeIs('denah') ? 'text-[#FFF8E7] bg-[#6E2531]/80 border border-[#BC8133]/60' : '' }}">
+                <span class="text-[#BC8133] font-bold">VI.</span>
+                <span>Denah</span>
+            </a>
         </div>
     </nav>
 

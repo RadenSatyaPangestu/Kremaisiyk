@@ -195,8 +195,6 @@
                 <!-- Bottom Metadata Caption -->
                 <div class="mt-6 sm:mt-8 text-center">
                     <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[9.5px] sm:text-[11px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.2em]">
-                        <span>✦ RASIO KOLEKTIBEL 4:3</span>
-                        <span class="text-[#BC8133]/40">•</span>
                         <span>✦ PAHATAN NAMA LANGSUNG</span>
                         <span class="text-[#BC8133]/40">•</span>
                         <span>✦ QR VERIFIKASI GERBANG</span>

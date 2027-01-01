@@ -39,7 +39,7 @@
                     ARTEFAK PASS NISKALA
                 </h1>
                 <p class="font-serif-editorial italic text-base sm:text-xl text-[#DCC99D]/80 mt-3">
-                    Pahat data diri Anda untuk mencetak paspor pameran kolektibel resmi rasio 4:3 bertabur rasi bintang Niskala.
+                    Pahat data diri Anda untuk mencetak paspor pameran kolektibel resmi bertabur rasi bintang Niskala.
                 </p>
             </div>
 
@@ -331,11 +331,8 @@
                             <span>✦</span>
                         </div>
                         <h3 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-wider uppercase">
-                            Kartu Paspor Kolektibel 4:3
+                            Kartu Paspor Kolektibel
                         </h3>
-                        <p class="font-serif-editorial italic text-xs sm:text-sm text-[#DCC99D]/75 mt-0.5">
-                            Gunakan kode QR kartu ini untuk verifikasi gerbang &amp; alokasi kursi di lokasi pameran.
-                        </p>
                     </div>
 
                     <!-- THE OPEN 2-PAGE COLLECTIBLE NISKALA SCREENING PASSPORT -->
