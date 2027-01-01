@@ -196,7 +196,7 @@
         </div>
 
         <!-- =====================================================================
-             BAGIAN 1: PETA ISOMETRIK VENUE (GAYA REFERENSI + PIN BINTANG BERNOMOR)
+             BAGIAN 1: PETA ISOMETRIK VENUE & DENAH 2D
         ====================================================================== -->
         <div class="relative rounded-2xl bg-gradient-to-b from-[#0E182D]/95 to-[#080E1C]/95 border border-[#BC8133]/50 shadow-[0_25px_80px_rgba(0,0,0,0.8)] p-5 sm:p-8 overflow-hidden">
             <!-- Inner Filigree Border -->
@@ -240,8 +240,6 @@
                                 <feMergeNode in="SourceGraphic" />
                             </feMerge>
                         </filter>
-                        <!-- Star pin badge shape -->
-                        <path id="starBadgeShape" d="M0,-17 L5.2,-11.2 L13.5,-11.8 L11.8,-4.2 L17,0 L11.8,4.2 L13.5,11.8 L5.2,11.2 L0,17 L-5.2,11.2 L-13.5,11.8 L-11.8,4.2 L-17,0 L-11.8,-4.2 L-13.5,-11.8 L-5.2,-11.2 Z" />
                         <linearGradient id="dekanatTop" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="#3C629C" />
                             <stop offset="100%" stop-color="#274372" />
@@ -489,93 +487,6 @@
                       <polygon points="438.3,347.3 484.6,329.5 484.6,340.1 438.3,357.9" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="0.9" />
                       <polygon points="430,342.9 476.3,325.1 484.6,329.5 438.3,347.3" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                    </g>
-                    <!-- ============== NUMBERED GOLD PINS (1–14) ============== -->
-                    <g id="isometricPins">
-                      <g class="denah-pin" data-pin="1" transform="translate(457.3, 336.2)" onclick="selectPin(1)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">1</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="2" transform="translate(411.5, 372.3)" onclick="selectPin(2)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">2</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="3" transform="translate(375, 378.6)" onclick="selectPin(3)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">3</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="4" transform="translate(524, 324)" onclick="selectPin(4)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">4</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="5" transform="translate(399.1, 334.4)" onclick="selectPin(5)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">5</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="6" transform="translate(525.5, 256.2)" onclick="selectPin(6)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">6</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="7" transform="translate(525.5, 213.8)" onclick="selectPin(7)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">7</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="8" transform="translate(587.1, 275.1)" onclick="selectPin(8)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">8</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="9" transform="translate(652, 266)" onclick="selectPin(9)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">9</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="10" transform="translate(756.9, 212.2)" onclick="selectPin(10)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">10</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="11" transform="translate(756.9, 161.3)" onclick="selectPin(11)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">11</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="12" transform="translate(168.4, 371.7)" onclick="selectPin(12)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">12</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="13" transform="translate(132, 304)" onclick="selectPin(13)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">13</text>
-                        </g>
-                      </g>
-                      <g class="denah-pin" data-pin="14" transform="translate(292, 357.1)" onclick="selectPin(14)">
-                        <g class="denah-pin-badge">
-                          <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
-                          <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">14</text>
-                        </g>
-                      </g>
                     </g>
                 </svg>
                 </div>
