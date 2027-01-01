@@ -30,15 +30,11 @@
                     </h3>
                 </div>
 
-                <div class="flex items-center gap-1.5 p-1 rounded-lg bg-[#050914] border border-[#BC8133]/30" id="venueTabButtons">
-                    <button type="button" id="tabMainVenueBtn" onclick="switchVenueTab('main')"
-                        class="px-3 py-1 rounded-md bg-[#6E2531] text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider font-semibold shadow-sm transition-all cursor-pointer">
+                <div class="flex items-center p-1 rounded-lg bg-[#050914] border border-[#BC8133]/30" id="venueTabButtons">
+                    <span id="tabMainVenueBtn"
+                        class="px-3 py-1 rounded-md bg-[#6E2531] text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider font-semibold shadow-sm">
                         Studio Utama (80)
-                    </button>
-                    <button type="button" id="tabOverflowVenueBtn" onclick="switchVenueTab('overflow')"
-                        class="px-3 py-1 rounded-md text-[#DCC99D]/60 hover:text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider transition-all cursor-pointer">
-                        Panggung Terbuka (150)
-                    </button>
+                    </span>
                 </div>
             </div>
 
@@ -101,66 +97,6 @@
                     <span id="inspectSeatTitle">Sorot atau sentuh kursi untuk melihat status</span>
                 </div>
 
-            </div>
-
-            <!-- TAB 2: RUANG ALTERNATIF (PANGGUNG TERBUKA ARCHITECTURAL AMFITEATER) -->
-            <div id="viewOverflowVenue" class="hidden py-4 space-y-5">
-                <div class="max-w-md mx-auto text-center space-y-1">
-                    <span class="text-[9px] font-mono-code text-[#38bdf8] uppercase tracking-[0.25em] font-semibold">
-                        KAPASITAS KOMUNAL LUAR RUANG
-                    </span>
-                    <h4 class="font-display font-bold text-base text-[#FFF8E7] tracking-wider uppercase">
-                        Amfiteater Panggung Terbuka
-                    </h4>
-                </div>
-
-                <!-- Minimalist Architectural Seating Tiers -->
-                <div class="max-w-md mx-auto space-y-2.5">
-                    <!-- Tier 1: Front Mat Zone -->
-                    <div class="p-3 rounded-xl bg-[#0B1426] border border-[#38bdf8]/30 flex items-center justify-between text-left">
-                        <div>
-                            <span class="text-[10px] font-mono-code text-[#38bdf8] uppercase font-bold block">
-                                Sektor I · Depan
-                            </span>
-                            <span class="font-display text-xs text-[#FFF8E7] font-semibold">
-                                Matras &amp; Lesahan Santai
-                            </span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded bg-[#38bdf8]/15 text-[#38bdf8] font-mono-code text-[10.5px] font-bold">
-                            50 Kapasitas
-                        </span>
-                    </div>
-
-                    <!-- Tier 2: Wooden Benches -->
-                    <div class="p-3 rounded-xl bg-[#0B1426] border border-[#BC8133]/30 flex items-center justify-between text-left">
-                        <div>
-                            <span class="text-[10px] font-mono-code text-[#F5B041] uppercase font-bold block">
-                                Sektor II · Tengah
-                            </span>
-                            <span class="font-display text-xs text-[#FFF8E7] font-semibold">
-                                Bangku Kayu Berundak
-                            </span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded bg-[#F5B041]/15 text-[#F5B041] font-mono-code text-[10.5px] font-bold">
-                            60 Kapasitas
-                        </span>
-                    </div>
-
-                    <!-- Tier 3: Perimeter Standing -->
-                    <div class="p-3 rounded-xl bg-[#0B1426] border border-[#BC8133]/30 flex items-center justify-between text-left">
-                        <div>
-                            <span class="text-[10px] font-mono-code text-[#DCC99D]/70 uppercase font-bold block">
-                                Sektor III · Belakang
-                            </span>
-                            <span class="font-display text-xs text-[#FFF8E7] font-semibold">
-                                Area Berdiri &amp; Komunal
-                            </span>
-                        </div>
-                        <span class="px-2.5 py-1 rounded bg-[#DCC99D]/15 text-[#DCC99D] font-mono-code text-[10.5px] font-bold">
-                            40 Kapasitas
-                        </span>
-                    </div>
-                </div>
             </div>
 
         </div>
@@ -226,26 +162,6 @@
     document.getElementById('cinemaSeatingModal')?.addEventListener('click', (e) => {
         if (e.target.id === 'cinemaSeatingModal') closeCinemaSeatingModal();
     });
-
-    function switchVenueTab(tab) {
-        const mainTabBtn = document.getElementById('tabMainVenueBtn');
-        const overTabBtn = document.getElementById('tabOverflowVenueBtn');
-        const mainView = document.getElementById('viewMainVenue');
-        const overView = document.getElementById('viewOverflowVenue');
-
-        if (tab === 'main') {
-            mainTabBtn.className = "px-3 py-1 rounded-md bg-[#6E2531] text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider font-semibold shadow-sm transition-all cursor-pointer";
-            overTabBtn.className = "px-3 py-1 rounded-md text-[#DCC99D]/60 hover:text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider transition-all cursor-pointer";
-            mainView.classList.remove('hidden');
-            overView.classList.add('hidden');
-        } else {
-            overTabBtn.className = "px-3 py-1 rounded-md bg-[#6E2531] text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider font-semibold shadow-sm transition-all cursor-pointer";
-            mainTabBtn.className = "px-3 py-1 rounded-md text-[#DCC99D]/60 hover:text-[#FFF8E7] text-[11px] font-mono-code uppercase tracking-wider transition-all cursor-pointer";
-            overView.classList.remove('hidden');
-            mainView.classList.add('hidden');
-        }
-    }
-    window.switchVenueTab = switchVenueTab;
 
     function refreshSeatingMap(animateIcon = false) {
         const refreshIcon = document.getElementById('btnRefreshIcon');
