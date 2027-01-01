@@ -160,7 +160,7 @@
                             </div>
                         </div>
                         <span class="inline-block mt-1.5 sm:mt-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#4A1922] text-[#F5EFE2] text-[7px] sm:text-[8px] font-mono-code tracking-widest uppercase">
-                            25–28 NOV 2026
+                            12–14 JAN 2027
                         </span>
                     </div>
                 </div>

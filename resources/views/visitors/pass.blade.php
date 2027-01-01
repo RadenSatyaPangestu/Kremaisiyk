@@ -284,7 +284,7 @@
 
                 <!-- CARD FOOTER STRIP -->
                 <div class="relative z-10 border-t border-[#BC8133]/35 pt-3.5 mt-5 flex flex-wrap items-center justify-between gap-2 text-[7.5px] sm:text-[8px] font-mono-code text-[#DCC99D]/70 uppercase tracking-[0.18em]">
-                    <span>28–30 NOV 2026 · KAMPUS ISI YOGYAKARTA</span>
+                    <span>12–14 JAN 2027 · KAMPUS ISI YOGYAKARTA</span>
                     <span class="text-[#BC8133]">NISKALA OFFICIAL SCREENING PASS</span>
                 </div>
             </div>

@@ -451,7 +451,7 @@
                                             KREMA-26-8812
                                         </span>
                                         <span class="text-[7px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.14em] block pt-0.5">
-                                            25–28 NOV 2026
+                                            12–14 JAN 2027
                                         </span>
                                     </div>
 

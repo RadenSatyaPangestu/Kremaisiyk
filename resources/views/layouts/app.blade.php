@@ -232,7 +232,7 @@
             <div class="flex flex-wrap items-center justify-center gap-6 mt-8 text-[11px] font-mono-code text-[#DCC99D]/60 uppercase tracking-[0.2em]">
                 <span>KREMA ISI YOGYAKARTA</span>
                 <span class="text-[#BC8133]">✦</span>
-                <span>25 – 28 NOVEMBER 2026</span>
+                <span>12 – 14 JANUARI 2027</span>
                 <span class="text-[#BC8133]">✦</span>
                 <a href="{{ route('admin.login') }}" class="text-[#BC8133] hover:text-[#F5EFE2] underline">Gerbang Kurator</a>
             </div>
