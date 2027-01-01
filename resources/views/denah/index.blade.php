@@ -4,25 +4,78 @@
 
 @push('styles')
 <style>
+    @keyframes denahBuildingFloat {
+        0%, 100% {
+            transform: translateY(-9px);
+        }
+        50% {
+            transform: translateY(-19px);
+        }
+    }
+    @keyframes denahBuildingFloat2D {
+        0%, 100% {
+            transform: translateY(-4px);
+        }
+        50% {
+            transform: translateY(-9px);
+        }
+    }
+    @keyframes denahPinFloat {
+        0%, 100% {
+            transform: translateY(-9px) scale(1.22);
+        }
+        50% {
+            transform: translateY(-19px) scale(1.22);
+        }
+    }
     .denah-pin {
         cursor: pointer;
     }
     .denah-pin .denah-pin-badge {
-        transition: transform 0.25s ease, filter 0.25s ease;
+        transition: transform 0.3s ease, filter 0.3s ease;
         transform-box: fill-box;
         transform-origin: center;
     }
     .denah-pin:hover .denah-pin-badge,
     .denah-pin.is-active .denah-pin-badge {
-        transform: scale(1.24);
+        transform: scale(1.22);
         filter: drop-shadow(0 0 12px rgba(245, 176, 65, 0.95));
+    }
+    .denah-pin.is-floating .denah-pin-badge {
+        animation: denahPinFloat 2.6s ease-in-out infinite;
+        filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(245, 176, 65, 0.95));
     }
     .denah-building {
         cursor: pointer;
-        transition: opacity 0.25s ease, filter 0.25s ease;
+        transition: opacity 0.35s ease, filter 0.35s ease, transform 0.35s ease;
     }
     .denah-building:hover {
         filter: brightness(1.16) drop-shadow(0 0 14px rgba(188, 129, 51, 0.35));
+    }
+    .has-floating-focus .denah-building:not(.is-floating) {
+        opacity: 0.45;
+    }
+    .has-floating-focus .denah-pin:not(.is-floating) {
+        opacity: 0.55;
+        transition: opacity 0.35s ease;
+    }
+    #isometricVenueSvg .denah-building.is-floating {
+        opacity: 1;
+        animation: denahBuildingFloat 2.6s ease-in-out infinite;
+        filter: brightness(1.12) drop-shadow(0 22px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 18px rgba(245, 176, 65, 0.5));
+    }
+    #mapView2D .denah-building.is-floating {
+        opacity: 1;
+        animation: denahBuildingFloat2D 2.6s ease-in-out infinite;
+        filter: brightness(1.14) drop-shadow(0 12px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(245, 176, 65, 0.55));
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .denah-pin.is-floating .denah-pin-badge,
+        #isometricVenueSvg .denah-building.is-floating,
+        #mapView2D .denah-building.is-floating {
+            animation: none;
+            transform: translateY(-10px);
+        }
     }
     .denah-legend-item {
         transition: all 0.2s ease;
@@ -256,7 +309,7 @@
                       <text x="366.1" y="231.2" text-anchor="middle" dominant-baseline="middle" fill="#DCC99D" opacity="0.7" font-family="Space Mono" font-size="7.5" transform="rotate(-21, 366.1, 231.2)">ASRAMA PUTRI</text>
                     </g>
                     <!-- G. FTV / Jurusan Televisi (2 floors, directly west of Animasi & SW of Pandeng) -->
-                    <g class="denah-building" onclick="selectPin(13)">
+                    <g class="denah-building" data-pins="13" onclick="selectPin(13)">
                       <polygon points="97.2,326.1 140,349 140,376.6 97.2,353.7" fill="#143B2C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="140,349 250.8,306.4 250.8,334 140,376.6" fill="#1E5B43" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="97.2,326.1 208,283.5 250.8,306.4 140,349" fill="#1B4F3B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
@@ -267,7 +320,7 @@
                       <text x="174" y="288.7" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 174, 288.7)">G. FTV</text>
                     </g>
                     <!-- G. FOTOGRAFI (3 floors, north of Dekanat across the Showcase corridor) -->
-                    <g class="denah-building" onclick="selectPin(10)">
+                    <g class="denah-building" data-pins="10,11" onclick="selectPin(10)">
                       <polygon points="622,176.9 709.8,224 709.8,255.8 622,208.7" fill="#633349" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="709.8,224 804.1,187.7 804.1,219.5 709.8,255.8" fill="#8A4B67" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="622,176.9 716.2,140.7 804.1,187.7 709.8,224" fill="#7C445D" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
@@ -281,7 +334,7 @@
                       <text x="713" y="118.7" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 713, 118.7)">FOTOGRAFI</text>
                     </g>
                     <!-- SHOWCASE (long orange strip filling the entire gap between G. Dekanat and G. Fotografi + south showcase block) -->
-                    <g class="denah-building" onclick="selectPin(9)">
+                    <g class="denah-building" data-pins="9" onclick="selectPin(9)">
                       <polygon points="564.1,216.1 643.6,258.7 643.6,273.6 564.1,231" fill="#A85D0E" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="643.6,258.7 689.9,240.9 689.9,255.8 643.6,273.6" fill="#C97316" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="564.1,216.1 610.4,198.3 689.9,240.9 643.6,258.7" fill="#E68A1E" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
@@ -293,7 +346,7 @@
                     
                     </g>
                     <!-- G. DEKANAT FSMR (3 floors, main blue centerpiece with curved East balcony) -->
-                    <g class="denah-building" onclick="selectPin(6)">
+                    <g class="denah-building" data-pins="6,7" onclick="selectPin(6)">
                       <polygon points="365.4,275.7 429.5,310 429.5,346.1 365.4,311.7" fill="#12213C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="429.5,310 621.4,236.3 621.4,272.3 429.5,346.1" fill="#1A2F56" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="365.4,275.7 557.3,201.9 621.4,236.3 429.5,310" fill="#172A4D" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
@@ -308,7 +361,7 @@
                       <text x="493.4" y="183.9" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="10.5" font-weight="700" transform="rotate(-21, 493.4, 183.9)">GEDUNG DEKANAT</text>
                     </g>
                     <!-- GALERI PANDENG (attached south end of Dekanat) -->
-                    <g class="denah-building" onclick="selectPin(5)">
+                    <g class="denah-building" data-pins="5" onclick="selectPin(5)">
                       <polygon points="309.2,293.1 373.3,327.4 373.3,367.7 309.2,333.4" fill="#172B4C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="373.3,327.4 429.5,305.8 429.5,346.1 373.3,367.7" fill="#264370" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="309.2,293.1 365.4,271.5 429.5,305.8 373.3,327.4" fill="#3B5683" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
@@ -316,7 +369,7 @@
                       <text x="361.1" y="295" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(-21, 361.1, 295)">PANDENG</text>
                     </g>
                     <!-- Tenant Sponsor Depan Dekanat (4 aqua booths) -->
-                    <g class="denah-building" onclick="selectPin(8)">
+                    <g class="denah-building" data-pins="8" onclick="selectPin(8)">
                       <polygon points="551,289.9 560.5,295 560.5,306.6 551,301.6" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="560.5,295 574.5,289.6 574.5,301.2 560.5,306.6" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="551,289.9 565,284.5 574.5,289.6 560.5,295" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
@@ -335,7 +388,7 @@
                     
                     </g>
                     <!-- Taman FSMR / Bazaar FNB (7 booths) -->
-                    <g class="denah-building" onclick="selectPin(4)">
+                    <g class="denah-building" data-pins="4" onclick="selectPin(4)">
                       <polygon points="436.7,357.5 640.1,279.3 680.5,300.9 477.1,379.1" fill="url(#tamanGrad)" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="1.1" />
                       <ellipse cx="524.7" cy="342.3" rx="24" ry="11.5" fill="#2A658A" stroke="#F5EFE2" stroke-opacity="0.7" stroke-width="1.4" />
                       <ellipse cx="524.7" cy="342.3" rx="10" ry="5" fill="#7BD5F5" fill-opacity="0.55" />
@@ -370,7 +423,7 @@
                       <text x="525.7" y="355" text-anchor="middle" fill="#DCC99D" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(-21, 525.7, 355)">TAMAN FSMR · BAZAAR</text>
                     </g>
                     <!-- TENANT PRODI 3x3 (courtyard between G. Animasi and Galeri Pandeng) -->
-                    <g class="denah-building" onclick="selectPin(14)">
+                    <g class="denah-building" data-pins="14" onclick="selectPin(14)">
                       <polygon points="230.9,364.9 243.9,371.9 243.9,383.6 230.9,376.6" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="243.9,371.9 262.1,364.9 262.1,376.6 243.9,383.6" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
                       <polygon points="230.9,364.9 249.1,357.9 262.1,364.9 243.9,371.9" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
@@ -393,7 +446,7 @@
                     
                     </g>
                     <!-- G. ANIMASI (3 floors, square-tall footprint facing NORTH toward Tenant Prodi & Pandeng) -->
-                    <g class="denah-building" onclick="selectPin(12)">
+                    <g class="denah-building" data-pins="12" onclick="selectPin(12)">
                       <polygon points="128.8,378.5 204.7,419.2 204.7,447.8 128.8,407.1" fill="#524022" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="204.7,419.2 277.5,391.2 277.5,419.8 204.7,447.8" fill="#6A5531" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="128.8,378.5 201.5,350.5 277.5,391.2 204.7,419.2" fill="#6D5732" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
@@ -411,19 +464,19 @@
                       <text x="203.1" y="327.6" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="8.5" font-weight="700" transform="rotate(28, 203.1, 327.6)">ANIMASI</text>
                     </g>
                     <polygon points="323.6,406.5 346.7,397.6 369.3,409.7 346.1,418.6" fill="#1E6B47" stroke="#DCC99D" stroke-opacity="0.45" />
-                    <g class="denah-building" onclick="selectPin(3)">
+                    <g class="denah-building" data-pins="3" onclick="selectPin(3)">
                       <polygon points="352.4,382.7 376.2,395.5 376.2,410.3 352.4,397.6" fill="#7A6238" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="376.2,395.5 397.7,387.2 397.7,402 376.2,410.3" fill="#967B48" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="352.4,382.7 373.9,374.5 397.7,387.2 376.2,395.5" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <g class="denah-building" onclick="selectPin(2)">
+                    <g class="denah-building" data-pins="2" onclick="selectPin(2)">
                       <polygon points="394.8,379.6 406.7,385.9 406.7,400.8 394.8,394.4" fill="#B57B1C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="406.7,385.9 428.1,377.7 428.1,392.5 406.7,400.8" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="394.8,379.6 416.3,371.3 428.1,377.7 406.7,385.9" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <g class="denah-building" onclick="selectPin(1)">
+                    <g class="denah-building" data-pins="1" onclick="selectPin(1)">
                       <polygon points="432.9,353.5 440,357.3 440,391.2 432.9,387.4" fill="#2A436B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="440,357.3 448.2,354.1 448.2,388 440,391.2" fill="#3B5B8C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
                       <polygon points="432.9,353.5 441.1,350.3 448.2,354.1 440,357.3" fill="#4B6FA5" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
@@ -542,14 +595,14 @@
                             <text y="40" text-anchor="middle" fill="#F5B041" font-family="Space Mono" font-size="9" font-weight="700">UTARA →</text>
                         </g>
                         <!-- West side: G. FTV (SW behind Animasi) & Asrama Putri (behind Dekanat) -->
-                        <rect x="62" y="62" width="176" height="92" rx="4" fill="#225742" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="1.4" class="denah-building" onclick="selectPin(13)" />
+                        <rect x="62" y="62" width="176" height="92" rx="4" fill="#225742" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="1.4" class="denah-building" data-pins="13" onclick="selectPin(13)" />
                         <text x="150" y="100" class="plan-label" font-size="13">G. FTV</text>
                         <text x="150" y="120" class="plan-sub" font-size="9">(Jurusan Televisi · Studio 1 &amp; Workshop)</text>
                         <rect x="308" y="52" width="246" height="102" rx="4" fill="#242E40" stroke="#DCC99D" stroke-opacity="0.4" stroke-dasharray="4 3" />
                         <text x="431" y="98" class="plan-label" font-size="12" opacity="0.75">ASRAMA PUTRI</text>
                         <text x="431" y="116" class="plan-sub" font-size="8.5" opacity="0.65">(Patokan belakang G. Dekanat)</text>
                         <!-- South-West: G. Animasi (facing Courtyard/Pandeng) -->
-                        <rect x="34" y="196" width="108" height="148" rx="4" fill="#7D6335" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(12)" />
+                        <rect x="34" y="196" width="108" height="148" rx="4" fill="#7D6335" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" data-pins="12" onclick="selectPin(12)" />
                         <rect x="142" y="242" width="12" height="56" fill="#E3C996" stroke="#DCC99D" stroke-opacity="0.7" />
                         <text x="88" y="262" class="plan-label" font-size="12">G. ANIMASI</text>
                         <text x="88" y="280" class="plan-sub" font-size="8">(Theater, Lab TEFA,</text>
@@ -557,7 +610,7 @@
                         <rect x="34" y="356" width="96" height="42" rx="3" fill="#3D362D" stroke="#DCC99D" stroke-opacity="0.5" />
                         <text x="82" y="377" class="plan-sub" font-size="8.5">Kantin (area rokok)</text>
                         <!-- Courtyard: Tenant Prodi 3x3 (Pink) -->
-                        <g class="denah-building" onclick="selectPin(14)">
+                        <g class="denah-building" data-pins="14" onclick="selectPin(14)">
                             <rect x="168" y="222" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
                             <rect x="168" y="262" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
                             <rect x="198" y="262" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
@@ -566,22 +619,22 @@
                             <text x="210" y="302" text-anchor="middle" fill="#E8C0DE" font-family="Space Mono" font-size="7.5" font-weight="700">TENANT PRODI</text>
                         </g>
                         <!-- G. Pandeng (curved south end) + G. Dekanat (curved East balcony) -->
-                        <path d="M280,196 h84 v126 h-84 a36,63 0 0 1 0,-126 Z" fill="#2B4A7C" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(5)" />
+                        <path d="M280,196 h84 v126 h-84 a36,63 0 0 1 0,-126 Z" fill="#2B4A7C" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" data-pins="5" onclick="selectPin(5)" />
                         <text x="320" y="254" class="plan-label" font-size="11">PANDENG</text>
                         <text x="320" y="270" class="plan-sub" font-size="8">(Pameran)</text>
-                        <rect x="364" y="196" width="232" height="126" fill="#223C66" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(6)" />
+                        <rect x="364" y="196" width="232" height="126" fill="#223C66" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" data-pins="6,7" onclick="selectPin(6)" />
                         <path d="M440,322 q40,24 80,0" fill="#305187" stroke="#F5EFE2" stroke-opacity="0.55" stroke-width="1.3" />
                         <text x="480" y="250" class="plan-label" font-size="13.5">G. DEKANAT FSMR</text>
                         <text x="480" y="269" class="plan-sub" font-size="8.5">Lt. 2 Pameran · Lt. 3 AUVI (100 seat)</text>
                         <!-- Long Orange SHOWCASE running all the way between Dekanat & Fotografi -->
-                        <g class="denah-building" onclick="selectPin(9)">
+                        <g class="denah-building" data-pins="9" onclick="selectPin(9)">
                             <rect x="606" y="196" width="54" height="140" rx="3" fill="#D97A18" stroke="#FFF8E7" stroke-opacity="0.75" stroke-width="1.2" />
                             <text x="633" y="266" class="plan-badge-text-dark" font-size="9" transform="rotate(90, 633, 266)">SHOWCASE</text>
                             <rect x="606" y="348" width="54" height="42" rx="3" fill="#D97A18" stroke="#FFF8E7" stroke-opacity="0.75" stroke-width="1.2" />
                             <text x="633" y="369" class="plan-badge-text-dark" font-size="7.5">Showcase</text>
                         </g>
                         <!-- G. Fotografi (North end) -->
-                        <rect x="672" y="196" width="130" height="162" rx="4" fill="#8C4E69" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(10)" />
+                        <rect x="672" y="196" width="130" height="162" rx="4" fill="#8C4E69" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" data-pins="10,11" onclick="selectPin(10)" />
                         <text x="737" y="268" class="plan-label" font-size="12">G. FOTOGRAFI</text>
                         <text x="737" y="287" class="plan-sub" font-size="8">(Display Foto, RK 1–5,</text>
                         <text x="737" y="299" class="plan-sub" font-size="8">R. Studio)</text>
@@ -589,7 +642,7 @@
                         <rect x="820" y="196" width="42" height="162" fill="#334155" stroke="#BC8133" stroke-opacity="0.5" />
                         <text x="841" y="277" class="plan-sub" font-size="8.5" transform="rotate(90, 841, 277)">PARKIRAN VIP</text>
                         <!-- Taman FSMR, Fountain, FNB 2x2 & Sponsor Depan Dekanat -->
-                        <rect x="352" y="346" width="244" height="66" rx="4" fill="#1E4D3D" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" onclick="selectPin(4)" />
+                        <rect x="352" y="346" width="244" height="66" rx="4" fill="#1E4D3D" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" data-pins="4" onclick="selectPin(4)" />
                         <circle cx="428" cy="379" r="20" fill="#1C4E73" stroke="#F5EFE2" stroke-opacity="0.7" stroke-width="1.5" />
                         <circle cx="428" cy="379" r="9" fill="#56B8E8" fill-opacity="0.55" />
                         <g>
@@ -602,7 +655,7 @@
                             <rect x="554" y="382" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
                         </g>
                         <!-- Sponsor booths along East Dekanat wall -->
-                        <g class="denah-building" onclick="selectPin(8)">
+                        <g class="denah-building" data-pins="8" onclick="selectPin(8)">
                             <rect x="510" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
                             <rect x="530" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
                             <rect x="550" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
@@ -613,11 +666,11 @@
                         <text x="288" y="334" class="plan-badge-text-dark" font-size="7.5">QR</text>
                         <rect x="668" y="342" width="18" height="32" rx="2" class="plan-badge-yellow" />
                         <text x="677" y="358" class="plan-badge-text-dark" font-size="7" transform="rotate(90, 677, 358)">QR</text>
-                        <rect x="196" y="362" width="28" height="42" rx="2" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" onclick="selectPin(3)" />
+                        <rect x="196" y="362" width="28" height="42" rx="2" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" data-pins="3" onclick="selectPin(3)" />
                         <text x="210" y="383" class="plan-badge-text-dark" font-size="6.5">Satpam</text>
-                        <rect x="236" y="386" width="26" height="16" rx="2" class="plan-badge-yellow" onclick="selectPin(2)" />
+                        <rect x="236" y="386" width="26" height="16" rx="2" class="plan-badge-yellow denah-building" data-pins="2" onclick="selectPin(2)" />
                         <text x="249" y="394" class="plan-badge-text-dark" font-size="7">FO</text>
-                        <rect x="236" y="406" width="104" height="18" rx="2" class="plan-badge-yellow" onclick="selectPin(1)" />
+                        <rect x="236" y="406" width="104" height="18" rx="2" class="plan-badge-yellow denah-building" data-pins="1" onclick="selectPin(1)" />
                         <text x="288" y="415" class="plan-badge-text-dark" font-size="7.5">GATE / REGISTRASI</text>
                         <!-- River, Bridge, Basketball court, Parking & G. SBG -->
                         <rect x="24" y="432" width="858" height="22" fill="#1E5D88" fill-opacity="0.78" />
@@ -1452,10 +1505,22 @@
     };
 
     let activePinId = 7;
+    let floatingPinId = null;
 
-    function selectPin(id) {
+    function clearFloatingFocus() {
+        floatingPinId = null;
+        document.getElementById('isometricVenueSvg')?.classList.remove('has-floating-focus');
+        document.getElementById('mapView2D')?.classList.remove('has-floating-focus');
+        document.querySelectorAll('.denah-building.is-floating').forEach(el => el.classList.remove('is-floating'));
+        document.querySelectorAll('.denah-pin.is-floating').forEach(el => el.classList.remove('is-floating'));
+    }
+
+    function selectPin(id, triggerFloat = true) {
         const info = PIN_DATA[id];
         if (!info) return;
+
+        // Toggle off floating if user clicks the exact same floating pin again
+        const shouldFloat = triggerFloat && floatingPinId !== id;
         activePinId = id;
 
         document.querySelectorAll('.denah-pin').forEach(el => {
@@ -1468,8 +1533,36 @@
         document.getElementById('activePinNum').textContent = id;
         document.getElementById('activePinTitle').textContent = info.title;
         document.getElementById('activePinDesc').textContent = info.desc;
+
+        if (!triggerFloat) {
+            return;
+        }
+
+        if (!shouldFloat) {
+            clearFloatingFocus();
+            return;
+        }
+
+        floatingPinId = id;
+        const isoSvg = document.getElementById('isometricVenueSvg');
+        const map2d = document.getElementById('mapView2D');
+        isoSvg?.classList.add('has-floating-focus');
+        map2d?.classList.add('has-floating-focus');
+
+        // Float matching building(s) in both 3D and 2D maps
+        document.querySelectorAll('.denah-building').forEach(el => {
+            const pinsAttr = (el.dataset.pins || '').split(',').map(n => Number(n.trim())).filter(Boolean);
+            const isMatch = pinsAttr.includes(id);
+            el.classList.toggle('is-floating', isMatch);
+        });
+
+        // Float matching star pin(s) in sync with its building
+        document.querySelectorAll('.denah-pin').forEach(el => {
+            el.classList.toggle('is-floating', Number(el.dataset.pin) === id);
+        });
     }
     window.selectPin = selectPin;
+    window.clearFloatingFocus = clearFloatingFocus;
 
     function jumpToActivePinPlan() {
         const info = PIN_DATA[activePinId];
@@ -1526,7 +1619,7 @@
     }
     window.filterTenantLayer = filterTenantLayer;
 
-    // Initialize pin 7 as active
-    selectPin(7);
+    // Initialize pin 7 cleanly without dimming other buildings on first load
+    selectPin(7, false);
 </script>
 @endsection
