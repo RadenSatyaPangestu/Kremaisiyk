@@ -113,11 +113,12 @@
          MINIMAL FLOATING TOP INSCRIPTION & ASTROLABE BOTTOM COMPASS NAV
          (Replaces rigid conventional top navbar)
     ========================================================================= -->
-    <header class="fixed top-2.5 sm:top-7 left-0 right-0 z-40 px-3.5 sm:px-20 flex items-center justify-between pointer-events-none">
-        <a href="{{ route('home') }}" class="pointer-events-auto flex items-center gap-1.5 sm:gap-2.5 group bg-[#0B1222]/85 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none px-3 py-1.5 sm:p-0 rounded-full border border-[#BC8133]/30 sm:border-0 shadow-lg sm:shadow-none">
-            <span class="text-[#BC8133] text-xs sm:text-sm group-hover:rotate-45 transition-transform duration-500">✦</span>
-            <span class="font-display text-[11px] sm:text-base font-bold tracking-[0.22em] sm:tracking-[0.35em] text-[#F5EFE2]">NISKALA</span>
-            <span class="hidden sm:inline-block text-[9px] font-mono-code text-[#DCC99D]/60 tracking-[0.2em] uppercase border-l border-[#BC8133]/40 pl-2.5">
+    <header class="fixed top-6 sm:top-14 left-0 right-0 z-40 px-6 sm:px-20 flex items-center justify-between pointer-events-none">
+        <a href="{{ route('home') }}" class="pointer-events-auto flex items-center gap-2 sm:gap-3 group bg-[#0B1222]/85 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none px-2.5 py-1 sm:p-0 rounded-full border border-[#BC8133]/30 sm:border-0 shadow-lg sm:shadow-none">
+            <img src="{{ asset('images/logo-krema-niskala.png') }}"
+                 alt="Logo KREMA Niskala"
+                 class="h-8 sm:h-12 w-auto object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)] group-hover:scale-105 transition-transform duration-300" />
+            <span class="hidden sm:inline-block text-[9px] font-mono-code text-[#DCC99D]/70 tracking-[0.2em] uppercase border-l border-[#BC8133]/40 pl-3">
                 KREMA ISI YK · XXVI
             </span>
         </a>

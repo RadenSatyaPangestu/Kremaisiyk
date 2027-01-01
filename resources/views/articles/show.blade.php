@@ -3,7 +3,7 @@
 @section('title', $article->title . ' — Naskah Kuratorial NISKALA KREMA 2026')
 
 @section('content')
-    <article class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10">
+    <article class="pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10">
         <!-- Breadcrumb & Back -->
         <a href="{{ route('home') }}#artikel"
             class="btn-niskala-secondary px-4 py-2 text-xs font-mono-code mb-8 uppercase tracking-widest inline-flex items-center gap-2">

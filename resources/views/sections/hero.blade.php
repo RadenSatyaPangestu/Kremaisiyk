@@ -1,5 +1,5 @@
     <section id="heroCoverStage"
-        class="niskala-cover-stage relative min-h-[100svh] sm:min-h-[130svh] lg:min-h-[140svh] w-full overflow-hidden flex flex-col items-center justify-between pt-12 sm:pt-24 pb-0 select-none">
+        class="niskala-cover-stage relative min-h-[100svh] sm:min-h-[130svh] lg:min-h-[140svh] w-full overflow-hidden flex flex-col items-center justify-between pt-20 sm:pt-32 pb-0 select-none">
 
         <!-- Rotating Astrolabe Celestial Rings in Background -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[760px] h-[360px] sm:h-[760px] pointer-events-none opacity-25">

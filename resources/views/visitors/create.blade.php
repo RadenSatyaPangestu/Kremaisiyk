@@ -3,7 +3,7 @@
 @section('title', 'Bilik Artefak Pass — NISKALA KREMA ISI Yogyakarta 2026')
 
 @section('content')
-    <section id="daftar-pass-sanctum" class="pt-20 sm:pt-28 pb-28 sm:pb-36 relative overflow-hidden min-h-screen">
+    <section id="daftar-pass-sanctum" class="pt-24 sm:pt-32 pb-28 sm:pb-36 relative overflow-hidden min-h-screen">
         <!-- Rotating Celestial Ring Behind Sanctum -->
         <div class="absolute right-[-150px] top-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-15">
             <svg class="w-full h-full text-[#BC8133] orbit-ccw" viewBox="0 0 500 500" fill="none">

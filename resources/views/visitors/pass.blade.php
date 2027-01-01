@@ -3,7 +3,7 @@
 @section('title', 'Artefak Pass Niskala — ' . $visitor->full_name . ' (' . $visitor->ticket_code . ')')
 
 @section('content')
-    <div class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center relative z-10">
+    <div class="pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center relative z-10">
         <!-- Back to Home -->
         <div class="mb-8 flex items-center justify-between max-w-[620px] mx-auto">
             <a href="{{ route('home') }}#daftar-pass"
