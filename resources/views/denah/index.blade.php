@@ -152,20 +152,28 @@
             <div class="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
                     <span class="block text-[10px] font-mono-code text-[#BC8133] tracking-[0.28em] uppercase mb-1">
-                        PETA PANDUAN VENUE
+                        PETA PANDUAN VENUE · GOOGLE MAPS &amp; PDF
                     </span>
                     <h2 class="font-display text-xl sm:text-3xl text-[#F5EFE2] tracking-[0.14em] uppercase">
-                        Isometrik Area Pameran
+                        Peta Area Pameran
                     </h2>
                 </div>
-                <p class="text-[11px] font-mono-code text-[#DCC99D]/65 max-w-sm">
-                    Klik bintang bernomor atau legenda untuk menyorot lokasi &amp; langsung membuka denah ruangannya.
-                </p>
+                <div class="flex items-center gap-1.5 p-1 rounded-lg bg-[#050914] border border-[#BC8133]/35 self-start sm:self-auto">
+                    <button type="button" id="mapMode3DBtn" onclick="switchMapMode('3d')"
+                        class="denah-tab-btn is-active px-3.5 py-1.5 rounded-md border border-transparent text-[11px] font-mono-code uppercase tracking-wider text-[#DCC99D] cursor-pointer transition-all">
+                        Isometrik 3D
+                    </button>
+                    <button type="button" id="mapMode2DBtn" onclick="switchMapMode('2d')"
+                        class="denah-tab-btn px-3.5 py-1.5 rounded-md border border-transparent text-[11px] font-mono-code uppercase tracking-wider text-[#DCC99D] cursor-pointer transition-all">
+                        Denah 2D
+                    </button>
+                </div>
             </div>
 
             <!-- Interactive Isometric SVG Venue Map -->
             <div class="relative z-10 w-full rounded-xl bg-[#070C18]/90 border border-[#BC8133]/25 p-3 sm:p-5 overflow-hidden">
-                <svg id="isometricVenueSvg" viewBox="0 0 960 540" class="w-full h-auto select-none" role="img" aria-label="Peta Isometrik Venue KREMA Niskala 2026">
+                <div id="mapView3D">
+                <svg id="isometricVenueSvg" viewBox="0 0 960 560" class="w-full h-auto select-none" role="img" aria-label="Peta Isometrik Venue KREMA Niskala 2026">
                     <defs>
                         <pattern id="niskalaStairPattern" width="12" height="12" patternUnits="userSpaceOnUse">
                             <rect width="12" height="6" fill="#DCC99D" fill-opacity="0.35" />
@@ -212,295 +220,304 @@
                         </linearGradient>
                     </defs>
 
-                    <!-- Decorative celestial isometric grid -->
-                    <g opacity="0.09" stroke="#BC8133" stroke-width="0.7">
-                      <line x1="58" y1="390.6" x2="697.5" y2="142.8" />
-                      <line x1="92.6" y1="409.2" x2="732" y2="161.4" />
-                      <line x1="157.4" y1="444.1" x2="796.8" y2="196.3" />
-                      <line x1="211.3" y1="473.2" x2="850.8" y2="225.4" />
-                      <line x1="119.5" y1="346.8" x2="321.9" y2="455.8" />
-                      <line x1="235.8" y1="301.8" x2="438.2" y2="410.8" />
-                      <line x1="489.1" y1="203.6" x2="691.5" y2="312.6" />
-                      <line x1="642.7" y1="144.1" x2="845.1" y2="253.1" />
+                    <!-- Subtle isometric guide grid -->
+                    <g opacity="0.08" stroke="#BC8133" stroke-width="0.7">
+                      <line x1="25.8" y1="370.2" x2="670.7" y2="122.2" />
+                      <line x1="92.3" y1="405.9" x2="737.2" y2="157.8" />
+                      <line x1="170.7" y1="447.8" x2="815.5" y2="199.8" />
+                      <line x1="232.4" y1="480.9" x2="877.3" y2="232.9" />
+                      <line x1="110.8" y1="332.1" x2="351.2" y2="460.9" />
+                      <line x1="226.6" y1="287.6" x2="467" y2="416.3" />
+                      <line x1="478.7" y1="190.6" x2="719.1" y2="319.4" />
+                      <line x1="646.6" y1="126" x2="887" y2="254.8" />
                     </g>
-                    <!-- Compass Rose (North indicator from PDF p.14) -->
-                    <g transform="translate(888, 66)">
-                      <circle r="24" fill="#0B1222" stroke="#BC8133" stroke-opacity="0.55" stroke-width="1" />
-                      <path d="M0,-16 L6,6 L0,2 L-6,6 Z" fill="#F5B041" />
-                      <text x="0" y="-20" text-anchor="middle" fill="#DCC99D" font-family="Space Mono" font-size="9" font-weight="700">U</text>
+                    <!-- True North Compass (matches Google Maps: North = toward G. Fotografi / UP-RIGHT) -->
+                    <g transform="translate(888, 68)">
+                      <circle r="28" fill="#0B1222" stroke="#BC8133" stroke-opacity="0.6" stroke-width="1" />
+                      <g transform="rotate(69)">
+                        <path d="M0,-18 L6,6 L0,2 L-6,6 Z" fill="#F5B041" />
+                      </g>
+                      <text x="15" y="-12" text-anchor="middle" fill="#F5B041" font-family="Space Mono" font-size="9" font-weight="700">U</text>
+                      <text x="0" y="39" text-anchor="middle" fill="#DCC99D" opacity="0.7" font-family="Space Mono" font-size="7.5">UTARA</text>
                     </g>
-                    <!-- North road (separating FTV from Dekanat/Pandeng) -->
-                    <polygon points="85,405.2 724.5,157.4 731,160.9 91.5,408.7" fill="#182338" stroke="#BC8133" stroke-opacity="0.32" stroke-width="0.9" />
-                    <!-- River / stream & bridge & south parking strip -->
-                    <polygon points="212.4,473.8 868.5,219.5 880.4,225.9 224.3,480.2" fill="url(#riverGrad)" opacity="0.88" />
-                    <polygon points="747.3,260.4 788.8,244.3 807.2,254.2 765.7,270.3" fill="#5A6373" stroke="#DCC99D" stroke-opacity="0.55" stroke-width="0.9" />
-                    <polygon points="487.1,383.3 885.8,228.8 896.6,234.7 497.9,389.1" fill="#182235" stroke="#BC8133" stroke-opacity="0.35" stroke-width="1" />
-                    <!-- G. FTV (2 floors, close behind Pandeng/Dekanat right across north road) -->
+                    <!-- Roads, River/Canal, Bridge, Parking & Basketball Court -->
+                    <polygon points="93.5,398.9 730.1,154 738.4,158.5 101.8,403.3" fill="#172235" stroke="#BC8133" stroke-opacity="0.32" stroke-width="0.9" />
+                    <polygon points="231.2,480.3 892.6,225.9 905.7,232.9 244.3,487.3" fill="url(#riverGrad)" opacity="0.88" />
+                    <polygon points="771.7,265.9 811.3,250.7 831.5,261.5 791.8,276.8" fill="#5A6373" stroke="#DCC99D" stroke-opacity="0.55" stroke-width="0.9" />
+                    <polygon points="513.6,388 893.9,241.8 907,248.8 526.6,395" fill="#182235" stroke="#BC8133" stroke-opacity="0.38" stroke-width="0.9" />
+                    <polygon points="252.8,487.3 342.1,452.9 362.3,463.7 273,498.1" fill="#5C442C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
+                    <text x="710.3" y="318.4" text-anchor="middle" fill="#DCC99D" opacity="0.6" font-family="Space Mono" font-size="7" transform="rotate(-21, 710.3, 318.4)">PARKIRAN PENGUNJUNG → G. SBG</text>
+                    <!-- Gedung Asrama Putri (subtle context block west of Dekanat, from Google Maps) -->
+                    <g opacity="0.52">
+                      <polygon points="267.3,249 311.2,272.5 311.2,308.5 267.3,285" fill="#1E2735" stroke="#DCC99D" stroke-opacity="0.35" stroke-width="0.9" />
+                      <polygon points="311.2,272.5 465,213.4 465,249.4 311.2,308.5" fill="#253042" stroke="#DCC99D" stroke-opacity="0.35" stroke-width="0.9" />
+                      <polygon points="267.3,249 421.1,189.8 465,213.4 311.2,272.5" fill="#2E3A4D" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
+                    
+                      <text x="366.1" y="231.2" text-anchor="middle" dominant-baseline="middle" fill="#DCC99D" opacity="0.7" font-family="Space Mono" font-size="7.5" transform="rotate(-21, 366.1, 231.2)">ASRAMA PUTRI</text>
+                    </g>
+                    <!-- G. FTV / Jurusan Televisi (2 floors, directly west of Animasi & SW of Pandeng) -->
                     <g class="denah-building" onclick="selectPin(13)">
-                      <polygon points="201.8,294.9 240.7,315.9 240.7,342.9 201.8,321.9" fill="#143B2C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="240.7,315.9 350.3,273.4 350.3,300.4 240.7,342.9" fill="#1E5B43" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="201.8,294.9 311.4,252.5 350.3,273.4 240.7,315.9" fill="#1B4F3B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="201.8,268 240.7,288.9 240.7,315.9 201.8,294.9" fill="#1B4F3B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="240.7,288.9 350.3,246.4 350.3,273.4 240.7,315.9" fill="#2A7A5B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="201.8,268 311.4,225.5 350.3,246.4 240.7,288.9" fill="url(#ftvTop)" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="97.2,326.1 140,349 140,376.6 97.2,353.7" fill="#143B2C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="140,349 250.8,306.4 250.8,334 140,376.6" fill="#1E5B43" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="97.2,326.1 208,283.5 250.8,306.4 140,349" fill="#1B4F3B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="97.2,298.6 140,321.5 140,349 97.2,326.1" fill="#1B4F3B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="140,321.5 250.8,278.9 250.8,306.4 140,349" fill="#2A7A5B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="97.2,298.6 208,256 250.8,278.9 140,321.5" fill="url(#ftvTop)" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="276" y="257.2" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 276, 257.2)">G. FTV</text>
+                      <text x="174" y="288.7" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 174, 288.7)">G. FTV</text>
                     </g>
-                    <!-- G. FOTOGRAFI (3 floors, tall N-S matching PDF p.14) -->
+                    <!-- G. FOTOGRAFI (3 floors, north of Dekanat across the Showcase corridor) -->
                     <g class="denah-building" onclick="selectPin(10)">
-                      <polygon points="600.9,178.1 687.3,224.6 687.3,255.8 600.9,209.3" fill="#633349" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="687.3,224.6 782,187.9 782,219.1 687.3,255.8" fill="#8A4B67" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="600.9,178.1 695.6,141.4 782,187.9 687.3,224.6" fill="#7C445D" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="600.9,147 687.3,193.5 687.3,224.6 600.9,178.1" fill="#7F4660" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="687.3,193.5 782,156.8 782,187.9 687.3,224.6" fill="#AC6585" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="600.9,147 695.6,110.3 782,156.8 687.3,193.5" fill="#9E5B79" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="600.9,115.8 687.3,162.3 687.3,193.5 600.9,147" fill="#985774" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="687.3,162.3 782,125.7 782,156.8 687.3,193.5" fill="#BD7998" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="600.9,115.8 695.6,79.1 782,125.7 687.3,162.3" fill="url(#fotoTop)" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="622,176.9 709.8,224 709.8,255.8 622,208.7" fill="#633349" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="709.8,224 804.1,187.7 804.1,219.5 709.8,255.8" fill="#8A4B67" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="622,176.9 716.2,140.7 804.1,187.7 709.8,224" fill="#7C445D" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="622,145.1 709.8,192.2 709.8,224 622,176.9" fill="#7F4660" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="709.8,192.2 804.1,155.9 804.1,187.7 709.8,224" fill="#AC6585" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="622,145.1 716.2,108.9 804.1,155.9 709.8,192.2" fill="#9E5B79" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="622,113.3 709.8,160.4 709.8,192.2 622,145.1" fill="#985774" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="709.8,160.4 804.1,124.1 804.1,155.9 709.8,192.2" fill="#BD7998" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="622,113.3 716.2,77.1 804.1,124.1 709.8,160.4" fill="url(#fotoTop)" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="691.4" y="120.7" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 691.4, 120.7)">FOTOGRAFI</text>
+                      <text x="713" y="118.7" text-anchor="middle" dominant-baseline="middle" fill="#FFF8E7" font-family="Space Mono" font-size="9.5" font-weight="700" transform="rotate(-21, 713, 118.7)">FOTOGRAFI</text>
                     </g>
                     <!-- SHOWCASE (long orange strip filling the entire gap between G. Dekanat and G. Fotografi + south showcase block) -->
                     <g class="denah-building" onclick="selectPin(9)">
-                      <polygon points="551,217.1 623.3,256 623.3,270.5 551,231.6" fill="#A85D0E" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="623.3,256 666.5,239.3 666.5,253.8 623.3,270.5" fill="#C97316" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="551,217.1 594.2,200.3 666.5,239.3 623.3,256" fill="#E68A1E" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="564.1,216.1 643.6,258.7 643.6,273.6 564.1,231" fill="#A85D0E" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="643.6,258.7 689.9,240.9 689.9,255.8 643.6,273.6" fill="#C97316" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="564.1,216.1 610.4,198.3 689.9,240.9 643.6,258.7" fill="#E68A1E" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="608.8" y="228.2" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(28, 608.8, 228.2)">SHOWCASE</text>
-                      <polygon points="629.8,259.5 652.5,271.7 652.5,286.2 629.8,274" fill="#A85D0E" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="652.5,271.7 695.7,255 695.7,269.5 652.5,286.2" fill="#C97316" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="629.8,259.5 673,242.8 695.7,255 652.5,271.7" fill="#E68A1E" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <text x="627" y="228.5" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(28, 627, 228.5)">SHOWCASE</text>
+                      <polygon points="649.6,261.9 673.3,274.6 673.3,289.5 649.6,276.8" fill="#A85D0E" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="673.3,274.6 719.6,256.8 719.6,271.7 673.3,289.5" fill="#C97316" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="649.6,261.9 695.9,244.1 719.6,256.8 673.3,274.6" fill="#E68A1E" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <!-- G. DEKANAT (3 floors, main blue block) -->
+                    <!-- G. DEKANAT FSMR (3 floors, main blue centerpiece with curved East balcony) -->
                     <g class="denah-building" onclick="selectPin(6)">
-                      <polygon points="347.7,279.1 406,310.5 406,345.8 347.7,314.4" fill="#12213C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="406,310.5 603.7,233.9 603.7,269.2 406,345.8" fill="#1A2F56" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="347.7,279.1 545.4,202.5 603.7,233.9 406,310.5" fill="#172A4D" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="347.7,243.8 406,275.2 406,310.5 347.7,279.1" fill="#1E355B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="406,275.2 603.7,198.6 603.7,233.9 406,310.5" fill="#2E4F86" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="347.7,243.8 545.4,167.2 603.7,198.6 406,275.2" fill="#29487A" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="347.7,208.5 406,239.9 406,275.2 347.7,243.8" fill="url(#dekanatLeft)" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="406,239.9 603.7,163.3 603.7,198.6 406,275.2" fill="#3D619B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="347.7,208.5 545.4,131.9 603.7,163.3 406,239.9" fill="url(#dekanatTop)" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="365.4,275.7 429.5,310 429.5,346.1 365.4,311.7" fill="#12213C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="429.5,310 621.4,236.3 621.4,272.3 429.5,346.1" fill="#1A2F56" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="365.4,275.7 557.3,201.9 621.4,236.3 429.5,310" fill="#172A4D" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="365.4,239.7 429.5,274 429.5,310 365.4,275.7" fill="#1E355B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="429.5,274 621.4,200.2 621.4,236.3 429.5,310" fill="#2E4F86" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="365.4,239.7 557.3,165.9 621.4,200.2 429.5,274" fill="#29487A" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="365.4,203.6 429.5,238 429.5,274 365.4,239.7" fill="url(#dekanatLeft)" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="429.5,238 621.4,164.2 621.4,200.2 429.5,274" fill="#3D619B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="365.4,203.6 557.3,129.8 621.4,164.2 429.5,238" fill="url(#dekanatTop)" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="475.7" y="185.9" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="11" font-weight="700" transform="rotate(-21, 475.7, 185.9)">GEDUNG DEKANAT</text>
+                      <path d="M494.9,212.8 Q538.5,208.1 556,189.3" fill="#3D619B" stroke="#F5EFE2" stroke-opacity="0.55" stroke-width="1.2" />
+                      <text x="493.4" y="183.9" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="10.5" font-weight="700" transform="rotate(-21, 493.4, 183.9)">GEDUNG DEKANAT</text>
                     </g>
-                    <!-- GALERI PANDENG (west wing of Dekanat) -->
+                    <!-- GALERI PANDENG (attached south end of Dekanat) -->
                     <g class="denah-building" onclick="selectPin(5)">
-                      <polygon points="289.6,299.5 347.9,330.9 347.9,368.3 289.6,336.9" fill="#172B4C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="347.9,330.9 406,308.4 406,345.8 347.9,368.3" fill="#264370" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="289.6,299.5 347.7,277 406,308.4 347.9,330.9" fill="#3B5683" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="309.2,293.1 373.3,327.4 373.3,367.7 309.2,333.4" fill="#172B4C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="373.3,327.4 429.5,305.8 429.5,346.1 373.3,367.7" fill="#264370" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="309.2,293.1 365.4,271.5 429.5,305.8 373.3,327.4" fill="#3B5683" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="347.8" y="304" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(-21, 347.8, 304)">PANDENG</text>
+                      <text x="361.1" y="295" text-anchor="middle" dominant-baseline="middle" fill="#F5EFE2" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(-21, 361.1, 295)">PANDENG</text>
                     </g>
-                    <!-- Tenant Sponsor Depan Dekanat -->
+                    <!-- Tenant Sponsor Depan Dekanat (4 aqua booths) -->
                     <g class="denah-building" onclick="selectPin(8)">
-                      <polygon points="531.1,287.9 539.7,292.5 539.7,304 531.1,299.3" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="539.7,292.5 553.8,287.1 553.8,298.5 539.7,304" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="531.1,287.9 545.2,282.4 553.8,287.1 539.7,292.5" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="551,289.9 560.5,295 560.5,306.6 551,301.6" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="560.5,295 574.5,289.6 574.5,301.2 560.5,306.6" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="551,289.9 565,284.5 574.5,289.6 560.5,295" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="547.7,281.4 556.3,286.1 556.3,297.5 547.7,292.9" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="556.3,286.1 570.4,280.6 570.4,292 556.3,297.5" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="547.7,281.4 561.8,276 570.4,280.6 556.3,286.1" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="567.5,283.5 577,288.6 577,300.3 567.5,295.2" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="577,288.6 591.1,283.2 591.1,294.9 577,300.3" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="567.5,283.5 581.6,278.1 591.1,283.2 577,288.6" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="564.3,275 572.9,279.7 572.9,291.1 564.3,286.4" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="572.9,279.7 587,274.2 587,285.6 572.9,291.1" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="564.3,275 578.4,269.5 587,274.2 572.9,279.7" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="584,277.2 593.5,282.3 593.5,293.9 584,288.8" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="593.5,282.3 607.6,276.9 607.6,288.5 593.5,293.9" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="584,277.2 598.1,271.8 607.6,276.9 593.5,282.3" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="580.9,268.6 589.5,273.2 589.5,284.6 580.9,280" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="589.5,273.2 603.7,267.8 603.7,279.2 589.5,284.6" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="580.9,268.6 595,263.1 603.7,267.8 589.5,273.2" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="600.6,270.8 610.1,275.9 610.1,287.6 600.6,282.5" fill="#2F728F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="610.1,275.9 624.1,270.5 624.1,282.2 610.1,287.6" fill="#3F8EB0" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="600.6,270.8 614.6,265.4 624.1,270.5 610.1,275.9" fill="#56B8E8" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
                     <!-- Taman FSMR / Bazaar FNB (7 booths) -->
                     <g class="denah-building" onclick="selectPin(4)">
-                      <polygon points="415.1,355.3 619.3,276.1 656.1,295.9 451.8,375" fill="url(#tamanGrad)" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="1.1" />
-                      <ellipse cx="501.5" cy="338.7" rx="25" ry="12" fill="#2A658A" stroke="#F5EFE2" stroke-opacity="0.7" stroke-width="1.4" />
-                      <ellipse cx="501.5" cy="338.7" rx="11" ry="5" fill="#7BD5F5" fill-opacity="0.55" />
-                      <polygon points="536.7,303.8 544.8,308.1 544.8,317.5 536.7,313.1" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="544.8,308.1 557.3,303.3 557.3,312.6 544.8,317.5" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="536.7,303.8 549.2,298.9 557.3,303.3 544.8,308.1" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="436.7,357.5 640.1,279.3 680.5,300.9 477.1,379.1" fill="url(#tamanGrad)" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="1.1" />
+                      <ellipse cx="524.7" cy="342.3" rx="24" ry="11.5" fill="#2A658A" stroke="#F5EFE2" stroke-opacity="0.7" stroke-width="1.4" />
+                      <ellipse cx="524.7" cy="342.3" rx="10" ry="5" fill="#7BD5F5" fill-opacity="0.55" />
+                      <polygon points="558.4,306.6 567.3,311.4 567.3,321 558.4,316.2" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="567.3,311.4 579.7,306.6 579.7,316.2 567.3,321" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="558.4,306.6 570.8,301.9 579.7,306.6 567.3,311.4" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="556.7,296 564.7,300.4 564.7,309.7 556.7,305.4" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="564.7,300.4 577.2,295.6 577.2,304.9 564.7,309.7" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="556.7,296 569.1,291.2 577.2,295.6 564.7,300.4" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="578.2,299 587.1,303.8 587.1,313.3 578.2,308.5" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="587.1,303.8 599.5,299 599.5,308.5 587.1,313.3" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="578.2,299 590.6,294.2 599.5,299 587.1,303.8" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="544.6,315.7 552.7,320.1 552.7,329.4 544.6,325" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="552.7,320.1 565.2,315.2 565.2,324.6 552.7,329.4" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="544.6,315.7 557.1,310.9 565.2,315.2 552.7,320.1" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="567.9,319.4 576.8,324.1 576.8,333.7 567.9,328.9" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="576.8,324.1 589.2,319.4 589.2,328.9 576.8,333.7" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="567.9,319.4 580.3,314.6 589.2,319.4 576.8,324.1" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="564.5,308 572.6,312.3 572.6,321.7 564.5,317.3" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="572.6,312.3 585.1,307.5 585.1,316.9 572.6,321.7" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="564.5,308 577,303.2 585.1,307.5 572.6,312.3" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="587.8,311.7 596.7,316.5 596.7,326 587.8,321.3" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="596.7,316.5 609.1,311.7 609.1,321.3 596.7,326" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="587.8,311.7 600.2,307 609.1,311.7 596.7,316.5" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="584.5,300.3 592.6,304.6 592.6,314 584.5,309.6" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="592.6,304.6 605,299.8 605,309.1 592.6,314" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="584.5,300.3 596.9,295.4 605,299.8 592.6,304.6" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="607.6,304.1 616.5,308.9 616.5,318.4 607.6,313.6" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="616.5,308.9 628.9,304.1 628.9,313.6 616.5,318.4" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="607.6,304.1 620,299.3 628.9,304.1 616.5,308.9" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="598.7,281.8 606.8,286.1 606.8,295.5 598.7,291.1" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="606.8,286.1 619.2,281.3 619.2,290.6 606.8,295.5" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="598.7,281.8 611.1,276.9 619.2,281.3 606.8,286.1" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="620.3,285 629.2,289.8 629.2,299.3 620.3,294.6" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="629.2,289.8 641.6,285 641.6,294.6 629.2,299.3" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="620.3,285 632.7,280.2 641.6,285 629.2,289.8" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="610.5,288.2 618.6,292.5 618.6,301.9 610.5,297.5" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="618.6,292.5 631.1,287.7 631.1,297 618.6,301.9" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
-                      <polygon points="610.5,288.2 623,283.3 631.1,287.7 618.6,292.5" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="633.4,292 642.3,296.8 642.3,306.3 633.4,301.6" fill="#4F35B3" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="642.3,296.8 654.7,292 654.7,301.6 642.3,306.3" fill="#6445D6" stroke="#DCC99D" stroke-opacity="0.6" stroke-width="0.9" />
+                      <polygon points="633.4,292 645.8,287.2 654.7,292 642.3,296.8" fill="#7C5CF0" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="501.2" y="350.9" text-anchor="middle" fill="#DCC99D" font-family="Space Mono" font-size="7.8" font-weight="700" transform="rotate(-21, 501.2, 350.9)">TAMAN FSMR · BAZAAR</text>
+                      <text x="525.7" y="355" text-anchor="middle" fill="#DCC99D" font-family="Space Mono" font-size="7.5" font-weight="700" transform="rotate(-21, 525.7, 355)">TAMAN FSMR · BAZAAR</text>
                     </g>
-                    <!-- TENANT PRODI 3x3 (5 booths: P4 north, P1-P3 horizontal row, P5 south — courtyard between Animasi & Pandeng) -->
+                    <!-- TENANT PRODI 3x3 (courtyard between G. Animasi and Galeri Pandeng) -->
                     <g class="denah-building" onclick="selectPin(14)">
-                      <polygon points="213.4,366 225.3,372.4 225.3,383.8 213.4,377.4" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="225.3,372.4 243.6,365.3 243.6,376.7 225.3,383.8" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="213.4,366 231.7,358.9 243.6,365.3 225.3,372.4" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="230.9,364.9 243.9,371.9 243.9,383.6 230.9,376.6" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="243.9,371.9 262.1,364.9 262.1,376.6 243.9,383.6" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="230.9,364.9 249.1,357.9 262.1,364.9 243.9,371.9" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="233.9,377 245.8,383.4 245.8,394.8 233.9,388.4" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="245.8,383.4 264.1,376.3 264.1,387.8 245.8,394.8" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="233.9,377 252.2,370 264.1,376.3 245.8,383.4" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="253.4,377 266.5,384 266.5,395.7 253.4,388.7" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="266.5,384 284.7,377 284.7,388.7 266.5,395.7" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="253.4,377 271.6,370 284.7,377 266.5,384" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="258,367.7 269.9,374.1 269.9,385.5 258,379.1" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="269.9,374.1 288.2,367 288.2,378.4 269.9,385.5" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="258,367.7 276.3,360.6 288.2,367 269.9,374.1" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="278.2,367.5 291.3,374.5 291.3,386.1 278.2,379.1" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="291.3,374.5 309.5,367.5 309.5,379.1 291.3,386.1" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="278.2,367.5 296.4,360.5 309.5,367.5 291.3,374.5" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="282.1,358.4 294,364.8 294,376.2 282.1,369.8" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="294,364.8 312.2,357.7 312.2,369.1 294,376.2" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="282.1,358.4 300.4,351.3 312.2,357.7 294,364.8" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="303,357.9 316.1,364.9 316.1,376.6 303,369.6" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="316.1,364.9 334.3,357.9 334.3,369.6 316.1,376.6" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="303,357.9 321.2,350.9 334.3,357.9 316.1,364.9" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="264.2,390.3 276.1,396.7 276.1,408.1 264.2,401.7" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="276.1,396.7 294.4,389.6 294.4,401 276.1,408.1" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="264.2,390.3 282.5,383.2 294.4,389.6 276.1,396.7" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="285.2,391 298.3,398 298.3,409.7 285.2,402.7" fill="#A36696" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="298.3,398 316.5,391 316.5,402.7 298.3,409.7" fill="#C481B6" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="285.2,391 303.4,384 316.5,391 298.3,398" fill="#E0A1D2" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <!-- G. ANIMASI (3 floors, tall N-S, facing EAST toward Tenant Prodi & G. Pandeng, matching PDF p.14) -->
+                    <!-- G. ANIMASI (3 floors, square-tall footprint facing NORTH toward Tenant Prodi & Pandeng) -->
                     <g class="denah-building" onclick="selectPin(12)">
-                      <polygon points="113.5,376.1 191.3,417.9 191.3,447 113.5,405.1" fill="#524022" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="191.3,417.9 262.7,390.2 262.7,419.3 191.3,447" fill="#6A5531" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="113.5,376.1 184.9,348.4 262.7,390.2 191.3,417.9" fill="#6D5732" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="113.5,347 191.3,388.8 191.3,417.9 113.5,376.1" fill="#6E5831" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="191.3,388.8 262.7,361.2 262.7,390.2 191.3,417.9" fill="#8A6F3E" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="113.5,347 184.9,319.3 262.7,361.2 191.3,388.8" fill="#8E7241" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.8" />
-                      <polygon points="113.5,317.9 191.3,359.8 191.3,388.8 113.5,347" fill="#856A3B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="191.3,359.8 262.7,332.1 262.7,361.2 191.3,388.8" fill="#A98A54" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="113.5,317.9 184.9,290.2 262.7,332.1 191.3,359.8" fill="url(#animasiTop)" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="128.8,378.5 204.7,419.2 204.7,447.8 128.8,407.1" fill="#524022" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="204.7,419.2 277.5,391.2 277.5,419.8 204.7,447.8" fill="#6A5531" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="128.8,378.5 201.5,350.5 277.5,391.2 204.7,419.2" fill="#6D5732" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="128.8,349.9 204.7,390.6 204.7,419.2 128.8,378.5" fill="#6E5831" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="204.7,390.6 277.5,362.6 277.5,391.2 204.7,419.2" fill="#8A6F3E" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="128.8,349.9 201.5,321.9 277.5,362.6 204.7,390.6" fill="#8E7241" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.8" />
+                      <polygon points="128.8,321.3 204.7,362 204.7,390.6 128.8,349.9" fill="#856A3B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="204.7,362 277.5,334 277.5,362.6 204.7,390.6" fill="#A98A54" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="128.8,321.3 201.5,293.3 277.5,334 204.7,362" fill="url(#animasiTop)" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="208.7,373.6 238.9,389.9 238.9,406.5 208.7,390.2" fill="#9B804F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="238.9,389.9 248.9,386 248.9,402.7 238.9,406.5" fill="#C4A56D" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
-                      <polygon points="208.7,373.6 218.7,369.8 248.9,386 238.9,389.9" fill="#E3C996" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="226.5,375.5 254.9,390.8 254.9,407.8 226.5,392.5" fill="#9B804F" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="254.9,390.8 264.9,387 264.9,403.9 254.9,407.8" fill="#C4A56D" stroke="#DCC99D" stroke-opacity="0.65" stroke-width="0.9" />
+                      <polygon points="226.5,375.5 236.4,371.7 264.9,387 254.9,390.8" fill="#E3C996" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <text x="188.1" y="325" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="8.5" font-weight="700" transform="rotate(28, 188.1, 325)">ANIMASI</text>
+                      <text x="203.1" y="327.6" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="8.5" font-weight="700" transform="rotate(28, 203.1, 327.6)">ANIMASI</text>
                     </g>
-                    <!-- Small lawn next to Satpam -->
-                    <polygon points="300.9,404.5 325.8,394.8 346.3,405.9 321.4,415.5" fill="#1E6B47" stroke="#DCC99D" stroke-opacity="0.45" />
-                    <!-- Pos Satpam -->
+                    <polygon points="323.6,406.5 346.7,397.6 369.3,409.7 346.1,418.6" fill="#1E6B47" stroke="#DCC99D" stroke-opacity="0.45" />
                     <g class="denah-building" onclick="selectPin(3)">
-                      <polygon points="329.6,380.8 351.2,392.5 351.2,407 329.6,395.4" fill="#7A6238" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="351.2,392.5 372.8,384.1 372.8,398.6 351.2,407" fill="#967B48" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="329.6,380.8 351.2,372.5 372.8,384.1 351.2,392.5" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="352.4,382.7 376.2,395.5 376.2,410.3 352.4,397.6" fill="#7A6238" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="376.2,395.5 397.7,387.2 397.7,402 376.2,410.3" fill="#967B48" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="352.4,382.7 373.9,374.5 397.7,387.2 376.2,395.5" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <!-- Front Office (FO) -->
                     <g class="denah-building" onclick="selectPin(2)">
-                      <polygon points="370.8,376.9 381.6,382.7 381.6,397.2 370.8,391.4" fill="#B57B1C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="381.6,382.7 403.2,374.3 403.2,388.8 381.6,397.2" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="370.8,376.9 392.4,368.5 403.2,374.3 381.6,382.7" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="394.8,379.6 406.7,385.9 406.7,400.8 394.8,394.4" fill="#B57B1C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="406.7,385.9 428.1,377.7 428.1,392.5 406.7,400.8" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="394.8,379.6 416.3,371.3 428.1,377.7 406.7,385.9" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <!-- Gate & Registrasi Arch -->
                     <g class="denah-building" onclick="selectPin(1)">
-                      <polygon points="408.2,350.7 414.7,354.2 414.7,387.4 408.2,383.9" fill="#2A436B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="414.7,354.2 423,350.9 423,384.2 414.7,387.4" fill="#3B5B8C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="408.2,350.7 416.6,347.4 423,350.9 414.7,354.2" fill="#4B6FA5" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="432.9,353.5 440,357.3 440,391.2 432.9,387.4" fill="#2A436B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="440,357.3 448.2,354.1 448.2,388 440,391.2" fill="#3B5B8C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="432.9,353.5 441.1,350.3 448.2,354.1 440,357.3" fill="#4B6FA5" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="443.1,337.1 449.6,340.6 449.6,373.9 443.1,370.4" fill="#2A436B" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="449.6,340.6 457.9,337.4 457.9,370.6 449.6,373.9" fill="#3B5B8C" stroke="#DCC99D" stroke-opacity="0.45" stroke-width="0.9" />
-                      <polygon points="443.1,337.1 451.4,333.9 457.9,337.4 449.6,340.6" fill="#4B6FA5" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="467.6,340.1 474.7,344 474.7,377.9 467.6,374.1" fill="#2A436B" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="474.7,344 483,340.8 483,374.7 474.7,377.9" fill="#3B5B8C" stroke="#DCC99D" stroke-opacity="0.5" stroke-width="0.9" />
+                      <polygon points="467.6,340.1 475.8,337 483,340.8 474.7,344" fill="#4B6FA5" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
-                      <polygon points="405.5,340.3 413.1,344.4 413.1,354.8 405.5,350.7" fill="#B57B1C" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="0.9" />
-                      <polygon points="413.1,344.4 459.6,326.4 459.6,336.8 413.1,354.8" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="0.9" />
-                      <polygon points="405.5,340.3 452,322.3 459.6,326.4 413.1,344.4" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.2" />
+                      <polygon points="430,342.9 438.3,347.3 438.3,357.9 430,353.5" fill="#B57B1C" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="0.9" />
+                      <polygon points="438.3,347.3 484.6,329.5 484.6,340.1 438.3,357.9" fill="#D99422" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="0.9" />
+                      <polygon points="430,342.9 476.3,325.1 484.6,329.5 438.3,347.3" fill="#F5B041" stroke="#DCC99D" stroke-opacity="0.85" stroke-width="1.2" />
                     
                     </g>
-                    <!-- ============== NUMBERED GOLD STAR PINS ============== -->
+                    <!-- ============== NUMBERED GOLD PINS (1–14) ============== -->
                     <g id="isometricPins">
-                      <g class="denah-pin" data-pin="1" transform="translate(432.5, 333.4)" onclick="selectPin(1)">
+                      <g class="denah-pin" data-pin="1" transform="translate(457.3, 336.2)" onclick="selectPin(1)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">1</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="2" transform="translate(387, 369.4)" onclick="selectPin(2)">
+                      <g class="denah-pin" data-pin="2" transform="translate(411.5, 372.3)" onclick="selectPin(2)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">2</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="3" transform="translate(351.2, 376.2)" onclick="selectPin(3)">
+                      <g class="denah-pin" data-pin="3" transform="translate(375, 378.6)" onclick="selectPin(3)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">3</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="4" transform="translate(501.5, 328.4)" onclick="selectPin(4)">
+                      <g class="denah-pin" data-pin="4" transform="translate(524, 324)" onclick="selectPin(4)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">4</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="5" transform="translate(362, 322)" onclick="selectPin(5)">
+                      <g class="denah-pin" data-pin="5" transform="translate(399.1, 334.4)" onclick="selectPin(5)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">5</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="6" transform="translate(504.8, 254.5)" onclick="selectPin(6)">
+                      <g class="denah-pin" data-pin="6" transform="translate(525.5, 256.2)" onclick="selectPin(6)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">6</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="7" transform="translate(504.8, 212)" onclick="selectPin(7)">
+                      <g class="denah-pin" data-pin="7" transform="translate(525.5, 213.8)" onclick="selectPin(7)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">7</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="8" transform="translate(566.9, 272.8)" onclick="selectPin(8)">
+                      <g class="denah-pin" data-pin="8" transform="translate(587.1, 275.1)" onclick="selectPin(8)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">8</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="9" transform="translate(608, 206)" onclick="selectPin(9)">
+                      <g class="denah-pin" data-pin="9" transform="translate(652, 266)" onclick="selectPin(9)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="11" font-weight="700">9</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="10" transform="translate(734.6, 212.5)" onclick="selectPin(10)">
+                      <g class="denah-pin" data-pin="10" transform="translate(756.9, 212.2)" onclick="selectPin(10)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">10</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="11" transform="translate(734.6, 162.7)" onclick="selectPin(11)">
+                      <g class="denah-pin" data-pin="11" transform="translate(756.9, 161.3)" onclick="selectPin(11)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">11</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="12" transform="translate(182, 366)" onclick="selectPin(12)">
+                      <g class="denah-pin" data-pin="12" transform="translate(168.4, 371.7)" onclick="selectPin(12)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">12</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="13" transform="translate(295.5, 284.2)" onclick="selectPin(13)">
+                      <g class="denah-pin" data-pin="13" transform="translate(132, 304)" onclick="selectPin(13)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">13</text>
                         </g>
                       </g>
-                      <g class="denah-pin" data-pin="14" transform="translate(272, 361)" onclick="selectPin(14)">
+                      <g class="denah-pin" data-pin="14" transform="translate(292, 357.1)" onclick="selectPin(14)">
                         <g class="denah-pin-badge">
                           <use href="#starBadgeShape" fill="#F5B041" stroke="#0B1222" stroke-width="1.6" filter="url(#goldGlow)" />
                           <text y="1" text-anchor="middle" dominant-baseline="middle" fill="#0B1222" font-family="Space Mono" font-size="10" font-weight="700">14</text>
@@ -508,6 +525,121 @@
                       </g>
                     </g>
                 </svg>
+                </div>
+
+                <!-- 2D TOP-DOWN OVERVIEW (MATCHING GOOGLE MAPS 90° CW & PDF P.14) -->
+                <div id="mapView2D" class="hidden overflow-x-auto">
+                    <svg viewBox="0 0 960 560" class="w-full min-w-[680px] h-auto select-none" role="img" aria-label="Denah 2D Tampak Atas Venue KREMA Niskala 2026">
+                        <rect x="8" y="8" width="944" height="544" rx="10" fill="#0A1222" stroke="#BC8133" stroke-opacity="0.4" stroke-width="1.2" />
+                        <!-- Inner service road separating West (FTV/Asrama) from East (Animasi/Pandeng/Dekanat/Fotografi) -->
+                        <rect x="24" y="166" width="828" height="14" fill="#1B273E" stroke="#BC8133" stroke-opacity="0.3" />
+                        <!-- True North arrow pointing RIGHT (matches Google Maps: North = toward G. Fotografi) -->
+                        <g transform="translate(876, 86)">
+                            <circle r="28" fill="#0B1222" stroke="#BC8133" stroke-opacity="0.6" stroke-width="1" />
+                            <g transform="rotate(90)">
+                                <path d="M0,-17 L6,6 L0,2 L-6,6 Z" fill="#F5B041" />
+                            </g>
+                            <text y="40" text-anchor="middle" fill="#F5B041" font-family="Space Mono" font-size="9" font-weight="700">UTARA →</text>
+                        </g>
+                        <!-- West side: G. FTV (SW behind Animasi) & Asrama Putri (behind Dekanat) -->
+                        <rect x="62" y="62" width="176" height="92" rx="4" fill="#225742" stroke="#DCC99D" stroke-opacity="0.75" stroke-width="1.4" class="denah-building" onclick="selectPin(13)" />
+                        <text x="150" y="100" class="plan-label" font-size="13">G. FTV</text>
+                        <text x="150" y="120" class="plan-sub" font-size="9">(Jurusan Televisi · Studio 1 &amp; Workshop)</text>
+                        <rect x="308" y="52" width="246" height="102" rx="4" fill="#242E40" stroke="#DCC99D" stroke-opacity="0.4" stroke-dasharray="4 3" />
+                        <text x="431" y="98" class="plan-label" font-size="12" opacity="0.75">ASRAMA PUTRI</text>
+                        <text x="431" y="116" class="plan-sub" font-size="8.5" opacity="0.65">(Patokan belakang G. Dekanat)</text>
+                        <!-- South-West: G. Animasi (facing Courtyard/Pandeng) -->
+                        <rect x="34" y="196" width="108" height="148" rx="4" fill="#7D6335" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(12)" />
+                        <rect x="142" y="242" width="12" height="56" fill="#E3C996" stroke="#DCC99D" stroke-opacity="0.7" />
+                        <text x="88" y="262" class="plan-label" font-size="12">G. ANIMASI</text>
+                        <text x="88" y="280" class="plan-sub" font-size="8">(Theater, Lab TEFA,</text>
+                        <text x="88" y="292" class="plan-sub" font-size="8">R. Panitia, Konsum)</text>
+                        <rect x="34" y="356" width="96" height="42" rx="3" fill="#3D362D" stroke="#DCC99D" stroke-opacity="0.5" />
+                        <text x="82" y="377" class="plan-sub" font-size="8.5">Kantin (area rokok)</text>
+                        <!-- Courtyard: Tenant Prodi 3x3 (Pink) -->
+                        <g class="denah-building" onclick="selectPin(14)">
+                            <rect x="168" y="222" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
+                            <rect x="168" y="262" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
+                            <rect x="198" y="262" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
+                            <rect x="228" y="262" width="24" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
+                            <rect x="172" y="314" width="26" height="24" rx="3" fill="#E0A1D2" stroke="#FFF8E7" stroke-width="1" />
+                            <text x="210" y="302" text-anchor="middle" fill="#E8C0DE" font-family="Space Mono" font-size="7.5" font-weight="700">TENANT PRODI</text>
+                        </g>
+                        <!-- G. Pandeng (curved south end) + G. Dekanat (curved East balcony) -->
+                        <path d="M280,196 h84 v126 h-84 a36,63 0 0 1 0,-126 Z" fill="#2B4A7C" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(5)" />
+                        <text x="320" y="254" class="plan-label" font-size="11">PANDENG</text>
+                        <text x="320" y="270" class="plan-sub" font-size="8">(Pameran)</text>
+                        <rect x="364" y="196" width="232" height="126" fill="#223C66" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(6)" />
+                        <path d="M440,322 q40,24 80,0" fill="#305187" stroke="#F5EFE2" stroke-opacity="0.55" stroke-width="1.3" />
+                        <text x="480" y="250" class="plan-label" font-size="13.5">G. DEKANAT FSMR</text>
+                        <text x="480" y="269" class="plan-sub" font-size="8.5">Lt. 2 Pameran · Lt. 3 AUVI (100 seat)</text>
+                        <!-- Long Orange SHOWCASE running all the way between Dekanat & Fotografi -->
+                        <g class="denah-building" onclick="selectPin(9)">
+                            <rect x="606" y="196" width="54" height="140" rx="3" fill="#D97A18" stroke="#FFF8E7" stroke-opacity="0.75" stroke-width="1.2" />
+                            <text x="633" y="266" class="plan-badge-text-dark" font-size="9" transform="rotate(90, 633, 266)">SHOWCASE</text>
+                            <rect x="606" y="348" width="54" height="42" rx="3" fill="#D97A18" stroke="#FFF8E7" stroke-opacity="0.75" stroke-width="1.2" />
+                            <text x="633" y="369" class="plan-badge-text-dark" font-size="7.5">Showcase</text>
+                        </g>
+                        <!-- G. Fotografi (North end) -->
+                        <rect x="672" y="196" width="130" height="162" rx="4" fill="#8C4E69" stroke="#DCC99D" stroke-opacity="0.8" stroke-width="1.5" class="denah-building" onclick="selectPin(10)" />
+                        <text x="737" y="268" class="plan-label" font-size="12">G. FOTOGRAFI</text>
+                        <text x="737" y="287" class="plan-sub" font-size="8">(Display Foto, RK 1–5,</text>
+                        <text x="737" y="299" class="plan-sub" font-size="8">R. Studio)</text>
+                        <!-- Parkiran VIP -->
+                        <rect x="820" y="196" width="42" height="162" fill="#334155" stroke="#BC8133" stroke-opacity="0.5" />
+                        <text x="841" y="277" class="plan-sub" font-size="8.5" transform="rotate(90, 841, 277)">PARKIRAN VIP</text>
+                        <!-- Taman FSMR, Fountain, FNB 2x2 & Sponsor Depan Dekanat -->
+                        <rect x="352" y="346" width="244" height="66" rx="4" fill="#1E4D3D" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" onclick="selectPin(4)" />
+                        <circle cx="428" cy="379" r="20" fill="#1C4E73" stroke="#F5EFE2" stroke-opacity="0.7" stroke-width="1.5" />
+                        <circle cx="428" cy="379" r="9" fill="#56B8E8" fill-opacity="0.55" />
+                        <g>
+                            <rect x="484" y="356" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="506" y="356" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="474" y="388" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="496" y="388" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="518" y="388" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="554" y="360" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="554" y="382" width="14" height="14" rx="2" fill="#7C5CF0" stroke="#FFF8E7" stroke-width="0.9" />
+                        </g>
+                        <!-- Sponsor booths along East Dekanat wall -->
+                        <g class="denah-building" onclick="selectPin(8)">
+                            <rect x="510" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="530" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="550" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
+                            <rect x="570" y="326" width="15" height="14" rx="2" fill="#56B8E8" stroke="#FFF8E7" stroke-width="0.9" />
+                        </g>
+                        <!-- QR, FO, Satpam & Gate -->
+                        <rect x="276" y="326" width="24" height="16" rx="2" class="plan-badge-yellow" />
+                        <text x="288" y="334" class="plan-badge-text-dark" font-size="7.5">QR</text>
+                        <rect x="668" y="342" width="18" height="32" rx="2" class="plan-badge-yellow" />
+                        <text x="677" y="358" class="plan-badge-text-dark" font-size="7" transform="rotate(90, 677, 358)">QR</text>
+                        <rect x="196" y="362" width="28" height="42" rx="2" fill="#B5965C" stroke="#DCC99D" stroke-opacity="0.6" class="denah-building" onclick="selectPin(3)" />
+                        <text x="210" y="383" class="plan-badge-text-dark" font-size="6.5">Satpam</text>
+                        <rect x="236" y="386" width="26" height="16" rx="2" class="plan-badge-yellow" onclick="selectPin(2)" />
+                        <text x="249" y="394" class="plan-badge-text-dark" font-size="7">FO</text>
+                        <rect x="236" y="406" width="104" height="18" rx="2" class="plan-badge-yellow" onclick="selectPin(1)" />
+                        <text x="288" y="415" class="plan-badge-text-dark" font-size="7.5">GATE / REGISTRASI</text>
+                        <!-- River, Bridge, Basketball court, Parking & G. SBG -->
+                        <rect x="24" y="432" width="858" height="22" fill="#1E5D88" fill-opacity="0.78" />
+                        <rect x="806" y="426" width="50" height="34" fill="#5A6373" stroke="#DCC99D" stroke-opacity="0.6" />
+                        <rect x="34" y="466" width="120" height="70" fill="#6E4E2E" stroke="#DCC99D" stroke-opacity="0.55" />
+                        <line x1="94" y1="466" x2="94" y2="536" stroke="#FFF8E7" stroke-opacity="0.4" />
+                        <circle cx="94" cy="501" r="13" fill="none" stroke="#FFF8E7" stroke-opacity="0.4" />
+                        <text x="94" y="528" class="plan-sub" font-size="7">Lap. Basket</text>
+                        <rect x="352" y="466" width="420" height="70" fill="#2A3242" stroke="#BC8133" stroke-opacity="0.45" />
+                        <text x="562" y="501" class="plan-sub" font-size="11">PARKIRAN PENGUNJUNG</text>
+                        <rect x="786" y="466" width="146" height="70" fill="#394150" stroke="#DCC99D" stroke-opacity="0.5" />
+                        <text x="859" y="501" class="plan-label" font-size="12">G. SBG</text>
+                        <!-- Trash Markers -->
+                        <g fill="#F43F5E" stroke="#FFF8E7" stroke-width="0.9">
+                            <rect x="142" y="196" width="11" height="11" rx="2" />
+                            <rect x="424" y="326" width="11" height="11" rx="2" />
+                            <rect x="588" y="398" width="11" height="11" rx="2" />
+                            <rect x="662" y="296" width="11" height="11" rx="2" />
+                            <rect x="356" y="398" width="11" height="11" rx="2" />
+                        </g>
+                    </svg>
+                </div>
 
                 <!-- Active Pin Quick Detail Bar -->
                 <div id="activePinBanner" class="mt-3 px-4 py-2.5 rounded-lg bg-[#0B1222]/90 border border-[#BC8133]/35 flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -522,6 +654,22 @@
                         class="btn-niskala-secondary px-3 py-1.5 text-[10px] font-mono-code uppercase tracking-wider cursor-pointer whitespace-nowrap">
                         Buka Denah Ruangan ↓
                     </button>
+                </div>
+
+                <!-- Color & Symbol Legend Strip -->
+                <div class="mt-4 pt-3.5 border-t border-[#BC8133]/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-mono-code text-[#DCC99D]/85">
+                    <span class="text-[#BC8133] uppercase tracking-[0.2em] font-bold">Legenda:</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#3C629C] border border-[#DCC99D]/60"></span>G. Dekanat / Pandeng</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#A86684] border border-[#DCC99D]/60"></span>G. Fotografi</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#B5945A] border border-[#DCC99D]/60"></span>G. Animasi</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#2A7A5B] border border-[#DCC99D]/60"></span>G. FTV</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#E0A1D2] border border-[#FFF8E7]/70"></span>Tenant Prodi (3×3)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#7C5CF0] border border-[#FFF8E7]/70"></span>Tenant FNB (2×2)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#56B8E8] border border-[#FFF8E7]/70"></span>Tenant Sponsor</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#E68A1E] border border-[#FFF8E7]/70"></span>Showcase</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#F5B041] border border-[#FFF8E7]/70"></span>Registrasi / FO / QR</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#F43F5E] border border-[#FFF8E7]/70"></span>Tempat Sampah</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#2E3A4D] border border-[#DCC99D]/40"></span>Asrama Putri (Patokan)</span>
                 </div>
             </div>
 
@@ -690,10 +838,12 @@
                             <rect x="498" y="36" width="190" height="94" fill="#362C22" stroke="#DCC99D" stroke-opacity="0.5" />
                             <text x="593" y="84" class="plan-label" font-size="13" opacity="0.85">ASRAMA</text>
 
-                            <!-- North arrow -->
+                            <!-- North arrow (matches Google Maps: North = RIGHT toward G. Fotografi) -->
                             <g transform="translate(835, 78)">
-                                <path d="M0,-40 L26,28 L0,14 L-26,28 Z" fill="#BC8133" fill-opacity="0.85" />
-                                <text y="44" class="plan-label" font-size="10">UTARA</text>
+                                <g transform="rotate(90)">
+                                    <path d="M0,-32 L20,22 L0,11 L-20,22 Z" fill="#BC8133" fill-opacity="0.85" />
+                                </g>
+                                <text y="40" class="plan-label" font-size="10">UTARA →</text>
                             </g>
 
                             <!-- Road strip -->
@@ -1334,6 +1484,15 @@
         document.getElementById('detailDenahSection')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     window.jumpToActivePinPlan = jumpToActivePinPlan;
+
+    function switchMapMode(mode) {
+        const is3D = mode === '3d';
+        document.getElementById('mapView3D')?.classList.toggle('hidden', !is3D);
+        document.getElementById('mapView2D')?.classList.toggle('hidden', is3D);
+        document.getElementById('mapMode3DBtn')?.classList.toggle('is-active', is3D);
+        document.getElementById('mapMode2DBtn')?.classList.toggle('is-active', !is3D);
+    }
+    window.switchMapMode = switchMapMode;
 
     function switchDenahTab(tab) {
         document.querySelectorAll('.denah-tab-btn').forEach(btn => {
