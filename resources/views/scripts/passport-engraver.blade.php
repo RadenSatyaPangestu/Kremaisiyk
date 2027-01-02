@@ -643,16 +643,59 @@
                             }
                         });
 
-                        // Center role badge cleanly inside html2canvas
+                        // Center role badge text precisely inside html2canvas (compensate Space Mono baseline shift)
                         const badge = clonedDoc.getElementById("previewBadgeType");
                         if (badge) {
-                            badge.style.display = 'inline-block';
-                            badge.style.lineHeight = '1.2';
-                            badge.style.paddingTop = '6px';
-                            badge.style.paddingBottom = '7px';
-                            badge.style.paddingLeft = '12px';
-                            badge.style.paddingRight = '12px';
-                            badge.style.verticalAlign = 'middle';
+                            const badgeText = badge.textContent.trim();
+                            badge.textContent = '';
+                            badge.style.display = 'inline-flex';
+                            badge.style.alignItems = 'center';
+                            badge.style.justifyContent = 'center';
+                            badge.style.padding = '7px 14px';
+                            badge.style.lineHeight = '1';
+                            const inner = clonedDoc.createElement('span');
+                            inner.textContent = badgeText;
+                            inner.style.display = 'inline-block';
+                            inner.style.lineHeight = '1';
+                            inner.style.position = 'relative';
+                            inner.style.top = '-5px';
+                            badge.appendChild(inner);
+                        }
+
+                        // Align dot and text precisely on the same vertical midline in the collectible status pill
+                        const statusText = clonedDoc.getElementById("previewGateStatusText");
+                        if (statusText) {
+                            statusText.style.display = 'inline-block';
+                            statusText.style.lineHeight = '1';
+                            statusText.style.padding = '0';
+                            statusText.style.margin = '0';
+                            statusText.style.position = 'relative';
+                            statusText.style.top = '-4px';
+
+                            const dotRow = statusText.parentElement;
+                            if (dotRow) {
+                                dotRow.style.display = 'flex';
+                                dotRow.style.alignItems = 'center';
+                                dotRow.style.gap = '7px';
+                                dotRow.style.lineHeight = '1';
+                                const dot = dotRow.querySelector('span:first-child');
+                                if (dot && dot !== statusText) {
+                                    dot.style.display = 'inline-block';
+                                    dot.style.position = 'relative';
+                                    dot.style.top = '0px';
+                                    dot.style.flexShrink = '0';
+                                }
+                                const pillBox = dotRow.parentElement;
+                                if (pillBox) {
+                                    pillBox.style.display = 'flex';
+                                    pillBox.style.alignItems = 'center';
+                                    pillBox.style.height = '32px';
+                                    pillBox.style.paddingTop = '0px';
+                                    pillBox.style.paddingBottom = '0px';
+                                    pillBox.style.paddingLeft = '12px';
+                                    pillBox.style.paddingRight = '12px';
+                                }
+                            }
                         }
 
                         // Keep portrait arch frame cleanly clipped & swap in pre-cropped data URL
