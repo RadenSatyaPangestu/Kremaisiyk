@@ -207,19 +207,61 @@
 
 @push('scripts')
     <script>
-        // High-Resolution PNG Exporter
-        function downloadStandalonePass() {
+        // High-Resolution PNG Exporter (anti-clip & portrait-safe)
+        async function downloadStandalonePass() {
             const cardElement = document.getElementById("standalonePassCard");
-            html2canvas(cardElement, {
+            if (!cardElement) return;
+            if (document.fonts && document.fonts.ready) {
+                await document.fonts.ready;
+            }
+            const imgEl = cardElement.querySelector('img');
+            let croppedDataUrl = null;
+            if (imgEl && imgEl.src) {
+                try {
+                    const rect = imgEl.getBoundingClientRect();
+                    const cw = Math.max(1, Math.round((rect.width || 112) * 3));
+                    const ch = Math.max(1, Math.round((rect.height || 140) * 3));
+                    const tmp = new Image();
+                    tmp.crossOrigin = 'anonymous';
+                    await new Promise((res, rej) => { tmp.onload = res; tmp.onerror = rej; tmp.src = imgEl.src; });
+                    const off = document.createElement('canvas');
+                    off.width = cw; off.height = ch;
+                    const ctx = off.getContext('2d');
+                    const sr = tmp.naturalWidth / tmp.naturalHeight;
+                    const dr = cw / ch;
+                    const dw = sr > dr ? ch * sr : cw;
+                    const dh = sr > dr ? ch : cw / sr;
+                    ctx.drawImage(tmp, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+                    croppedDataUrl = off.toDataURL('image/png');
+                } catch (e) {}
+            }
+            const canvas = await html2canvas(cardElement, {
                 scale: 3,
-                backgroundColor: "#0E172A",
-                useCORS: true
-            }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = "NISKALA-KREMA26-PASS-{{ $visitor->ticket_code }}.png";
-                link.href = canvas.toDataURL("image/png");
-                link.click();
+                backgroundColor: "#0B1222",
+                useCORS: true,
+                allowTaint: false,
+                onclone: (clonedDoc) => {
+                    const clonedCard = clonedDoc.getElementById("standalonePassCard");
+                    if (!clonedCard) return;
+                    clonedCard.style.transform = 'none';
+                    clonedCard.style.boxShadow = 'none';
+                    clonedCard.querySelectorAll('.truncate, h2, p, span').forEach(el => {
+                        el.classList.remove('truncate');
+                        el.style.overflow = 'visible';
+                        el.style.lineHeight = '1.45';
+                        el.style.paddingBottom = '4px';
+                    });
+                    const clonedImg = clonedCard.querySelector('img');
+                    if (clonedImg && croppedDataUrl) {
+                        clonedImg.src = croppedDataUrl;
+                        clonedImg.style.objectFit = 'fill';
+                    }
+                }
             });
+            const link = document.createElement('a');
+            link.download = "NISKALA-KREMA26-PASS-{{ $visitor->ticket_code }}.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
         }
     </script>
 @endpush
