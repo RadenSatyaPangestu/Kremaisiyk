@@ -28,76 +28,28 @@
             </div>
 
             <h1 class="font-display font-bold text-2xl sm:text-4xl text-[#F2E8CF] tracking-wider uppercase mb-2">
-                Paspor Kehadiran Pameran
+                Paspor Kenang-Kenangan
             </h1>
             <p class="font-serif-editorial italic text-xs sm:text-sm text-[#DCC99D]/75">
-                Tunjukkan kode QR artefak ini kepada panitia di gerbang masuk ruang pameran dan pemutaran karya Institut Seni Indonesia Yogyakarta.
+                Simpan atau cetak kartu ini sebagai kenang-kenangan kolektibel kunjungan Anda di KREMA Niskala, Institut Seni Indonesia Yogyakarta.
             </p>
         </div>
 
-        <!-- Real-Time Gatekeeper Status Alert Banner -->
+        <!-- Collectible Keepsake Note -->
         <div class="max-w-[620px] mx-auto mb-8 text-left">
-            @if($visitor->is_checked_in)
-                <div class="p-4 rounded-lg bg-[#14261C] border border-[#2ECC71]/60 shadow-[0_10px_30px_rgba(46,204,113,0.15)] flex items-start gap-3.5">
-                    <div class="w-8 h-8 rounded-full bg-[#2ECC71]/20 border border-[#2ECC71] flex items-center justify-center shrink-0 text-[#2ECC71] font-bold">
-                        ✓
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-2">
-                            <h3 class="font-display font-bold text-xs sm:text-sm text-[#FFF8E7] tracking-wider uppercase">
-                                STATUS: TERVALIDASI DI GERBANG
-                            </h3>
-                            <span class="text-[9px] font-mono-code px-2 py-0.5 rounded bg-[#2ECC71]/20 text-[#2ECC71] border border-[#2ECC71]/40 uppercase tracking-widest font-semibold">
-                                RESMI HADIR
-                            </span>
-                        </div>
-                        <p class="text-[11px] sm:text-xs text-[#DCC99D]/90 mt-1 font-sans leading-relaxed">
-                            Paspor ini telah berhasil dipindai oleh panitia gerbang. Anda berhak memasuki <strong>{{ $visitor->allocated_venue ?? 'Studio Utama' }}</strong> dengan alokasi <strong>{{ $visitor->seat_number ?? 'Kursi Pameran' }}</strong>.
-                        </p>
-                        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#2ECC71]/25">
-                            <span class="text-[9.5px] font-mono-code text-[#BC8133]">
-                                ✦ Waktu: {{ $visitor->checked_in_at?->format('d M Y, H:i') }} WIB · {{ $visitor->checkin_operator ?? 'Panitia Gerbang' }}
-                            </span>
-                            <button type="button" onclick="openCinemaSeatingModal('{{ $visitor->seat_number }}')"
-                                class="px-3 py-1 rounded bg-[#2ECC71]/20 hover:bg-[#2ECC71]/35 border border-[#2ECC71]/50 text-[#2ECC71] font-mono-code text-[10px] uppercase font-bold tracking-wider flex items-center gap-1.5 transition-all cursor-pointer">
-                                <span>🌟</span>
-                                <span>Lihat Posisi Kursi Anda di Denah ↗</span>
-                            </button>
-                        </div>
-                    </div>
+            <div class="p-4 rounded-lg bg-[#1A1829] border border-[#F5B041]/45 shadow-[0_10px_30px_rgba(245,176,65,0.08)] flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-[#F5B041]/20 border border-[#F5B041] flex items-center justify-center shrink-0 text-[#F5B041]">
+                    ✦
                 </div>
-            @else
-                <div id="liveDetectionBanner" class="p-4 rounded-lg bg-[#1A1829] border border-[#F5B041]/50 shadow-[0_10px_30px_rgba(245,176,65,0.1)] flex items-start gap-3.5">
-                    <div class="w-8 h-8 rounded-full bg-[#F5B041]/20 border border-[#F5B041] flex items-center justify-center shrink-0 text-[#F5B041] animate-pulse">
-                        ✦
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="font-display font-bold text-xs sm:text-sm text-[#FFF8E7] tracking-wider uppercase">
-                                STATUS: TERDAFTAR (BELUM CHECK-IN)
-                            </h3>
-                            <button type="button" onclick="openCinemaSeatingModal()"
-                                class="px-2.5 py-1 rounded bg-[#14223D] hover:bg-[#1D325A] border border-[#BC8133]/60 text-[#FFF8E7] font-mono-code text-[10px] uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-sm">
-                                <span class="text-[#F5B041]">✦</span>
-                                <span>Peta Kursi</span>
-                            </button>
-                        </div>
-                        <p class="text-[11px] sm:text-xs text-[#DCC99D]/90 mt-1 font-sans leading-relaxed">
-                            Sesuai kebijakan pameran gratis, tempat duduk di <strong>Studio Utama (80 kursi)</strong> dialokasikan saat pemindaian fisik di gerbang <em>(First-Come, First-Served)</em>. Jika penuh, sistem otomatis mengalihkan ke <strong>Ruang Alternatif</strong>.
-                        </p>
-                        <div class="mt-2.5 pt-2 border-t border-[#BC8133]/25 flex items-center justify-between text-[9.5px] font-mono-code text-[#DCC99D]/75">
-                            <span class="inline-flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-[#F5B041] animate-ping"></span>
-                                <span id="autoPollLabel">Mendeteksi pemindaian gerbang secara real-time...</span>
-                            </span>
-                            <button type="button" onclick="checkGateStatus(true)"
-                                class="text-[#BC8133] hover:text-[#FFF8E7] underline uppercase tracking-wider cursor-pointer">
-                                Segarkan Status ↻
-                            </button>
-                        </div>
-                    </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="font-display font-bold text-xs sm:text-sm text-[#FFF8E7] tracking-wider uppercase">
+                        EDISI KENANG-KENANGAN · KOLEKTIBEL
+                    </h3>
+                    <p class="text-[11px] sm:text-xs text-[#DCC99D]/85 mt-1 font-sans leading-relaxed">
+                        Paspor digital ini diterbitkan khusus sebagai <strong>kenang-kenangan kolektibel</strong> KREMA Niskala (tidak digunakan untuk pemindaian gerbang atau tiket masuk).
+                    </p>
                 </div>
-            @endif
+            </div>
         </div>
 
         <!-- =================================================================
@@ -183,8 +135,8 @@
                         </span>
                     </div>
 
-                    <!-- Col 2: Identity & Dynamic Venue / Seat Box -->
-                    <div class="col-span-8 sm:col-span-6 pl-1 flex flex-col justify-between">
+                    <!-- Col 2: Identity & Collectible Note (Expanded — QR Removed, Serial Kept) -->
+                    <div class="col-span-8 sm:col-span-9 pl-1 flex flex-col justify-between">
                         <div>
                             <span class="text-[7.5px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] block">
                                 NAMA PEMEGANG PASPOR:
@@ -207,76 +159,19 @@
                             </div>
                         </div>
 
-                        <!-- SEAT & VENUE ALLOCATION DYNAMIC DISPLAY -->
+                        <!-- COLLECTIBLE EDITION NOTE -->
                         <div class="mt-3.5 pt-3 border-t border-[#BC8133]/30">
-                            @if($visitor->is_checked_in)
-                                <div class="p-2 sm:p-2.5 rounded bg-[#102318] border border-[#2ECC71]/60">
-                                    <span class="text-[7px] font-mono-code text-[#2ECC71] block uppercase tracking-wider font-semibold">
-                                        ✦ ALOKASI TEMPAT DUDUK TERKUNCI:
-                                    </span>
-                                    <div class="flex items-center justify-between gap-2 mt-1">
-                                        <span class="font-display font-bold text-xs sm:text-sm text-[#FFF8E7] truncate">
-                                            {{ $visitor->allocated_venue ?? 'Studio Utama (Mini Cinema)' }}
-                                        </span>
-                                        <span class="px-2 py-0.5 rounded bg-[#2ECC71]/25 text-[#2ECC71] font-mono-code font-bold text-[11px] border border-[#2ECC71]/50 whitespace-nowrap">
-                                            {{ $visitor->seat_number ?? 'Kursi #01' }}
-                                        </span>
-                                    </div>
-                                    <button type="button" onclick="openCinemaSeatingModal('{{ $visitor->seat_number }}')"
-                                        class="mt-2 w-full py-1.5 rounded bg-[#0A1812] hover:bg-[#14261C] border border-[#2ECC71]/50 text-[#2ECC71] font-mono-code text-[9.5px] uppercase font-bold tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-sm">
-                                        <span>🌟</span>
-                                        <span>Buka Denah: Lihat Posisi Kursi Anda ↗</span>
-                                    </button>
-                                </div>
-                            @else
-                                <div class="p-2.5 rounded bg-[#1A1829]/90 border border-dashed border-[#F5B041]/50">
-                                    <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[7.5px] font-mono-code text-[#F5B041] block uppercase tracking-wider font-bold">
-                                            ✦ ALOKASI TEMPAT DUDUK:
-                                        </span>
-                                        <button type="button" onclick="openCinemaSeatingModal()"
-                                            class="text-[8.5px] font-mono-code px-2 py-0.5 rounded bg-[#14223D] hover:bg-[#1D325A] text-[#F5B041] border border-[#BC8133]/60 uppercase tracking-wider cursor-pointer transition-all flex items-center gap-1">
-                                            <span>✦ Denah Real-Time</span>
-                                        </button>
-                                    </div>
-                                    <p class="text-[9.5px] text-[#FFF8E7] font-mono-code">
-                                        First-Come, First-Served di Gerbang
-                                    </p>
-                                    <p class="text-[8.5px] text-[#DCC99D]/70 font-sans mt-0.5">
-                                        Studio Utama terisi 1–80, selanjutnya Ruang Alternatif.
-                                    </p>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-
-                    <!-- Col 3: QR Code Verification Box -->
-                    <div class="col-span-12 sm:col-span-3 flex sm:flex-col items-center justify-between sm:justify-center border-t sm:border-t-0 sm:border-l border-[#BC8133]/30 pt-4 sm:pt-0 sm:pl-4">
-                        <div class="relative">
-                            <div class="bg-[#FFF8E7] p-2 rounded-sm border-2 border-[#BC8133] flex items-center justify-center shadow-lg"
-                                id="standaloneQr"></div>
-
-                            @if($visitor->is_checked_in)
-                                <div class="absolute inset-0 bg-[#070D18]/80 backdrop-blur-[1px] flex flex-col items-center justify-center text-center p-1 rounded-sm">
-                                    <span class="text-base text-[#2ECC71] font-bold">✓</span>
-                                    <span class="text-[6.5px] font-mono-code font-bold text-[#FFF8E7] uppercase tracking-wider leading-tight">
-                                        SUDAH<br>DIPINDAI
-                                    </span>
-                                </div>
-                            @endif
-                        </div>
-
-                        <div class="text-left sm:text-center mt-0 sm:mt-2 min-w-0">
-                            <span class="text-[7.5px] font-mono-code text-[#DCC99D]/80 uppercase tracking-[0.16em] block">
-                                @if($visitor->is_checked_in)
-                                    TERVALIDASI
-                                @else
-                                    PINDAI DI GERBANG
-                                @endif
-                            </span>
-                            <span class="text-[6.5px] font-mono-code text-[#BC8133] block mt-0.5">
-                                KREMA-QR-2026
-                            </span>
+                            <div class="p-2.5 rounded bg-[#1A1829]/90 border border-dashed border-[#F5B041]/45">
+                                <span class="text-[7.5px] font-mono-code text-[#F5B041] block uppercase tracking-wider font-bold">
+                                    ✦ KOLEKSI RESMI PENGUNJUNG
+                                </span>
+                                <p class="text-[9.5px] text-[#FFF8E7] font-mono-code mt-0.5">
+                                    Paspor Kenang-Kenangan KREMA Niskala
+                                </p>
+                                <p class="text-[8.5px] text-[#DCC99D]/70 font-sans mt-0.5">
+                                    Simpan sebagai dokumentasi &amp; kenang-kenangan kunjungan Anda (bukan tiket masuk / scan gerbang).
+                                </p>
+                            </div>
                         </div>
                     </div>
 
@@ -312,16 +207,6 @@
 
 @push('scripts')
     <script>
-        // Render QR Code
-        new QRCode(document.getElementById("standaloneQr"), {
-            text: "{{ $visitor->ticket_code }}|{{ $visitor->qr_code_token }}",
-            width: 88,
-            height: 88,
-            colorDark: "#0E172A",
-            colorLight: "#FFF8E7",
-            correctLevel: QRCode.CorrectLevel.H
-        });
-
         // High-Resolution PNG Exporter
         function downloadStandalonePass() {
             const cardElement = document.getElementById("standalonePassCard");
@@ -336,46 +221,5 @@
                 link.click();
             });
         }
-
-        @if(!$visitor->is_checked_in)
-            // Real-Time Polling for Gate Check-in Detection
-            let isChecking = false;
-            function checkGateStatus(manual = false) {
-                if (isChecking) return;
-                isChecking = true;
-
-                const label = document.getElementById('autoPollLabel');
-                if (manual && label) {
-                    label.innerText = 'Memeriksa status gerbang...';
-                }
-
-                fetch("{{ route('visitor.pass.status', $visitor->ticket_code) }}", {
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    isChecking = false;
-                    if (data.is_checked_in) {
-                        // Attendee was just checked in at the gate! Refresh page to render validated state.
-                        window.location.reload();
-                    } else if (manual && label) {
-                        label.innerText = 'Status saat ini: Belum dipindai di gerbang.';
-                        setTimeout(() => {
-                            label.innerText = 'Mendeteksi pemindaian gerbang secara real-time...';
-                        }, 3000);
-                    }
-                })
-                .catch(() => {
-                    isChecking = false;
-                });
-            }
-
-            // Poll every 5 seconds while page is visible
-            const pollInterval = setInterval(() => {
-                if (!document.hidden) {
-                    checkGateStatus(false);
-                }
-            }, 5000);
-        @endif
     </script>
 @endpush

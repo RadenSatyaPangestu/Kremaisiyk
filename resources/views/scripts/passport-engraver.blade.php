@@ -452,7 +452,8 @@
                         renderQRCode(v.ticket_code + '|' + v.qr_token);
 
                         const passUrl = "/pass/" + v.ticket_code;
-                        document.getElementById('btnPermalinkPass').href = passUrl;
+                        const permalinkBtn = document.getElementById('btnPermalinkPass');
+                        if (permalinkBtn) permalinkBtn.href = passUrl;
 
                         if (banner && bannerText) {
                             bannerText.innerText = data.message || 'Paspor Niskala resmi disahkan! Kartu Anda telah ditempa di bawah.';
