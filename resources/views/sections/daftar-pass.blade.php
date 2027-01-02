@@ -9,14 +9,14 @@
             <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
                 <div class="inline-flex items-center gap-3 text-[#BC8133] text-xs font-mono-code uppercase tracking-[0.3em] mb-3">
                     <span>•───</span>
-                    <span>BABAK V · REGISTRASI PENGUNJUNG</span>
+                    <span>BABAK V · PASPOR KENANG-KENANGAN</span>
                     <span>───•</span>
                 </div>
                 <h2 class="font-display font-normal text-3xl sm:text-6xl text-[#F5EFE2] tracking-[0.18em] uppercase drop-shadow-[0_6px_25px_rgba(0,0,0,0.7)]">
-                    REGISTRASI TIKET PAMERAN
+                    PASPOR KOLEKTIBEL NISKALA
                 </h2>
                 <p class="font-serif-editorial italic text-base sm:text-xl text-[#DCC99D]/85 mt-3 leading-relaxed">
-                    Daftarkan diri Anda untuk mendapatkan Tiket &amp; Paspor Pameran resmi secara gratis.
+                    Buat paspor digital sebagai kenang-kenangan kolektibel resmi dari KREMA Niskala secara gratis.
                 </p>
             </div>
 
@@ -151,13 +151,13 @@
                             <!-- CENTRAL INSCRIPTION TEXT -->
                             <div class="text-center relative z-10">
                                 <span class="block text-[8px] sm:text-[9px] font-mono-code text-[#F5C76B] uppercase tracking-[0.26em] mb-1">
-                                    GERBANG PENDAFTARAN RESMI · 2026
+                                    KOLEKSI RESMI PENGUNJUNG · 2027
                                 </span>
                                 <span class="font-display font-bold text-xs sm:text-base md:text-lg text-[#FFF8E7] tracking-[0.16em] sm:tracking-[0.22em] uppercase block whitespace-nowrap drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                                    ✦ DAFTAR &amp; AMBIL TIKET SEKARANG ✦
+                                    ✦ BUAT PASPOR KENANG-KENANGAN ✦
                                 </span>
                                 <span class="block text-[8.5px] sm:text-[10px] font-serif-editorial italic text-[#DCC99D]/85 mt-1 tracking-wider">
-                                    Klik untuk membuka formulir registrasi pengunjung ↗
+                                    Klik untuk membuat paspor kolektibel Anda ↗
                                 </span>
                             </div>
 
@@ -195,11 +195,9 @@
                 <!-- Bottom Metadata Caption -->
                 <div class="mt-6 sm:mt-8 text-center">
                     <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[9.5px] sm:text-[11px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.2em]">
-                        <span>✦ RASIO KOLEKTIBEL 4:3</span>
-                        <span class="text-[#BC8133]/40">•</span>
                         <span>✦ PAHATAN NAMA LANGSUNG</span>
                         <span class="text-[#BC8133]/40">•</span>
-                        <span>✦ QR VERIFIKASI GERBANG</span>
+                        <span>✦ EDISI KOLEKTIBEL</span>
                     </div>
                 </div>
 

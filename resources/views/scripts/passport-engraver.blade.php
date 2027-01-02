@@ -452,7 +452,8 @@
                         renderQRCode(v.ticket_code + '|' + v.qr_token);
 
                         const passUrl = "/pass/" + v.ticket_code;
-                        document.getElementById('btnPermalinkPass').href = passUrl;
+                        const permalinkBtn = document.getElementById('btnPermalinkPass');
+                        if (permalinkBtn) permalinkBtn.href = passUrl;
 
                         if (banner && bannerText) {
                             bannerText.innerText = data.message || 'Paspor Niskala resmi disahkan! Kartu Anda telah ditempa di bawah.';
@@ -483,22 +484,276 @@
         });
 
         // ---------------------------------------------------------
-        // 5. DOWNLOAD PASS AS HIGH-RES PNG
+        // 5. DOWNLOAD PASS AS HIGH-RES PNG (ANTI-CLIP & PORTRAIT-SAFE)
         // ---------------------------------------------------------
-        function downloadPassAsPNG() {
-            const cardElement = document.getElementById("idCardPass");
-            const ticketCode = document.getElementById("previewTicketCode").innerText.trim();
+        function buildCroppedArchDataUrl(imgEl, targetW, targetH) {
+            return new Promise((resolve) => {
+                if (!imgEl || !imgEl.src) return resolve(null);
 
-            html2canvas(cardElement, {
-                scale: 3,
-                backgroundColor: "#0E182E",
-                useCORS: true
-            }).then(canvas => {
+                const drawCover = (sourceImg) => {
+                    try {
+                        const scale = 3;
+                        const cw = Math.max(1, Math.round(targetW * scale));
+                        const ch = Math.max(1, Math.round(targetH * scale));
+                        const off = document.createElement('canvas');
+                        off.width = cw;
+                        off.height = ch;
+                        const ctx = off.getContext('2d');
+
+                        // Draw arched top clip (matching rounded-t-full)
+                        const r = cw / 2;
+                        ctx.beginPath();
+                        ctx.moveTo(0, ch);
+                        ctx.lineTo(0, r);
+                        ctx.arc(r, r, r, Math.PI, 0, false);
+                        ctx.lineTo(cw, ch);
+                        ctx.closePath();
+                        ctx.clip();
+
+                        // Object-fit: cover math
+                        const sw = sourceImg.naturalWidth || sourceImg.width;
+                        const sh = sourceImg.naturalHeight || sourceImg.height;
+                        if (!sw || !sh) return resolve(null);
+
+                        const srcRatio = sw / sh;
+                        const dstRatio = cw / ch;
+                        let drawW, drawH, dx, dy;
+                        if (srcRatio > dstRatio) {
+                            drawH = ch;
+                            drawW = ch * srcRatio;
+                            dx = (cw - drawW) / 2;
+                            dy = 0;
+                        } else {
+                            drawW = cw;
+                            drawH = cw / srcRatio;
+                            dx = 0;
+                            dy = (ch - drawH) / 2;
+                        }
+                        ctx.drawImage(sourceImg, dx, dy, drawW, drawH);
+                        resolve(off.toDataURL('image/png'));
+                    } catch (e) {
+                        resolve(null);
+                    }
+                };
+
+                // Local data:/blob: URLs draw immediately without CORS issues
+                if (imgEl.src.startsWith('data:') || imgEl.src.startsWith('blob:')) {
+                    if (imgEl.complete && imgEl.naturalWidth > 0) return drawCover(imgEl);
+                }
+
+                // Re-fetch with crossOrigin="anonymous" for crisp, untainted canvas export
+                const temp = new Image();
+                temp.crossOrigin = 'anonymous';
+                temp.onload = () => drawCover(temp);
+                temp.onerror = () => {
+                    // Fallback: try original element if same-origin
+                    if (imgEl.complete && imgEl.naturalWidth > 0) {
+                        drawCover(imgEl);
+                    } else {
+                        resolve(null);
+                    }
+                };
+                temp.src = imgEl.src;
+            });
+        }
+
+        async function downloadPassAsPNG() {
+            const cardElement = document.getElementById("idCardPass");
+            if (!cardElement) return;
+            const ticketCode = (document.getElementById("previewTicketCode")?.innerText || 'NISKALA').trim();
+            const btn = document.getElementById("btnDownloadCard");
+            const originalHtml = btn ? btn.innerHTML : null;
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>Menyiapkan PNG...</span>';
+            }
+
+            try {
+                // Ensure custom webfonts are loaded before measuring text
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+
+                // Pre-crop portrait into an arch-masked PNG data URL so html2canvas never leaves it blank
+                const photoEl = document.getElementById("previewPhoto");
+                const photoRect = photoEl ? photoEl.getBoundingClientRect() : { width: 104, height: 128 };
+                const croppedPortrait = await buildCroppedArchDataUrl(
+                    photoEl,
+                    photoRect.width || 104,
+                    photoRect.height || 128
+                );
+
+                // Reset live tilt briefly before snapshot
+                const prevTransform = cardElement.style.transform;
+                cardElement.style.transform = 'none';
+
+                // Render inside html2canvas with generous padding and anti-clip text overrides
+                const canvas = await html2canvas(cardElement, {
+                    scale: 3,
+                    backgroundColor: "#0B1222",
+                    useCORS: true,
+                    allowTaint: false,
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: -window.scrollY,
+                    onclone: (clonedDoc) => {
+                        const clonedCard = clonedDoc.getElementById("idCardPass");
+                        if (!clonedCard) return;
+
+                        // Clear 3D tilt, transitions, filters & shimmer overlay
+                        clonedCard.style.transform = "none";
+                        clonedCard.style.transition = "none";
+                        clonedCard.style.animation = "none";
+                        clonedCard.style.filter = "none";
+                        clonedCard.style.overflow = "visible";
+                        clonedCard.style.boxShadow = "none";
+
+                        // Add clean outer breathing margin by wrapping in container
+                        const wrapper = clonedDoc.createElement('div');
+                        wrapper.style.padding = "22px";
+                        wrapper.style.backgroundColor = "#0B1222";
+                        wrapper.style.display = "inline-block";
+                        clonedCard.parentNode.insertBefore(wrapper, clonedCard);
+                        wrapper.appendChild(clonedCard);
+
+                        const shimmer = clonedDoc.getElementById("passportShimmerOverlay");
+                        if (shimmer) shimmer.style.display = "none";
+
+                        // Hide interactive-only link button on exported souvenir PNG
+                        clonedCard.querySelectorAll('button').forEach(b => {
+                            if ((b.innerText || '').toLowerCase().includes('denah kursi')) {
+                                b.style.display = 'none';
+                            }
+                        });
+
+                        // Fix html2canvas vertical text clipping & baseline shifts on every text element
+                        clonedCard.querySelectorAll('.truncate, h4, p, span').forEach(el => {
+                            el.classList.remove('truncate');
+                            const cs = clonedDoc.defaultView.getComputedStyle(el);
+                            if (cs.overflow === 'hidden' || cs.overflowY === 'hidden' || cs.overflowX === 'hidden') {
+                                el.style.overflow = 'visible';
+                            }
+                            if (el.id === 'previewName' || el.id === 'previewInstitution' || el.id === 'previewAccessPrivilege' || el.id === 'previewSignature') {
+                                el.style.whiteSpace = 'normal';
+                                el.style.lineHeight = '1.45';
+                                el.style.paddingTop = '2px';
+                                el.style.paddingBottom = '6px';
+                                el.style.overflow = 'visible';
+                                el.style.textOverflow = 'clip';
+                            }
+                        });
+
+                        // Center role badge text precisely inside html2canvas (compensate Space Mono baseline shift)
+                        const badge = clonedDoc.getElementById("previewBadgeType");
+                        if (badge) {
+                            const badgeText = badge.textContent.trim();
+                            badge.textContent = '';
+                            badge.style.display = 'inline-flex';
+                            badge.style.alignItems = 'center';
+                            badge.style.justifyContent = 'center';
+                            badge.style.padding = '7px 14px';
+                            badge.style.lineHeight = '1';
+                            const inner = clonedDoc.createElement('span');
+                            inner.textContent = badgeText;
+                            inner.style.display = 'inline-block';
+                            inner.style.lineHeight = '1';
+                            inner.style.position = 'relative';
+                            inner.style.top = '-5px';
+                            badge.appendChild(inner);
+
+                            // Align vertical ink-center of badge with the NISKALA + KREMA ISI YOGYAKARTA text block
+                            const headerRow = badge.parentElement;
+                            if (headerRow) {
+                                headerRow.style.display = 'flex';
+                                headerRow.style.alignItems = 'center';
+                                headerRow.style.justifyContent = 'space-between';
+                                const leftTitle = headerRow.firstElementChild;
+                                if (leftTitle && leftTitle !== badge) {
+                                    leftTitle.style.position = 'relative';
+                                    leftTitle.style.top = '-5px';
+                                }
+                                badge.style.position = 'relative';
+                                badge.style.top = '5px';
+                            }
+                        }
+
+                        // Align dot and text precisely on the same vertical midline in the collectible status pill
+                        const statusText = clonedDoc.getElementById("previewGateStatusText");
+                        if (statusText) {
+                            statusText.style.display = 'inline-block';
+                            statusText.style.lineHeight = '1';
+                            statusText.style.padding = '0';
+                            statusText.style.margin = '0';
+                            statusText.style.position = 'relative';
+                            statusText.style.top = '-4px';
+
+                            const dotRow = statusText.parentElement;
+                            if (dotRow) {
+                                dotRow.style.display = 'flex';
+                                dotRow.style.alignItems = 'center';
+                                dotRow.style.gap = '7px';
+                                dotRow.style.lineHeight = '1';
+                                const dot = dotRow.querySelector('span:first-child');
+                                if (dot && dot !== statusText) {
+                                    dot.style.display = 'inline-block';
+                                    dot.style.position = 'relative';
+                                    dot.style.top = '0px';
+                                    dot.style.flexShrink = '0';
+                                }
+                                const pillBox = dotRow.parentElement;
+                                if (pillBox) {
+                                    pillBox.style.display = 'flex';
+                                    pillBox.style.alignItems = 'center';
+                                    pillBox.style.height = '32px';
+                                    pillBox.style.paddingTop = '0px';
+                                    pillBox.style.paddingBottom = '0px';
+                                    pillBox.style.paddingLeft = '12px';
+                                    pillBox.style.paddingRight = '12px';
+                                }
+                            }
+                        }
+
+                        // Keep portrait arch frame cleanly clipped & swap in pre-cropped data URL
+                        const clonedPhoto = clonedDoc.getElementById("previewPhoto");
+                        if (clonedPhoto && croppedPortrait) {
+                            clonedPhoto.src = croppedPortrait;
+                            clonedPhoto.style.objectFit = 'fill';
+                            clonedPhoto.style.width = '100%';
+                            clonedPhoto.style.height = '100%';
+                            clonedPhoto.style.display = 'block';
+                            clonedPhoto.style.borderRadius = '0';
+                            const frame = clonedPhoto.parentElement;
+                            if (frame) {
+                                frame.style.overflow = 'hidden';
+                                frame.style.borderRadius = '9999px 9999px 0 0';
+                            }
+                        }
+
+                        // Keep wax stamp text centered
+                        const stamp = clonedDoc.getElementById("passportWaxStamp");
+                        if (stamp) {
+                            stamp.style.transform = 'rotate(-12deg)';
+                            stamp.style.paddingBottom = '3px';
+                        }
+                    }
+                });
+
+                cardElement.style.transform = prevTransform;
+
+                // Crop cleanly only if wrapper margin isn't preferred? Actually 22px dark border frames it cleanly!
                 const link = document.createElement('a');
                 link.download = `NISKALA-KREMA26-PASSPORT-${ticketCode}.png`;
                 link.href = canvas.toDataURL("image/png");
                 link.click();
-            });
+            } catch (err) {
+                console.error("Passport PNG export error:", err);
+                alert("Maaf, gagal mengunduh paspor. Silakan coba lagi.");
+            } finally {
+                if (btn && originalHtml) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+            }
         }
 
         // ---------------------------------------------------------

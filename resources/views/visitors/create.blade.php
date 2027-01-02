@@ -3,7 +3,7 @@
 @section('title', 'Bilik Artefak Pass — NISKALA KREMA ISI Yogyakarta 2026')
 
 @section('content')
-    <section id="daftar-pass-sanctum" class="pt-20 sm:pt-28 pb-28 sm:pb-36 relative overflow-hidden min-h-screen">
+    <section id="daftar-pass-sanctum" class="pt-24 sm:pt-32 pb-28 sm:pb-36 relative overflow-hidden min-h-screen">
         <!-- Rotating Celestial Ring Behind Sanctum -->
         <div class="absolute right-[-150px] top-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-15">
             <svg class="w-full h-full text-[#BC8133] orbit-ccw" viewBox="0 0 500 500" fill="none">
@@ -39,7 +39,7 @@
                     ARTEFAK PASS NISKALA
                 </h1>
                 <p class="font-serif-editorial italic text-base sm:text-xl text-[#DCC99D]/80 mt-3">
-                    Pahat data diri Anda untuk mencetak paspor pameran kolektibel resmi rasio 4:3 bertabur rasi bintang Niskala.
+                    Pahat data diri Anda untuk mencetak paspor pameran kolektibel resmi bertabur rasi bintang Niskala.
                 </p>
             </div>
 
@@ -141,10 +141,10 @@
                             <span>───</span>
                         </div>
                         <h3 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-[0.16em] uppercase">
-                            PRASASTI KEHADIRAN
+                            PASPOR KENANG-KENANGAN
                         </h3>
                         <p class="font-serif-editorial italic text-xs sm:text-sm text-[#DCC99D]/70 mt-1">
-                            Pahat nama &amp; afiliasi Anda ke dalam loh batu untuk mencetak Paspor Niskala.
+                            Pahat nama &amp; afiliasi Anda untuk membuat kenang-kenangan kolektibel Paspor Niskala.
                         </p>
                     </div>
 
@@ -170,7 +170,7 @@
                                         <span class="w-1.5 h-1.5 rounded-full bg-[#2ECC71] animate-pulse shrink-0"></span>
                                     </div>
                                     <span class="block text-[9.5px] font-mono-code text-[#DCC99D]/70 uppercase tracking-wider mt-0.5 truncate">
-                                        First-Come First-Served di Gerbang · Overflow: Ruang Alternatif (150)
+                                        Paspor digital ini khusus sebagai kenang-kenangan kolektibel (tanpa pemindaian gerbang)
                                     </span>
                                 </div>
                             </div>
@@ -194,7 +194,7 @@
                             </label>
 
                             <div class="grid grid-cols-2 gap-3" id="rolePlaqueGrid">
-                                <button type="button" onclick="selectVisitorRole('Pengunjung Umum', 'Akses Penuh Ruang Layar', this)"
+                                <button type="button" onclick="selectVisitorRole('Pengunjung Umum', 'Koleksi Resmi Pameran Niskala', this)"
                                     class="niskala-stone-tablet active">
                                     <span class="font-display font-semibold text-xs tracking-wider truncate">Apresiator Umum</span>
                                     <span class="tablet-star">✦</span>
@@ -206,7 +206,7 @@
                                     <span class="tablet-star">✦</span>
                                 </button>
 
-                                <button type="button" onclick="selectVisitorRole('Media & Pers', 'Akses Liputan & Dokumentasi', this)"
+                                <button type="button" onclick="selectVisitorRole('Media & Pers', 'Kenang-Kenangan Media & Pers', this)"
                                     class="niskala-stone-tablet">
                                     <span class="font-display font-semibold text-xs tracking-wider truncate">Jurnalis &amp; Media</span>
                                     <span class="tablet-star">✦</span>
@@ -327,15 +327,12 @@
                     <div class="max-w-md mx-auto mb-6">
                         <div class="inline-flex items-center gap-2 text-[#BC8133] text-[10px] font-mono-code uppercase tracking-[0.25em] mb-1.5">
                             <span>✦</span>
-                            <span>ARTEFAK PASPOR KEHADIRAN</span>
+                            <span>ARTEFAK PASPOR KENANG-KENANGAN</span>
                             <span>✦</span>
                         </div>
                         <h3 class="font-display font-bold text-xl sm:text-2xl text-[#FFF8E7] tracking-wider uppercase">
-                            Kartu Paspor Kolektibel 4:3
+                            Kartu Paspor Kolektibel
                         </h3>
-                        <p class="font-serif-editorial italic text-xs sm:text-sm text-[#DCC99D]/75 mt-0.5">
-                            Gunakan kode QR kartu ini untuk verifikasi gerbang &amp; alokasi kursi di lokasi pameran.
-                        </p>
                     </div>
 
                     <!-- THE OPEN 2-PAGE COLLECTIBLE NISKALA SCREENING PASSPORT -->
@@ -361,7 +358,7 @@
                             <!-- =================================================
                                  LEFT PAGE (FOLIO I: POTRET, TANDA TANGAN & CAP SEGEL)
                             ================================================= -->
-                            <div class="col-span-5 sm:col-span-4 niskala-passport-spine p-5 sm:p-7 border-r border-[#BC8133]/30 bg-[#0A1120]/50 flex flex-col items-center justify-between text-center relative">
+                            <div class="col-span-5 sm:col-span-4 p-5 sm:p-7 border-r border-[#BC8133]/30 bg-[#0A1120]/50 flex flex-col items-center justify-between text-center relative">
                                 <span class="text-[7.5px] font-mono-code text-[#BC8133]/80 uppercase tracking-[0.22em]">
                                     FOLIO I
                                 </span>
@@ -396,17 +393,17 @@
                                 <!-- Top Passport Header -->
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#BC8133]/35 pb-3 mb-4">
-                                        <div>
-                                            <span class="font-display font-bold text-sm sm:text-lg tracking-[0.22em] text-[#FFF8E7] block leading-none">
+                                        <div class="text-left flex flex-col justify-center">
+                                            <span class="font-display font-bold text-sm sm:text-lg tracking-[0.22em] text-[#FFF8E7] block leading-tight">
                                                 NISKALA
                                             </span>
-                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] mt-1">
+                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] mt-0.5 leading-tight">
                                                 KREMA ISI YOGYAKARTA · 2026
                                             </span>
                                         </div>
 
                                         <span id="previewBadgeType"
-                                            class="text-[8px] sm:text-[9px] font-mono-code font-bold px-2.5 py-1 rounded-sm bg-[#6E2531] text-[#FFF8E7] border border-[#BC8133]/65 uppercase tracking-wider">
+                                            class="text-[8px] sm:text-[9px] font-mono-code font-bold px-3 py-1.5 rounded-sm bg-[#6E2531] text-[#FFF8E7] border border-[#BC8133]/65 uppercase tracking-wider shrink-0 self-center">
                                             Pengunjung Umum
                                         </span>
                                     </div>
@@ -427,14 +424,14 @@
                                         </div>
 
                                         <p id="previewAccessPrivilege" class="text-[8.5px] sm:text-[10px] text-[#F5B041] font-mono-code truncate">
-                                            ✦ Akses Penuh Ruang Layar
+                                            ✦ Koleksi Resmi Pameran Niskala
                                         </p>
 
-                                        <!-- Pre-Checkin Gate Notice Pill -->
+                                        <!-- Collectible Keepsake Status Pill -->
                                         <div class="mt-2.5 px-2.5 py-1.5 rounded bg-[#070C18] border border-[#BC8133]/40 flex items-center justify-between text-[7.5px] sm:text-[8px] font-mono-code">
                                             <div class="flex items-center gap-1.5 text-[#F5B041]">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-[#E67E22] animate-pulse"></span>
-                                                <span id="previewGateStatusText">MENUNGGU VERIFIKASI GERBANG</span>
+                                                <span class="w-1.5 h-1.5 rounded-full bg-[#F5B041]"></span>
+                                                <span id="previewGateStatusText">EDISI KENANG-KENANGAN · KOLEKTIBEL</span>
                                             </div>
                                             <button type="button" onclick="openCinemaSeatingModal()" class="text-[#BC8133] hover:text-[#FFF8E7] uppercase tracking-wider cursor-pointer underline">
                                                 Denah Kursi ↗
@@ -443,43 +440,74 @@
                                     </div>
                                 </div>
 
-                                <!-- Bottom Row: Constellation Serial Number & Gate QR Code -->
-                                <div class="mt-5 pt-3.5 border-t border-[#BC8133]/30 flex items-center justify-between gap-3">
-                                    <div class="space-y-1.5 min-w-0">
-                                        <span class="text-[6.5px] font-mono-code text-[#DCC99D]/60 block uppercase tracking-[0.2em]">
-                                            NOMOR SERI RASI
-                                        </span>
-                                        <span id="previewTicketCode"
-                                            class="font-mono-code font-bold text-xs sm:text-base text-[#FFF8E7] tracking-[0.16em] block">
-                                            KREMA-26-8812
-                                        </span>
-                                        <span class="text-[7px] font-mono-code text-[#DCC99D]/65 uppercase tracking-[0.14em] block pt-0.5">
-                                            25–28 NOV 2026
-                                        </span>
-                                    </div>
-
-                                    <!-- Gate QR Verification Box -->
-                                    <div class="bg-[#F5EFE2] p-1.5 rounded-sm border border-[#BC8133] flex items-center justify-center shadow-md shrink-0"
-                                        id="qrcodeContainer"></div>
+                                <!-- Bottom Row: Constellation Serial Number aligned with Keepsake Date (No QR) -->
+                                <div class="mt-5 pt-3.5 border-t border-[#BC8133]/30 grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1">
+                                    <span class="text-[7px] font-mono-code text-[#DCC99D]/60 uppercase tracking-[0.2em] text-left leading-tight">
+                                        NOMOR SERI RASI
+                                    </span>
+                                    <span class="text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.18em] text-right leading-tight">
+                                        KENANG-KENANGAN
+                                    </span>
+                                    <span id="previewTicketCode"
+                                        class="font-mono-code font-bold text-sm sm:text-lg text-[#FFF8E7] tracking-[0.18em] text-left leading-tight">
+                                        KREMA-26-8812
+                                    </span>
+                                    <span class="text-[8px] sm:text-[8.5px] font-mono-code text-[#DCC99D]/80 uppercase tracking-[0.14em] text-right leading-tight whitespace-nowrap">
+                                        12–14 JAN 2027
+                                    </span>
                                 </div>
                             </div>
 
                         </div>
                     </div>
 
-                    <!-- Pass Action Buttons -->
-                    <div class="mt-7 flex flex-wrap gap-3.5 justify-center w-full max-w-[560px]">
+                    <!-- Animated Collectible Download Action -->
+                    <style>
+                        @keyframes passDownloadShimmer {
+                            0% { transform: translateX(-120%) skewX(-18deg); }
+                            100% { transform: translateX(220%) skewX(-18deg); }
+                        }
+                        @keyframes passDownloadFloat {
+                            0%, 100% { transform: translateY(0); }
+                            50% { transform: translateY(-3px); }
+                        }
+                        .niskala-dl-btn {
+                            position: relative;
+                            overflow: hidden;
+                            transition: transform 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+                        }
+                        .niskala-dl-btn::after {
+                            content: "";
+                            position: absolute;
+                            inset: 0;
+                            width: 45%;
+                            background: linear-gradient(90deg, transparent, rgba(255, 243, 209, 0.35), transparent);
+                            transform: translateX(-120%) skewX(-18deg);
+                            animation: passDownloadShimmer 3.2s ease-in-out infinite;
+                            pointer-events: none;
+                        }
+                        .niskala-dl-btn:hover {
+                            transform: translateY(-3px) scale(1.03);
+                            box-shadow: 0 14px 36px rgba(110, 37, 49, 0.65), 0 0 22px rgba(245, 176, 65, 0.35);
+                            filter: brightness(1.08);
+                        }
+                        .niskala-dl-btn:active {
+                            transform: translateY(0) scale(0.98);
+                        }
+                        .niskala-dl-btn .dl-icon-bob {
+                            animation: passDownloadFloat 1.8s ease-in-out infinite;
+                        }
+                    </style>
+                    <div class="mt-8 flex justify-center w-full max-w-[560px]">
                         <button id="btnDownloadCard" onclick="downloadPassAsPNG()"
-                            class="flex-1 sm:flex-initial px-7 py-3.5 burgundy-seal font-display font-semibold text-xs tracking-[0.18em] uppercase transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg">
-                            <span class="text-[#BC8133] constellation-star-node">✦</span>
+                            class="niskala-dl-btn px-9 py-4 burgundy-seal font-display font-semibold text-xs sm:text-sm tracking-[0.2em] uppercase flex items-center justify-center gap-3 cursor-pointer shadow-xl rounded-full">
+                            <svg class="dl-icon-bob w-4 h-4 text-[#F5B041]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12" />
+                                <path d="m7 10 5 5 5-5" />
+                                <path d="M5 21h14" />
+                            </svg>
                             <span>Unduh Paspor (PNG)</span>
                         </button>
-                        <a id="btnPermalinkPass" href="#" target="_blank"
-                            class="btn-niskala-secondary px-6 py-3.5 font-mono-code text-xs uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap">
-                            <span class="text-[#BC8133] constellation-star-node">✦</span>
-                            <span>Buka Pranala Pass</span>
-                            <span class="text-[#BC8133]">↗</span>
-                        </a>
                     </div>
                 </div>
 

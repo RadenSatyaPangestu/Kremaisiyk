@@ -1,5 +1,5 @@
     <section id="heroCoverStage"
-        class="niskala-cover-stage relative min-h-[100svh] sm:min-h-[130svh] lg:min-h-[140svh] w-full overflow-hidden flex flex-col items-center justify-between pt-12 sm:pt-24 pb-0 select-none">
+        class="niskala-cover-stage relative min-h-[100svh] sm:min-h-[130svh] lg:min-h-[140svh] w-full overflow-hidden flex flex-col items-center justify-between pt-20 sm:pt-32 pb-0 select-none">
 
         <!-- Rotating Astrolabe Celestial Rings in Background -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] sm:w-[760px] h-[360px] sm:h-[760px] pointer-events-none opacity-25">
@@ -160,7 +160,7 @@
                             </div>
                         </div>
                         <span class="inline-block mt-1.5 sm:mt-2 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#4A1922] text-[#F5EFE2] text-[7px] sm:text-[8px] font-mono-code tracking-widest uppercase">
-                            25–28 NOV 2026
+                            12–14 JAN 2027
                         </span>
                     </div>
                 </div>
