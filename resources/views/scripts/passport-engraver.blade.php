@@ -660,6 +660,21 @@
                             inner.style.position = 'relative';
                             inner.style.top = '-5px';
                             badge.appendChild(inner);
+
+                            // Align vertical ink-center of badge with the NISKALA + KREMA ISI YOGYAKARTA text block
+                            const headerRow = badge.parentElement;
+                            if (headerRow) {
+                                headerRow.style.display = 'flex';
+                                headerRow.style.alignItems = 'center';
+                                headerRow.style.justifyContent = 'space-between';
+                                const leftTitle = headerRow.firstElementChild;
+                                if (leftTitle && leftTitle !== badge) {
+                                    leftTitle.style.position = 'relative';
+                                    leftTitle.style.top = '-5px';
+                                }
+                                badge.style.position = 'relative';
+                                badge.style.top = '5px';
+                            }
                         }
 
                         // Align dot and text precisely on the same vertical midline in the collectible status pill
