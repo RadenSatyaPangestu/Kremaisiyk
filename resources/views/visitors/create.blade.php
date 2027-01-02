@@ -358,7 +358,7 @@
                             <!-- =================================================
                                  LEFT PAGE (FOLIO I: POTRET, TANDA TANGAN & CAP SEGEL)
                             ================================================= -->
-                            <div class="col-span-5 sm:col-span-4 niskala-passport-spine p-5 sm:p-7 border-r border-[#BC8133]/30 bg-[#0A1120]/50 flex flex-col items-center justify-between text-center relative">
+                            <div class="col-span-5 sm:col-span-4 p-5 sm:p-7 border-r border-[#BC8133]/30 bg-[#0A1120]/50 flex flex-col items-center justify-between text-center relative">
                                 <span class="text-[7.5px] font-mono-code text-[#BC8133]/80 uppercase tracking-[0.22em]">
                                     FOLIO I
                                 </span>
@@ -393,17 +393,17 @@
                                 <!-- Top Passport Header -->
                                 <div>
                                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#BC8133]/35 pb-3 mb-4">
-                                        <div>
-                                            <span class="font-display font-bold text-sm sm:text-lg tracking-[0.22em] text-[#FFF8E7] block leading-none">
+                                        <div class="text-left flex flex-col justify-center">
+                                            <span class="font-display font-bold text-sm sm:text-lg tracking-[0.22em] text-[#FFF8E7] block leading-tight">
                                                 NISKALA
                                             </span>
-                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] mt-1">
+                                            <span class="block text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.2em] mt-0.5 leading-tight">
                                                 KREMA ISI YOGYAKARTA · 2026
                                             </span>
                                         </div>
 
                                         <span id="previewBadgeType"
-                                            class="text-[8px] sm:text-[9px] font-mono-code font-bold px-2.5 py-1 rounded-sm bg-[#6E2531] text-[#FFF8E7] border border-[#BC8133]/65 uppercase tracking-wider">
+                                            class="text-[8px] sm:text-[9px] font-mono-code font-bold px-3 py-1.5 rounded-sm bg-[#6E2531] text-[#FFF8E7] border border-[#BC8133]/65 uppercase tracking-wider shrink-0 self-center">
                                             Pengunjung Umum
                                         </span>
                                     </div>
@@ -440,25 +440,21 @@
                                     </div>
                                 </div>
 
-                                <!-- Bottom Row: Constellation Serial Number (No QR — Collectible Keepsake) -->
-                                <div class="mt-5 pt-3.5 border-t border-[#BC8133]/30 flex flex-wrap items-center justify-between gap-3">
-                                    <div class="space-y-1 min-w-0 text-left">
-                                        <span class="text-[6.5px] font-mono-code text-[#DCC99D]/60 block uppercase tracking-[0.2em]">
-                                            NOMOR SERI RASI
-                                        </span>
-                                        <span id="previewTicketCode"
-                                            class="font-mono-code font-bold text-sm sm:text-lg text-[#FFF8E7] tracking-[0.18em] block">
-                                            KREMA-26-8812
-                                        </span>
-                                    </div>
-                                    <div class="text-right">
-                                        <span class="text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.18em] block">
-                                            KENANG-KENANGAN
-                                        </span>
-                                        <span class="text-[7.5px] font-mono-code text-[#DCC99D]/75 uppercase tracking-[0.14em] block pt-0.5">
-                                            12–14 JAN 2027
-                                        </span>
-                                    </div>
+                                <!-- Bottom Row: Constellation Serial Number aligned with Keepsake Date (No QR) -->
+                                <div class="mt-5 pt-3.5 border-t border-[#BC8133]/30 grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1">
+                                    <span class="text-[7px] font-mono-code text-[#DCC99D]/60 uppercase tracking-[0.2em] text-left leading-tight">
+                                        NOMOR SERI RASI
+                                    </span>
+                                    <span class="text-[7px] font-mono-code text-[#BC8133] uppercase tracking-[0.18em] text-right leading-tight">
+                                        KENANG-KENANGAN
+                                    </span>
+                                    <span id="previewTicketCode"
+                                        class="font-mono-code font-bold text-sm sm:text-lg text-[#FFF8E7] tracking-[0.18em] text-left leading-tight">
+                                        KREMA-26-8812
+                                    </span>
+                                    <span class="text-[8px] sm:text-[8.5px] font-mono-code text-[#DCC99D]/80 uppercase tracking-[0.14em] text-right leading-tight whitespace-nowrap">
+                                        12–14 JAN 2027
+                                    </span>
                                 </div>
                             </div>
 
